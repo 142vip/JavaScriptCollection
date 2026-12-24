@@ -11,30 +11,29 @@ permalink: /solo-algorithm/sword-point/replace-space.html
 
 ## 题目描述
 
-请实现一个函数，将一个字符串s中的每个空格替换成“%20”。
-例如，当字符串为We Are Happy.则经过替换之后的字符串为We%20Are%20Happy。
+请实现一个函数，把字符串 s 中的每个空格替换成 `%20`。
 
-数据范围: 0≤len(s)≤1000 。保证字符串中的字符为大写英文字母、小写英文字母和空格中的一种。
+例如输入 `We Are Happy`，输出 `We%20Are%20Happy`。
 
-示例：
-
-```js
-// 输入：
-'We Are Happy'
-// 返回值：
-'We%20Are%20Happy'
-```
+数据范围：0 ≤ len(s) ≤ 1000，字符串只包含大小写英文字母和空格。
 
 ## 刷题思路
 
-- 方案一： 使用字符串、数组的api方法，先split进行``切割，在使用join进行`%20`连接成字符串
+JavaScript 的字符串不可变，没法像 C/C++ 那样在内存里原地扩容，直接构造新字符串即可。
 
-- 方案二： 利用循环进行拼接，对于多拼的`%20`进行切割
+最直接的写法是 `s.split(' ').join('%20')`：按空格切开，再用 `%20` 拼回去。也可以用 `s.replaceAll(' ', '%20')` 或 `s.replace(/ /g, '%20')`，效果一样。
 
 ## 代码实现
 
-@[code js](@algorithm/sword-point/数组和矩阵/replaceSpace.js)
+### JavaScript
+
+@[code js](@algorithm/sword-point/js/数组和矩阵/replaceSpace.js)
+
+### TypeScript
+
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/replaceSpace.ts)
 
 ## 一些建议
 
-- 熟练使用字符串和数组的api方法
+- `replace(' ', '%20')` 只替换第一个空格，是最常见的笔误，要加 `g` 标志或用 `replaceAll`
+- 问到原地替换时，先算空格数和新长度，C/C++ 里从后往前移动字符；JS 讲清思路即可，代码不用硬凑

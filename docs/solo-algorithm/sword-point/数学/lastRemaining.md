@@ -1,87 +1,49 @@
 ---
-title: 圆圈中最后剩下的数 约瑟夫问题
+title: 圆圈中最后剩下的数
 permalink: /solo-algorithm/sword-point/last-remaining.html
 ---
 
-# 圆圈中最后剩下的数 约瑟夫问题
+# 圆圈中最后剩下的数
 
 ## 题目链接
 
-- [牛客网]()
+- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 题目描述
 
-把n个人的编号改为0~n-1，然后对删除的过程进行分析。
-第一个删除的数字是(m-1)%n，几位k，则剩余的编号为(0,1,...,k-1,k+1,...,n-1)，下次开始删除时，顺序为(k+1,...,n-1,0,1,...k-1)。
-用f(n,m)表示从(0~n-1)开始删除后的最终结果。
-用q(n-1,m)表示从(k+1,...,n-1,0,1,...k-1)开始删除后的最终结果。
-则f(n,m)=q(n-1,m)。
+0、1、……、n - 1 这 n 个数字排成一个圆圈，从数字 0 开始每次从这个圆圈里删除第 m 个数字（从 0 开始计数得到第一个），求最后剩下的这个数字。
 
-下面把(k+1,...,n-1,0,1,...k-1)转换为(0~n-2)的形式，即
-k+1对应0
-k+2对于1
-...
-k-1对应n-2
-转化函数设为p(x)=(x-k-1)%n, p(x)的逆函数为p^(x)=(x+k+1)%n。
-则f(n,m)=q(n-1,m)=p^(f(n-1,m))=(f(n-1,m)+k+1)%n，又因为k=(m-1)%n。
-取余
-f(n,m)=(f(n-1,m)+m)%n;
+这就是约瑟夫环问题。
 
-最终的递推关系式为
-f(1,m) = 0; (n=1)
-f(n,m)=(f(n-1,m)+m)%n; （n>1）
+示例：
+
+```text
+输入：5, 3
+返回值：3
+```
+
+数据范围：0 ≤ n ≤ 5000，1 ≤ m ≤ 10000。
 
 ## 刷题思路
 
+设 `f(n, m)` 表示 n 个人时最后留下的编号。第一轮删除第 m 个后，剩下 n - 1 个人，重新从被删者的下一位开始编号，相当于原编号整体左移 m 位再对 n 取模，所以：
+
+`f(n, m) = (f(n - 1, m) + m) % n`
+
+边界是 `f(1, m) = 0`。按这个递推从 1 推到 n，只需要一个变量，复杂度 O(n)。
+
 ## 代码实现
 
-@[code js](@algorithm/sword-point/数学/lastRemaining.js)
+### JavaScript
 
-```js
-/*
- * @Description: 【中等】圆圈中最后剩下的数 约瑟夫问题
- * @Version: Beta1.0
- * @Author: 微信公众号：储凡
- * @Date: 2021-05-05 14:48:28
- * @LastEditors: 微信公众号：储凡
- * @LastEditTime: 2021-05-05 15:11:02
- */
+@[code js](@algorithm/sword-point/js/数学/lastRemaining.js)
 
-function LastRemainingSolution(n, m) {
-  // 递推公式： f(0)=-1  f(1)=0 f(i)={f(i-1)+m}%i
+### TypeScript
 
-  if (n === 0) {
-    return -1
-  }
-
-  if (n === 1) {
-    return 0
-  }
-
-  // 递归
-  return (LastRemainingSolution(n - 1, m) + m) % n
-}
-
-// 非递归实现
-function LastRemainingSSolution01(n, m) {
-  // 当然，这里也可以添加上负数的校验情况
-  if (n === 0) {
-    return -1
-  }
-
-  if (n === 1) {
-    return 0
-  }
-
-  // 循环处理
-  let result = 0
-  for (let index = 2; index <= n; index++) {
-    // f(n,m)=[f(n-1,m)+m]%n
-    result = (result + m) % index
-  }
-  // 返回
-  return result
-}
-```
+@[code ts](@algorithm/sword-point/ts/数学/lastRemaining.ts)
 
 ## 一些建议
+
+- 递推从 `i = 2` 推到 n，`result` 初始为 0 对应 `f(1, m)`
+- 题目要求 n = 0 时返回 -1，要单独判断
+- 数组模拟环形链表是 O(nm)，数据量一大就超时；能写递推就写递推

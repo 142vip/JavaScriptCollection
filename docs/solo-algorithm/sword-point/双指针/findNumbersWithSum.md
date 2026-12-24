@@ -11,63 +11,30 @@ permalink: /solo-algorithm/sword-point/find-sum-nums.html
 
 ## 题目描述
 
-输入一个升序数组 array 和一个数字S，在数组中查找两个数，使得他们的和正好是S，如果有多对数字的和等于S，返回任意一组即可，如果无法找出这样的数字，返回一个空数组即可。
+输入一个升序数组 `array` 和一个数字 `sum`，在数组中查找两个数，使得它们的和正好是 `sum`。如果有多对数字的和等于 `sum`，返回乘积最小的一对；如果找不出这样的数字，返回空数组。
+
+数据范围：`2 <= array.length <= 1000`，每个数的绝对值不超过 100000。
+
+示例：输入 `[1, 2, 4, 7, 11, 15]`，`sum = 15`，返回 `[4, 11]`。
 
 ## 刷题思路
 
-一些基本数学知识：
+数组是升序的，用左右两个指针从两端向中间夹逼：两数之和等于 `sum` 时返回；小于 `sum` 说明左指针的数太小，左指针右移；大于 `sum` 说明右指针的数太大，右指针左移。
 
-- 根据`x+y=sum` 求`xy`最小 由于array是递增的，则`x` 、`y` 距离越远 xy值越小，x y距离越近xy值越大
-- x+y=(x+m)+(y-m)=sum 假设x是左边元素，y是右边元素 即：y>x
-- 可以理解乘积(x+m)(y-m)=xy-(y-x)\*m-m^2 其中y-x>0 m^2
-- 所以m值越大，其实(x+m)(y-m)越小，也就是x与y间隔也大 xy越小 ，由于array是递增的，所以只需要找到第一个满足和为sum的即可
-
-基于这样的特性，有以下方案
-
-方案一：
-
-- 利用双指针left 、 right
-- 逐步向左、向右逼近
-
-方案二：
-
-- 利用二分查找
-
-方案三：
-
-- 利用`Map`存储已有元素
-
-方案四：
-
-- 直接暴力解法
+第一次命中的组合就是乘积最小的一组，因为两数越接近乘积越大，和最远的两数一定先被比较到。时间 O(n)，空间 O(1)。
 
 ## 代码实现
 
-@[code js](@algorithm/sword-point/双指针/findNumbersWithSum.js)
+### JavaScript
+
+@[code js](@algorithm/sword-point/js/双指针/findNumbersWithSum.js)
+
+### TypeScript
+
+@[code ts](@algorithm/sword-point/ts/双指针/findNumbersWithSum.ts)
 
 ## 一些建议
 
-- 了解二分(折半)查找的原理
-- 熟练掌握`Map`数据结构的一些api方案
-- 有时候暴力方案比较直接，存在较大优化空间
-
-双指针模型：
-
-```js
-function FindNumbersWithSum(array, sum) {
-  let left = 0
-  let right = array.length - 1
-  while (left < right) {
-    if (array[left] + array[right] > sum) {
-      right--
-    }
-    else if (array[left] + array[right] < sum) {
-      left++
-    }
-    else {
-      return [array[left], array[right]]
-    }
-  }
-  return []
-}
-```
+- 题目要求乘积最小的一对，双指针从两端出发天然满足，不用枚举所有组合
+- 只要求任意一组时也要注意返回类型是数组，找不到返回 `[]`，不要返回 `null` 或 `[0, 0]`
+- 数组长度小于 2 时 `left < right` 循环会自然跳过

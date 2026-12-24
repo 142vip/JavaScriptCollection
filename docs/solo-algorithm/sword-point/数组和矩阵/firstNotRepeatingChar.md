@@ -11,26 +11,30 @@ permalink: /solo-algorithm/sword-point/first-not-repeating-char.html
 
 ## 题目描述
 
-在一个长为 字符串中找到第一个只出现一次的字符,并返回它的位置, 如果没有则返回 -1（需要区分大小写）.（从0开始计数）
+在一个字符串中找到第一个只出现一次的字符，返回它的位置（从 0 开始计数）。如果没有这样的字符，返回 -1。区分大小写。
 
-数据范围：0≤n≤10000，且字符串只有字母组成。
-要求：空间复杂度O(n)，时间复杂度O(n)
+数据范围：0 ≤ n ≤ 10000，字符串只由字母组成。
+
+示例：输入 `google`，返回 `4`（字符 `l`）。
 
 ## 刷题思路
 
-方法一：
+用 `Map` 统计每个字符出现的次数，然后按原字符串顺序找到第一个次数为 1 的字符，返回其下标。
 
-- 使用hash`Map`数据不重复特性，来标记字母出现的位置，存在则返回角标index
-
-方案二：
-
-- 利用indexOf()和lastIndexOf()方法，如果索引角标不一致，则多次出现
+因为要返回位置而不是字符本身，统计完必须再扫一遍原字符串；直接遍历 `Map` 拿到的是插入顺序，虽然也是首次出现顺序，但回查原串更直观，也不依赖 `Map` 的遍历顺序。
 
 ## 代码实现
 
-@[code js](@algorithm/sword-point/数组和矩阵/firstNotRepeatingChar.js)
+### JavaScript
+
+@[code js](@algorithm/sword-point/js/数组和矩阵/firstNotRepeatingChar.js)
+
+### TypeScript
+
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/firstNotRepeatingChar.ts)
 
 ## 一些建议
 
-- 熟练使用split、lastIndexOf、indexOf方法
-- 熟练操作`Map`对象
+- 不要对每个字符用 `indexOf` 和 `lastIndexOf` 比较，那是 O(n²)
+- 字符集限定字母时可以用长度 52 或 128 的数组代替 `Map`，JS 里没必要为这点常数优化牺牲可读性
+- 空字符串返回 -1，循环本身也能覆盖这种情况

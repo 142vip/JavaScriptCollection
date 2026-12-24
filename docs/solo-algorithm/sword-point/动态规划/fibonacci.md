@@ -11,26 +11,35 @@ permalink: /solo-algorithm/sword-point/fibonacci.html
 
 ## 题目描述
 
-大家都知道斐波那契数列，现在要求输入一个正整数 n ，请你输出斐波那契数列的第 n 项。
-斐波那契数列是一个满足:
+输入一个正整数 n，输出斐波那契数列的第 n 项。
 
-- x = 1,2时 fib(x) = 1
-- x > 2 时 fib(x) = fib(x−1) + fib(x−2)
+斐波那契数列满足：
 
-的数列
-数据范围： 1≤n≤40
-要求：空间复杂度O(1)，时间复杂度O(n) ，本题也有时间复杂度O(logn) 的解法
+- n = 1 和 n = 2 时，`fib(n) = 1`
+- n > 2 时，`fib(n) = fib(n - 1) + fib(n - 2)`
+
+要求：空间复杂度 O(1)，时间复杂度 O(n)。本题也有 O(log n) 的解法。
+
+数据范围：1 ≤ n ≤ 40。
 
 ## 刷题思路
 
-方案一：递归
+递归写法是 `fib(n) = fib(n - 1) + fib(n - 2)`，但会重复计算大量子问题，n = 40 已经跑不动。
 
-方案二：动态规划、循环迭代
+改成递推：只保留最近两个值 `prev`、`curr`，从第 3 项开始循环到第 n 项，每次用两数之和更新。
 
 ## 代码实现
 
-@[code js](@algorithm/sword-point/动态规划/fibonacci.js)
+### JavaScript
+
+@[code js](@algorithm/sword-point/js/动态规划/fibonacci.js)
+
+### TypeScript
+
+@[code ts](@algorithm/sword-point/ts/动态规划/fibonacci.ts)
 
 ## 一些建议
 
-- 熟记斐波那契数列特性
+- 面试先写迭代版本，提一句矩阵快速幂可优化到 O(log n) 就够，不必主动写矩阵
+- 题目从 1 开始，`fib(1) = fib(2) = 1`，别和从 0 开始的版本混了
+- n ≤ 2 的边界值提前返回

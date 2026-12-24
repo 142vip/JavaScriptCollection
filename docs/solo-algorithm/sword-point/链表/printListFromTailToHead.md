@@ -11,29 +11,32 @@ permalink: /solo-algorithm/sword-point/print-list.html
 
 ## 题目描述
 
-输入一个链表的头节点，按链表从尾到头的顺序返回每个节点的值（用数组返回）。
+输入一个链表的头结点，按链表从尾到头的顺序返回每个结点的值（用数组返回）。
 
-如输入{1,2,3}的链表如下图:
+例如输入 `{1, 2, 3}` 的链表，返回 `[3, 2, 1]`。
 
-![](../images/printListFromTailToHead.png)
+数据范围：0 ≤ 链表长度 ≤ 10000。
 
-返回一个数组为[3,2,1]
-
-0 <= 链表长度 <= 10000
+![从尾到头打印链表示例](../images/printListFromTailToHead.png)
 
 ## 刷题思路
 
-单链表比较直接的想法就是：顺讯访问、按照链表结点循环即可，比较好的模型：
+从头遍历链表把结点值压入数组，最后反转数组。链表只能单向遍历，先收集再反转是最直接的思路。
 
-```js
-while (head != null) {
-  // 结点向后
-  head = head.next
-}
-```
+也可以用辅助栈，或者递归到底后再 `push` 值，两者和反转数组效果相同。递归写法在链表很长时有栈溢出风险，数据量到 10000 时更推荐迭代。
 
 ## 代码实现
 
-@[code js](@algorithm/sword-point/链表/printListFromTailToHead.js)
+### JavaScript
+
+@[code js](@algorithm/sword-point/js/链表/printListFromTailToHead.js)
+
+### TypeScript
+
+@[code ts](@algorithm/sword-point/ts/链表/printListFromTailToHead.ts)
 
 ## 一些建议
+
+- 返回结点值的数组，不是结点数组
+- 空链表返回 `[]`，不要返回 `null`
+- `reverse()` 只作用于新建的数组，不影响原链表
