@@ -5,11 +5,11 @@ export const MicroserviceSidebar = [
     children: [
       {
         text: 'grpc',
-        link: 'grpc.md',
+        link: '/microservice/grpc.html',
       },
       {
         text: 'node-grpc',
-        link: 'node-grpc.md',
+        link: '/microservice/rpc/node-grpc.html',
       },
     ],
   },
@@ -19,21 +19,21 @@ export const MicroserviceSidebar = [
     children: [
       {
         text: 'Apollo',
-        link: 'apollo.md',
+        link: '/microservice/apollo.html',
       },
       {
         text: 'Consul',
-        link: 'consul.md',
+        link: '/microservice/consul.html',
       },
       {
         text: 'Nacos',
-        link: 'nacos.md',
+        link: '/microservice/nacos.html',
       },
     ],
   },
   {
     text: '网关',
-    link: 'gateway.md',
+    link: '/microservice/gateway.html',
   },
   {
     text: 'ELK',
@@ -41,19 +41,19 @@ export const MicroserviceSidebar = [
     children: [
       {
         text: 'Elasticsearch',
-        link: 'elasticsearch.md',
+        link: '/microservice/elk/elasticsearch.html',
       },
       {
         text: 'Kibana',
-        link: 'kibana.md',
+        link: '/microservice/elk/kibana.html',
       },
       {
         text: 'Logstash',
-        link: 'logstash.md',
+        link: '/microservice/elk/logstash.html',
       },
       {
         text: 'Filebeat',
-        link: 'filebeat.md',
+        link: '/microservice/elk/filebeat.html',
       },
     ],
   },
@@ -67,11 +67,11 @@ export const MicroserviceSidebar = [
       },
       {
         text: 'Kafka',
-        link: 'mq/kafka.md',
+        link: '/microservice/mq/kafka.html',
       },
       {
         text: 'RocketMQ',
-        link: 'mq/rocketmq.md',
+        link: '/microservice/mq/rocketmq.html',
       },
     ],
   },
@@ -81,19 +81,19 @@ export const MicroserviceSidebar = [
     children: [
       {
         text: 'Dockerfile',
-        link: 'docker/dockerfile.md',
+        link: '/microservice/dockerfile.html',
       },
       {
         text: 'docker',
-        link: 'docker/docker.md',
+        link: '/microservice/docker.html',
       },
       {
         text: 'docker-compose',
-        link: 'docker/docker-compose.md',
+        link: '/microservice/docker-compose.html',
       },
       {
         text: 'k8s',
-        link: 'k8s.md',
+        link: '/microservice/k8s.html',
       },
     ],
   },

@@ -5,7 +5,7 @@ permalink: /microservice/dockerfile.html
 
 # Dockerfile
 
-### 运行流程
+## 运行流程
 
 - docker从基础镜像运行一个容器
 - 执行一条指令并对容器做出修改
@@ -13,17 +13,17 @@ permalink: /microservice/dockerfile.html
 - docker再基于提交的镜像运行一个容器
 - 执行dockerfile中的下一条指令知道所有指令都执行完成
 
-### 常用指令
+## 常用指令
 
-#### FROM
+### FROM
 
 基础镜像，当前新镜像基于那个镜像，指定一个已经存在的镜像作为模板，一般第一条指令为FROM
 
-#### MAINTAINER
+### MAINTAINER
 
 镜像维护者的姓名和邮箱地址，表明联系方式
 
-#### RUN
+### RUN
 
 容器构建时需要运行的命令，一般有两种格式：
 
@@ -32,27 +32,27 @@ permalink: /microservice/dockerfile.html
 
 RUN是在执行`docker bulid`命令时候运行的
 
-#### EXPOSE
+### EXPOSE
 
 当前容器需要对外暴露的端口
 
-#### WORKDIR
+### WORKDIR
 
 指定在容器创建后，终端默认登陆后进来的工作目录，即：文件路径落脚点
 
-#### USER
+### USER
 
 指令该镜像需要什么样的用户角色去执行，如果没有指定，就默认root用户
 
-#### ENV
+### ENV
 
 用来在构建过程中，设置镜像的环境变量 方便后面使用；
 
-#### ADD
+### ADD
 
 将宿主机目录下的文件拷贝到镜像中，并且会自动处理URL和解压tar压缩包
 
-#### COPY
+### COPY
 
 类似ADD保留字功能，用来拷贝文件和目录到镜像中
 
@@ -63,11 +63,11 @@ RUN是在执行`docker bulid`命令时候运行的
 - <src源路径>： 源文件或者源目录
 - <dest目标路径>：容器内的指定路径，该路径不用事先建好，如果没有会自动创建
 
-#### VOLUME
+### VOLUME
 
 容器卷，可以用来实现文件的映射
 
-#### CMD
+### CMD
 
 用来指定容器启动后需要做的事情/流程，
 
@@ -84,7 +84,7 @@ CMD指令和RUN指令的区别：
 - CMD命令是在docker run时运行
 - RUN命令是在docker build命令时运行
 
-#### ENTRYPOINT
+### ENTRYPOINT
 
 也是用来指定一个容器启动时要运行的命令，类似CMD指令，注意传参格式
 
