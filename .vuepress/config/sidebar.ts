@@ -1,13 +1,14 @@
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
 import { defineVipNavbarConfig, defineVipSidebarConfig } from '@142vip/vuepress'
+import { AlgorithmSidebar } from '../../docs/algorithm/algorithm.sidebar'
 import { BattleInterviewSidebar } from '../../docs/battle-interview/battle-interview.sidebar'
 import { DevelopSkillSidebar } from '../../docs/develop-skill/develop-skill.sidebar'
 import { FrontEndSidebar } from '../../docs/front-end/front-end.sidebar'
 import { JobChanceSidebar } from '../../docs/job-chance/job-chance.sidebar'
-import { MicroserviceSidebar } from '../../docs/microservice/microserviceSidebar'
+import { MicroserviceSidebar } from '../../docs/microservice/microservice.sidebar'
 import { ReadBooksSidebar } from '../../docs/read-books/read-books.sidebar'
-import { architectSidebar } from '../../docs/ruan-kao/architect/architect.sidebar'
-import { softDesignSidebar } from '../../docs/ruan-kao/soft-design/soft-design.sidebar'
+import { ArchitectSidebar } from '../../docs/ruan-kao/architect/architect.sidebar'
+import { SoftDesignSidebar } from '../../docs/ruan-kao/soft-design/soft-design.sidebar'
 import {
   BaseSidebar,
   DesignPatternsSidebar,
@@ -15,8 +16,8 @@ import {
   ExpressSidebar,
   KoaSidebar,
   LinuxSidebar,
-  MongoSideBar,
-  MySqlSideBar,
+  MongoSidebar,
+  MySqlSidebar,
   NodeLearnSidebar,
   RedisSidebar,
   SequelizeOrmSidebar,
@@ -24,21 +25,22 @@ import {
   TypeormSidebar,
   TypescriptSidebar,
 } from '../../docs/server-end'
-import { soloAlgorithmSidebar } from '../../docs/solo-algorithm/solo-algorithm.sidebar'
-import { resolveSidebarPermalinks } from './sidebar.resolve'
+import { SoloAlgorithmSidebar } from '../../docs/solo-algorithm/solo-algorithm.sidebar'
 
 /** 顶部导航栏 */
 export const navbarConfig = defineVipNavbarConfig([
   { text: '🔥 首页', link: '/' },
-  { text: '🧠 SOLO算法', children: soloAlgorithmSidebar },
+  { text: '🧠 SOLO算法', children: SoloAlgorithmSidebar },
   { text: '💡 Battle面试官', link: '/battle-interview/' },
   {
-    text: '💻 全栈开发',
+    // 编码开发子菜单过多，导航栏只保留一级模块入口，点击直接进入对应模块首页，具体章节由页面侧边栏承接
+    text: '💻 编码开发',
     children: [
+      { text: '🛠️ 开发技巧', link: '/develop-skill/' },
       { text: '👩🏻‍💻 前端', link: '/front-end/' },
       { text: '👨🏻‍💻 后端', link: '/server-end/' },
-      { text: '💫 开发技巧', link: '/develop-skill/' },
       { text: '🕸️ 微服务架构', link: '/microservice/' },
+      { text: '🤖 AI AGENT开发', link: '/ai-agent/' },
     ],
   },
   {
@@ -66,14 +68,13 @@ export const navbarConfig = defineVipNavbarConfig([
     text: '👉 了解更多',
     children: [
       { text: '📄 变更记录', link: '/changelog.html' },
-      { text: '📣 网站动态', link: '/big-event-history.html' },
+      { text: '📣 网站动态', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/history?target=code` },
       {
         text: '外链',
         children: [
           { text: '🎉 历史版本', link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_JSC}/releases` },
-          { text: '🎯 开发计划', link: 'https://142vip-cn.feishu.cn/share/base/view/shrcnuuRDWBoHLmYaknXWFuhR4d' },
-          { text: '🔗 技术&平台', link: '/frequent-site-link.html' },
-          { text: '💥 公众号文章', link: '/wechat-list.html' },
+          { text: '🔗 常用站点', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/links` },
+          { text: '公众号文章', icon: '/assets/icons/wechat.png', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/wechat` },
         ],
       },
     ],
@@ -83,38 +84,42 @@ export const navbarConfig = defineVipNavbarConfig([
 /**
  * 各模块侧边栏
  * - 路径键与 Hope 路由前缀一致
- * - `.md` 链接通过 `resolveSidebarPermalinks` 自动对齐 frontmatter `permalink`
+ * - 各页面链接直接使用 frontmatter `permalink`，由 `@142vip/vuepress` / Hope 原生解析
  */
 export const sidebarConfig = defineVipSidebarConfig({
-  '/front-end': resolveSidebarPermalinks(FrontEndSidebar, 'front-end'),
-  '/server-end': resolveSidebarPermalinks(ServerEndSidebar, 'server-end'),
-  '/server-end/framework/egg-tutorial': resolveSidebarPermalinks(EggSidebar, 'server-end/framework/egg'),
-  '/server-end/framework/koa-tutorial': resolveSidebarPermalinks(KoaSidebar, 'server-end/framework/koa'),
-  '/server-end/framework/express-tutorial': resolveSidebarPermalinks(ExpressSidebar, 'server-end/framework/express'),
-  '/server-end/database/redis': resolveSidebarPermalinks(RedisSidebar, 'server-end/database/redis'),
-  '/server-end/database/mysql': resolveSidebarPermalinks(MySqlSideBar, 'server-end/database/mysql'),
-  '/server-end/database/mongo': resolveSidebarPermalinks(MongoSideBar, 'server-end/database/mongo'),
-  '/server-end/linux': resolveSidebarPermalinks(LinuxSidebar, 'server-end/linux'),
-  '/server-end/design-patterns': resolveSidebarPermalinks(DesignPatternsSidebar, 'server-end/design-patterns'),
-  '/server-end/typescript': resolveSidebarPermalinks(TypescriptSidebar, 'server-end/typescript'),
-  '/server-end/base': resolveSidebarPermalinks(BaseSidebar, 'server-end/base'),
-  '/server-end/node-learn': resolveSidebarPermalinks(NodeLearnSidebar, 'server-end/node-learn'),
-  '/server-end/orm/sequelize': resolveSidebarPermalinks(SequelizeOrmSidebar, 'server-end/orm/sequelize'),
-  '/server-end/orm/typeorm': resolveSidebarPermalinks(TypeormSidebar, 'server-end/orm/typeorm'),
-  '/develop-skill': resolveSidebarPermalinks(DevelopSkillSidebar, 'develop-skill'),
-  '/solo-algorithm': resolveSidebarPermalinks(soloAlgorithmSidebar, 'solo-algorithm'),
-  '/read-books': resolveSidebarPermalinks(ReadBooksSidebar, 'read-books'),
-  '/job-chance': resolveSidebarPermalinks(JobChanceSidebar, 'job-chance'),
-  '/microservice': resolveSidebarPermalinks(MicroserviceSidebar, 'microservice'),
-  '/battle-interview': resolveSidebarPermalinks(BattleInterviewSidebar, 'battle-interview'),
+  '/algorithm': AlgorithmSidebar,
+  '/front-end': FrontEndSidebar,
+  '/server-end': ServerEndSidebar,
+  '/server-end/framework/egg-tutorial': EggSidebar,
+  '/server-end/framework/koa-tutorial': KoaSidebar,
+  '/server-end/framework/express-tutorial': ExpressSidebar,
+  '/server-end/database/redis': RedisSidebar,
+  '/server-end/database/mysql': MySqlSidebar,
+  '/server-end/database/mongo': MongoSidebar,
+  '/server-end/linux': LinuxSidebar,
+  '/server-end/design-patterns': DesignPatternsSidebar,
+  '/server-end/typescript': TypescriptSidebar,
+  '/server-end/base': BaseSidebar,
+  '/server-end/node-learn': NodeLearnSidebar,
+  '/server-end/orm/sequelize': SequelizeOrmSidebar,
+  '/server-end/orm/typeorm': TypeormSidebar,
+  '/develop-skill': DevelopSkillSidebar,
+  '/solo-algorithm': SoloAlgorithmSidebar,
+  '/read-books': ReadBooksSidebar,
+  '/job-chance': JobChanceSidebar,
+  '/microservice': MicroserviceSidebar,
+  '/battle-interview': BattleInterviewSidebar,
+  '/ai-agent': [
+    { text: '🤖 AI AGENT开发', link: '/ai-agent/' },
+  ],
   '/copyright': [
     { text: '软件著作权', link: '/copyright/' },
   ],
-  '/ruan-kao/': [
-    { text: '👨🏻‍💻 软件设计师', link: '/ruan-kao/soft-design.html' },
-    { text: '💫 系统架构师', link: '/ruan-kao/architect.html' },
+  '/ruan-kao.html': [
+    { text: '👨🏻‍💻 软件设计师（中级）', link: '/ruan-kao/soft-design.html' },
+    { text: '🏗️ 系统架构师（高级）', link: '/ruan-kao/architect.html' },
   ],
-  // softDesignSidebar 已为 permalink；architect 含 `.md` 需解析
-  '/ruan-kao/soft-design': softDesignSidebar,
-  '/ruan-kao/architect': resolveSidebarPermalinks(architectSidebar, 'ruan-kao/architect'),
+  // SoftDesignSidebar 已为 permalink；ArchitectSidebar 含 `.md` 需解析
+  '/ruan-kao/soft-design': SoftDesignSidebar,
+  '/ruan-kao/architect': ArchitectSidebar,
 })
