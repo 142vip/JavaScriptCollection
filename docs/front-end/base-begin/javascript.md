@@ -358,9 +358,9 @@ obj.test()
 function Fn() {
   // ...
 }
-const fn = new Fn()
+const fnInstance = new Fn()
 
-console.log(fn)
+console.log(fnInstance)
 
 // 绑定事件函数(例如：按钮点击事件)
 button.onclick = function () {
@@ -372,10 +372,10 @@ setInterval(() => {
   // ....
 }, 1000)
 
-  // 立即执行函数（自动调用）
-  (() => {
-    // .....
-  })()
+// 立即执行函数（自动调用）
+(() => {
+  // .....
+})()
 ```
 
 ### 内部的this指向
@@ -506,18 +506,19 @@ f()
 ```js
 // 高阶函数示例
 function fn(callback) {
-  callback && callback();
+  callback && callback()
 }
 
 fn(function () {
   alert('hi')
 })
-function fn() {
+
+function fnReturn() {
   return function () {
   }
 }
 
-fn();
+fnReturn()
 ```
 
 ## 闭包

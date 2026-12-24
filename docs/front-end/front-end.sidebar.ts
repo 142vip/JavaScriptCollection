@@ -4,15 +4,15 @@ export * from '../develop-skill/develop-skill.sidebar'
 export const FrontEndSidebar = [
   {
     text: 'HTML',
-    link: 'base-begin/html.md',
+    link: '/front-end/base-begin/html-correlation.html',
   },
   {
     text: 'CSS',
-    link: 'base-begin/css.md',
+    link: '/front-end/base-begin/css.html',
   },
   {
     text: 'JavaScript',
-    link: 'base-begin/javascript.md',
+    link: '/front-end/base-begin/javascript.html',
   },
   {
     text: '前端框架',
@@ -21,19 +21,19 @@ export const FrontEndSidebar = [
     children: [
       {
         text: 'Vue',
-        link: 'vue.md',
+        link: '/front-end/front-framework/vue.html',
       },
       {
         text: 'Nuxt',
-        link: 'nuxt.md',
+        link: '/front-end/front-framework/nuxt.html',
       },
       {
         text: 'Vuepress',
         link: 'vuepress',
       },
       {
-        text: 'JQuery',
-        link: 'jquery.md',
+        text: 'jQuery',
+        link: '/front-end/front-framework/jquery.html',
       },
     ],
   },
@@ -44,28 +44,28 @@ export const FrontEndSidebar = [
     children: [
       {
         text: 'Ant-Design-Vue',
-        link: 'ant-design-vue.md',
+        link: '/front-end/ui-framework/ant-design-vue.html',
       },
       {
         text: 'Element-UI',
-        link: 'element-ui.md',
+        link: '/front-end/ui-framework/element.html',
       },
       {
         text: 'IView-Design',
-        link: 'iview-design.md',
+        link: '/front-end/ui-framework/iview-design.html',
       },
 
       {
         text: 'VAnt-UI',
-        link: 'vant-ui.md',
+        link: '/front-end/ui-framework/vant-ui.html',
       },
       {
         text: 'Layer-UI',
-        link: 'layer-ui.md',
+        link: '/front-end/ui-framework/layer-ui.html',
       },
       {
         text: 'Bootstrap',
-        link: 'bootstrap.md',
+        link: '/front-end/ui-framework/bootstrap.html',
       },
     ],
   },
@@ -75,15 +75,15 @@ export const FrontEndSidebar = [
     children: [
       {
         text: '静态文件部署',
-        link: '静态文件部署.md',
+        link: '/front-end/server-deploy/static-deploy.html',
       },
       {
         text: '服务端渲染',
-        link: '服务端渲染.md',
+        link: '/front-end/server-deploy/ssr.html',
       },
       {
         text: 'SSR优化',
-        link: 'SSR优化.md',
+        link: '/front-end/server-deploy/ssr-improve.html',
       },
     ],
   },
