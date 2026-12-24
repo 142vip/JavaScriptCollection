@@ -5,23 +5,23 @@ export const BattleInterviewSidebar = [
     children: [
       {
         text: '接口幂等',
-        link: '接口幂等.md',
+        link: '/battle-interview/interface-idempotent.html',
       },
       {
         text: '乐观锁和悲观锁',
-        link: '乐观锁和悲观锁.md',
+        link: '/battle-interview/lock.html',
       },
       {
         text: 'Node',
-        link: 'Node面试.md',
+        link: '/battle-interview/node.html',
       },
       {
         text: 'Nginx',
-        link: 'Nginx面试.md',
+        link: '/battle-interview/nginx.html',
       },
       {
         text: 'MySQL',
-        link: 'MySQL面试.md',
+        link: '/battle-interview/mysql.html',
       },
     ],
   },
@@ -31,7 +31,7 @@ export const BattleInterviewSidebar = [
     children: [
       {
         text: '前端常考',
-        link: '前端常考.md',
+        link: '/battle-interview/front-interview.html',
       },
       // {
       //   text: '后端汇总',
@@ -41,6 +41,6 @@ export const BattleInterviewSidebar = [
   },
   {
     text: '面试技巧',
-    link: '面试技巧.md',
+    link: '/battle-interview/social-recruit.html',
   },
 ]

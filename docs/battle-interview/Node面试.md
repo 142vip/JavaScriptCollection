@@ -15,7 +15,7 @@ permalink: /battle-interview/node.html
 - `阻塞`：在等待调用结果时，线程挂起了，不往下执行
 - `非阻塞`：在等待调用结果时，当前线程继续往下执行
 
-![](images/event-loop-info.png)
+![Node.js 事件循环阶段示意图](images/event-loop-info.png)
 
 `Nodejs`事件循环中细分为这六个阶段，依次如下：
 
@@ -50,7 +50,7 @@ process.nextTick(() => {
 // nextTick=>nextTick=>nextTick=>timer1=>promise1
 ```
 
-![](images/event-loop.png)
+![Node.js 事件循环示意图](images/event-loop.png)
 
 开发需要关系的阶段
 与我们开发相关的三个阶段分别是 Timers Poll Check
@@ -159,7 +159,11 @@ function throttle(func, wait) {
     }
   }
 }
+```
 
+基于时间差实现：
+
+```js
 /**
  * 基于时间差实现
  */
@@ -265,24 +269,27 @@ redis 等缓存中，以便保证不同的进程都可以访问该数据；**
 - 利用集合`Set`元素不能重合，定义集合、解构后成新数组
 
 ```js
-let arr = [1, 1, 2, 3, 4, 5, 5, 6];
+let arr = [1, 1, 2, 3, 4, 5, 5, 6]
 
 // 1. indexOf
 function newArr(array) {
-  //一个新的数组
-  var ar = [];
-  //遍历当前数组
+  // 一个新的数组
+  var ar = []
+  // 遍历当前数组
   for (var i = 0; i < array.length; i++) {
-    //如果临时数组里没有当前数组的当前值，则把当前值push到新数组里面
+    // 如果临时数组里没有当前数组的当前值，则把当前值push到新数组里面
     // 判断是否包含，返回角标
-    if (ar.indexOf(array[i]) == -1) {
+    if (ar.indexOf(array[i]) === -1) {
       ar.push(array[i])
     }
   }
-  return ar;
+  return ar
 }
 
-let arr2 = newArr(arr);
+let arr2 = newArr(arr)
+```
+
+```js
 // 2. reduce 参考：https://www.runoob.com/jsref/jsref-reduce.html
 let arr2 = arr.reduce(function (ar, cur) {
   // includes数组是否包含 true|false
@@ -292,11 +299,17 @@ let arr2 = arr.reduce(function (ar, cur) {
 
   return ar
 }, [])
+```
+
+```js
 // 3. filter
 let arr2 = arr.filter(function (item, index) {
   // indexOf() 方法可返回某个指定的 字符串值 在字符串中首次出现的位置
   return arr.indexOf(item) === index
 })
+```
+
+```js
 // 4. Set
 let arr2 = [...new Set(arr)]
 ```
