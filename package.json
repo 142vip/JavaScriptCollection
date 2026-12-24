@@ -15,31 +15,17 @@
     "pnpm": "9.15.0"
   },
   "scripts": {
-    "preinstall": "npx only-allow pnpm && chmod +x ./scripts/*",
-    "postinstall": "rm -rf .git/hooks && npx simple-git-hooks",
-    "clean": "npx fa clean --ignore-tips --dist --vite --deps --all",
-    "clean:hooks": "npx fa clean --git-hooks --all --ignore-tips",
-    "lint": "npx fa lint",
-    "lint:fix": "npx fa lint --fix",
-    "dev": "vuepress dev",
-    "build": "vuepress build --clean-temp --clean-cache",
+    "dev": "npx vuepress dev",
+    "build": "npx vuepress build --clean-temp --clean-cache",
     "build:proxy": "NEED_PROXY=true vuepress build --clean-temp --clean-cache",
-    "release": "npx fa release --vip --check-branch next --check-branch main",
-    "check:commit": "npx node --loader ts-node/esm --no-warnings scripts/core/verify-commit.ts"
+    "release": "npx fa release",
+    "check:commit": "npx fa commit"
   },
   "devDependencies": {
-    "@142vip/commit-linter": "0.0.1-alpha.2",
-    "@142vip/eslint-config": "0.0.1-alpha.6",
-    "@142vip/fairy-cli": "0.0.3-alpha.33",
+    "@142vip/fairy-cli": "0.0.3-alpha.44",
     "@142vip/open-source": "0.0.1-alpha.4",
-    "@142vip/utils": "0.0.1-alpha.58",
-    "@142vip/vuepress": "0.0.1-alpha.25",
-    "only-allow": "1.2.1",
-    "simple-git-hooks": "2.13.0",
+    "@142vip/utils": "0.0.1-alpha.66",
+    "@142vip/vuepress": "0.0.1-alpha.28",
     "ts-node": "10.9.2"
-  },
-  "simple-git-hooks": {
-    "pre-commit": "pnpm lint:fix",
-    "commit-msg": "pnpm check:commit"
   }
 }
