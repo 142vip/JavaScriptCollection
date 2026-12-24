@@ -1,15 +1,15 @@
 export const DevelopSkillSidebar = [
   {
     text: '软件安装',
-    link: 'software-install.md',
+    link: '/develop-skill/software-install.html',
   },
   {
     text: 'npm&pnpm&yarn',
-    link: 'package-manager.md',
+    link: '/develop-skill/package-manager.html',
   },
   {
     text: 'monorepo',
-    link: 'monorepo.md',
+    link: '/develop-skill/monorepo.html',
   },
   {
     text: '编译工具',
@@ -18,11 +18,11 @@ export const DevelopSkillSidebar = [
     children: [
       {
         text: 'webpack',
-        link: 'webpack.md',
+        link: '/develop-skill/build-tools/webpack.html',
       },
       {
         text: 'vite',
-        link: 'vite.md',
+        link: '/develop-skill/build-tools/vite.html',
       },
     ],
   },
@@ -32,23 +32,23 @@ export const DevelopSkillSidebar = [
     children: [
       {
         text: 'GIT',
-        link: 'git.md',
+        link: '/develop-skill/code-manager/git.html',
       },
       {
         text: '托管平台',
-        link: 'github.md',
+        link: '/develop-skill/code-manager/code-platform.html',
       },
       {
         text: '流水线',
-        link: 'github-actions.md',
+        link: '/develop-skill/code-manager/github-actions.html',
       },
       {
         text: 'CI & CD',
-        link: 'CI-CD.md',
+        link: '/develop-skill/code-manager/ci-cd.html',
       },
       {
         text: 'Jenkins',
-        link: 'jenkins.md',
+        link: '/develop-skill/code-manager/jenkins.html',
       },
     ],
   },
@@ -59,15 +59,15 @@ export const DevelopSkillSidebar = [
     children: [
       {
         text: 'Eslint',
-        link: 'eslint.md',
+        link: '/develop-skill/code-style/eslint.html',
       },
       {
         text: 'Prettier',
-        link: 'prettier.md',
+        link: '/develop-skill/code-style/prettier.html',
       },
       {
         text: '工程化规范',
-        link: 'engineering-lint.md',
+        link: '/develop-skill/code-style/engineering-lint.html',
       },
     ],
   },
