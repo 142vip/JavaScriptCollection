@@ -45,7 +45,7 @@ express --no-view template-demo
 
 可以清晰地看见新创建了`template-demo`项目：
 
-![](./images/express-create.png)
+![创建 Express 项目](./images/express-create.png)
 
 ## 目录结构
 
@@ -73,7 +73,7 @@ lsof -i:3000
 
 当发现端口3000被监听时，可以在浏览器中打开地址：<http://localhost:3000>，查看Express模板项目的运行情况:
 
-![](./images/express-running.png)
+![启动 Express 项目](./images/express-running.png)
 
 ## 参考
 

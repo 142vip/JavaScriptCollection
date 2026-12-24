@@ -50,7 +50,7 @@ curl -i http://127.0.0.1:3000
 
 接口返回：`Hello World`
 
-![](./images/hello-world.png)
+![curl 请求返回结果](./images/hello-world.png)
 
 ## 参考
 
