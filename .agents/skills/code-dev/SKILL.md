@@ -1,6 +1,6 @@
 ---
 name: agent-code-dev
-description: 跨项目高质量代码生成规范（code-dev）。当用户要求实现功能、修复 Bug、重构代码、编写组件或接口、生成代码片段时使用。覆盖命名与常量、函数与 SOLID、类型纪律（禁止 any、慎用 unknown、尽最大努力声明类型）、Nest/HTTP 分层、数据库、注释与日志、最小改动、下游禁止手改通用 skill 镜像。项目栈与包名以仓库 AGENTS.md 为准。按意图触发。
+description: 跨项目高质量代码生成规范（code-dev）。当用户要求实现功能、修复 Bug、重构代码、编写组件或接口、生成代码片段时使用。覆盖命名与常量、函数与 SOLID、类型纪律（禁止 any、慎用 unknown、尽最大努力声明类型）、Nest/HTTP 分层、数据库、注释与日志、最小完整改动（先复用再新写）、下游禁止手改通用 skill 镜像。项目栈与包名以仓库 AGENTS.md 为准。按意图触发。
 ---
 
 # 代码开发规范（通用核心）
@@ -9,13 +9,14 @@ description: 跨项目高质量代码生成规范（code-dev）。当用户要�
 
 生成正确、简洁、风格一致的高质量代码。类型准确、注释清晰，改完可通过局部 lint 与受影响 build。
 
-**本 skill 不绑定任何业务仓库路径或私有 npm 包名。** 日期库、HTTP 工具、状态码枚举、应用目录等以下游项目根目录 `AGENTS.md`（及可选 `.agents/project/stack.md`）为准。若本仓依赖 `@142vip/utils` 等共享工具，**优先复用**，禁止重复造轮子。
+**本 skill 不绑定任何业务仓库路径或私有 npm 包名。** 日期库、HTTP 工具、状态码枚举、应用目录等以下游项目根目录 `AGENTS.md`（及 `.agents/README.md`）为准。若本仓依赖 `@142vip/utils` 等共享工具，**优先复用**，禁止重复造轮子。
 
 ## 触发场景
 
 - 实现新功能、新接口、新页面、新组件
 - 修复 Bug / 重构 / 编写 TypeScript · Vue · NestJS（或本仓等价栈）
 - 生成工具函数、类型定义、常量与枚举
+- 页面、布局、视觉：不在本 skill 另写一套视觉标准。先按 `workflow` 的「页面与视觉」选定 `taste` 或 `impeccable`，再按那个技能执行。组件的类型、接口和最小改动仍遵守本 skill
 
 ## 前置：确认改动落点
 
@@ -33,32 +34,85 @@ description: 跨项目高质量代码生成规范（code-dev）。当用户要�
 5. **改完自检**：同一轮完成局部 lint + 受影响 build（见 `self-check`）
 6. **KISS**：避免过早优化；简单可维护优先
 
+## 最小完整改动
+
+理解任务并读完相关代码之后再选方案。对方案省，对阅读和改动范围不省。
+
+### 写之前
+
+读任务和将要改的代码，追真实调用链。列出这次必须到达的位置：调用方、测试、fixture、配置、导出。确认会破坏什么：数据丢失或泄露、调用方失效。这就是范围。没人要求的功能不在范围内。
+
+模糊需求（「做个 X」）只做能完成核心工作的最小版本。多种理解时采用最小的那一种，并在回复里点明。只有会破坏数据，或范围无法判断时才停下来问。
+
+### 按序取第一个能完整工作的
+
+1. **需要存在吗？** 跳过没人要的功能、选项和「以后也许用」的灵活性，用一句话点名跳过了什么。
+2. **本仓已有？** helper、组件、服务、写法已经在仓库里，就按周边代码的用法复用。
+3. **标准库或平台能力？** 用它，除非项目已有自己的。项目内已有组件优先于再造一个原生控件。
+4. **已安装的依赖？** 用它。不要为几行代码新增依赖。
+5. **能一行且读者一眼看懂？** 写一行。需要解码才能看懂的一行不算短。
+6. **否则** 写能工作的最少代码。
+
+### 约束
+
+- 任务需要的每一处都做完，包括这次改动破坏的调用方、测试和 fixture。
+- 不要没人要的抽象、包装、类型转换、选项、配置、样板。值保持平台已经给出的形态。删除优于新增。保持仓库已有的分层、接口和约定。
+- 知道必须改到的全部位置之后，最短且能工作的 diff 优先。
+- 注释只写代码看不出的原因，一行。这次改动自己产生的无用 import、变量删掉。与本次无关的旧废弃代码只点名，不顺手删。
+- 修 Bug：改之前搜被改函数的全部调用方，在共享代码里修一次根因。
+- 移动或合并的代码保留原有的错误处理与校验。
+- 体量相当的写法里，选边界情况更正确的那个。
+- 新的非平凡逻辑（分支、循环、解析、金钱或安全，或一整段新脚本 / 应用）留一个小测试，或基于断言的自检。琐碎改动不需要。
+- 已知上限的捷径写成一行注释：`shortcut: <上限>, <何时补上>`。
+- 这些不删：信任边界上的校验、防止数据丢失的错误处理、安全、无障碍、真机校准，以及用户明确要求的内容。
+
+回复收尾按 `workflow`：一两句写明跳过了什么、没检查什么，以及用户必须知道的风险。
+
 ## 进程与端口管理（强制，对所有 agent 生效）
 
 > 大模型在执行 dev / docs / preview / task-runner 等需要启动本地服务（vite、nest、jest、playwright 等）的任务时，**必须**遵守以下端口与进程纪律，避免工作区被占满 / 端口冲突 / 残留进程污染后续调试。
 
-1. **首选应用指定的端口号**：从项目约定（`package.json` 的 `dev` / `start` 脚本、`vite.config`、`.env*`、根 `scripts/` 等）读取**已声明**的目标端口（如脚本 `vite --port 9527` 或 `vite.config.ts` 的 `server.port`）。
-2. **端口被占 → 复用现有实例**：
-    - 启动前用 `lsof -nP -iTCP:<port> -sTCP:LISTEN` 探测；若已有进程在 LISTEN（且 PID 仍存活），**直接复用，不另起新进程**。
-    - `lsof` 仅返回 LISTEN 记录不代表进程真活着（kernel 可能已回收 socket 元信息）——必须用 `curl -m 3 -o /dev/null -w "%{http_code}" http://127.0.0.1:<port>/` 或 `nc -zv` 真实探活。
-3. **不擅自偏移端口**：不要在 `Vite` / `next dev` 等框架自动"尝试下一个端口"时盲目接受新端口。如果目标端口被占且无响应，先停掉占用进程（或让用户确认），再启动；不要在原工作区同时存在 9527 / 9528 两个 dev 实例。
-4. **后台进程必须收尾**：
-    - 使用 `Bash` `run_in_background: true` 启动的 dev / build watcher / 长连接服务，**任务回复前必须**调用 `TaskStop` 或 `pkill -f <pattern>` 关闭；保留进程会让下一次任务的端口探测 / 日志查看 / 资源占用都受影响。
-    - 对于非后台的一次性命令（`pnpm build`、`pnpm typecheck` 等），执行完毕即结束，不留进程。
-5. **禁止跨任务占着不释放**：一个任务链中已开的后台 dev 服务，下一个无关任务**不能继续依赖**；必要时先 `TaskStop` 旧实例再起新实例，避免孤儿进程累积。
-6. **改动涉及 dev / preview / docker-compose 端口**：在 `package.json`、`vite.config.ts`、`nest-cli.json` 等调整端口前，**先与本仓 README / AGENTS.md 核对**，避免改完无人更新文档导致团队成员启动失败。
+### 核心原则：不打断开发者已在跑的服务
+
+开发者本机常驻的 dev 进程是**工作环境，不是垃圾**。Agent 的第一义务是**不碰它**。为了验证而起的进程属于「临时工」，用完即卸，且必须是可识别、可精确回收的那一个。
+
+1. **首选应用指定的端口号**：从项目约定（`package.json` 的 `dev` / `start` 脚本、`vite.config`、`.env*`、根 `scripts/` 等）读取**已声明**的目标端口（如 `vite --port 9527` 或 `vite.config.ts` 的 `server.port`）。
+2. **启动前先探测，决定「复用」还是「叠加」**：
+    - `lsof -nP -iTCP:<port> -sTCP:LISTEN` 找到占用者。`lsof` 有 LISTEN 记录不代表真活着，必须 `curl -m 3 -o /dev/null -w "%{http_code}" http://127.0.0.1:<port>/` 或 `nc -zv` 真实探活。
+    - **端口空闲** → 按本仓声明的端口启动。
+    - **端口在监听且服务真实响应** → 判定为开发者的实例：
+      - 只需要看页面 / 抓接口 → **直接复用该 URL**（浏览器打开 `http://127.0.0.1:<port>`），不再起进程。
+      - 需要**验证尚未生效的改动**（改完代码要确认 UI、要跑 HMR 之外的对比）或需要稳定可回收的实例 → 走第 3 条「并行验证实例」。
+    - **端口在监听但已无响应**（socket 残留 / 进程卡死）→ 让用户确认后再停，不要自行 `kill`。
+3. **并行验证实例（前端项目推荐做法）**：
+    - 在**原端口基础上偏移**起一个新实例（如 `9527` → `9528`），**必须带 `--strictPort`**，避免框架自动再 +1 变成 `9529` 这种失控偏移。
+    - **必须带 `BROWSER=none`**（或框架等价开关）：否则新实例会抢焦点弹浏览器，打断开发者。
+    - **启动即刻记录 `PID`**，并把它写进本轮上下文/回复里。收尾只认这个 `PID`。
+    - 实例仅用于验证，验证完**立即关闭**；不要把它当长驻 dev 用。
+    - 适用于 vite / webpack-dev-server / next dev 等前端 dev server。后端（nest / spring 等）有数据库与端口绑定、状态耦合重，**默认不并行**，改为与用户确认停旧起新。
+4. **回收：只关「我启动且我记录了 PID」的进程**：
+    - 收尾命令必须是 `kill <记录的 PID>`（必要时再 `kill -9 <同一 PID>`），**禁止**用「按端口 kill」的写法（`lsof -tiTCP:<port> | xargs kill`、`pkill -f vite`）——端口是共享资源，按端口杀必然误伤开发者实例。
+    - 若本轮没记录到 PID，**视为不可回收**：不要凭 `lsof` 猜一个去杀；改为在回复里说明「有一个我起的实例未能回收，端口 X」，让用户处理。
+    - 关闭后回到原端口复查：`curl` 开发者的实例仍应是 200，确认没被误伤。
+5. **后台进程必须收尾**：`Bash` `run_in_background: true` 启动的 dev / build watcher / 长连接服务，**任务回复前必须**关掉；一次性命令（`pnpm build`、`pnpm typecheck`）执行完即结束。
+6. **禁止跨任务占着不释放**：上一轮的后台 dev 下一个无关任务**不能继续依赖**，也不该默认还活着；需要时重新探测。
+7. **改动涉及 dev / preview / docker-compose 端口**：调整 `package.json`、`vite.config.ts`、`nest-cli.json` 端口前，先与本仓 `README` / `AGENTS.md` 核对，改完同步文档。
+8. **不要为了验证去重启开发者的实例**：需要重启才生效的改动（`build:packages` 打穿 `dist`、改 `vite.config` 自身等），先说明原因与影响，由用户决定是否重启。
 
 **反例**（被叫作"瞎搞"）：
 
-- ❌ 端口 9527 被占就开心地"那我用 9528 吧"——工作区出现两个 vite 实例
-- ❌ `pnpm dev` 跑后台 5 个小时后才发现，每次重启电脑都报"port in use"
-- ❌ 改了 `vite.config.ts` 的 `server.port` 没同步 `README.md` 启动说明
-- ❌ 探测端口用 `lsof` 一眼就过，不做 `curl`/`nc` 真实探活，结果 socket 在但服务已挂
+- ❌ 端口 9527 上有开发者的实例，还硬起一个默认端口的实例，然后 `lsof -tiTCP:9527 | xargs kill` 收尾 —— 杀掉的是开发者的进程
+- ❌ 收尾时凭「端口上有个 vite」判断「这是我起的」，实际 PID 早已换人
+- ❌ 端口被占就盲目接受框架自动 +1（9527 → 9528 → 9529），自己都不记得起了几个
+- ❌ 并行实例不带 `BROWSER=none`，每次验证都抢焦点弹窗
+- ❌ `pnpm dev` 跑后台 5 个小时后才发现，每次重启电脑都报 "port in use"
+- ❌ 探测端口用 `lsof` 一眼就过，不做 `curl` / `nc` 真实探活，结果 socket 在但服务已挂
 
 **正例**：
 
-- ✅ 启动前 `lsof + curl` 双向探活；端口可用 → 启动；端口被占且真实在用 → 复用，不另起
-- ✅ 后台 dev 用 `TaskStop` 或保存 `task_id`，任务结束主动关
+- ✅ 先 `lsof + curl` 探活；开发者实例健康 → 直接复用其 URL 开浏览器验证
+- ✅ 需要独立实例时：`BROWSER=none vite --mode dev --port 9528 --strictPort`，立刻记下 PID，验完 `kill <PID>`，再 `curl` 确认 9527 仍是 200
+- ✅ 后台 dev 保存 PID / `task_id`，任务结束主动关
 - ✅ 改端口前看 `README.md` / `AGENTS.md`，改完同步文档
 
 ## 业务命名同步（强制）
@@ -132,6 +186,10 @@ const syncedAt = vipDayjs.formatToISOStr()
 | **风格统一** | 类型命名、文件放置、导出粒度与同模块现有代码一致 |
 
 - 运行时校验只在边界：HTTP DTO、JSON normalize、Storage
+- **入参校验分层（重要）**：前端负责 trim、长度、格式的最终正确性；后端 DTO 只声明约束（`@IsString` / `@MinLength(1)` / `@MaxLength(n)` / `@IsInt` / `@Min`），**传错就报错**。
+  - **禁止** `@Transform(({ value }) => (typeof value === 'string' ? value.trim() : ''))` 这类兜底：它把空格、超长、错类型静默改写成空串，问题被藏起来
+  - **禁止** `Number.parseInt(String(value)) ?? 0` 手写数字兜底；需要转换用 `@Type(() => Number)` + `@IsInt()`
+  - 单个 query 字段也要收进 DTO（可继承基类），保证 whitelist 与校验一致；路径参数 `@Param('id')` 例外
 - **禁止无效数组展开**：已是数组禁止 `[...arr]` 仅为传参或再 `.filter`/`.map`；防 sort 突变用 `toSorted`/`toReversed`；Iterable→数组用 `Array.from`；必要隔离拷贝用 `.slice()` 并注释
 - **禁止无意义 `String(` / `Number(` / `Boolean(`**：已知标量类型直接用；边界一次 normalize / DTO Transform
 - `interface`：按作用域放模块 `*.interface.ts` 或文件顶部；≥2 处引用再独立文件并 export
@@ -170,6 +228,9 @@ Array.from(someSet).toSorted()
 8. **禁止无意义一层包装**：函数体若只是 `return lib.fn(...args)` 或等价透传，**直接调 lib**，不要再套 `pathJoin` / `pathResolve` 这类本地别名。
    封装门槛：至少具备**其一**——组合多步、补全 utils 缺口（如 recursive mkdir）、统一错误/日志边界、跨多处复用的真实业务规则。注释写清「为何存在」。
 9. **可直接 `return { ... }` 就不要再造 `buildXxxResult` 薄工厂**（字段组装不复杂时）
+10. **禁止只转发一次的局部变量**：`const result = obj.foo; return bar(result)` 直接写成 `return bar(obj.foo)`。`await` 仍先赋给有业务含义的变量，禁止 `return await`。
+11. **不要为单处调用新建透传文件**：只放 `toXxxVo = (x) => new XxxVo(x)` 的 `*.presenter.ts` 就地写在调用处；本仓已有 presenter 约定则沿用，不顺手拆掉。
+12. **本次新增的导出必须有引用**。零引用的新 `export` 删掉。已发布的公开 API 不因「本仓暂时没引用」而删。
 
 ```ts
 // ❌ 无意义包装
@@ -297,6 +358,18 @@ class ExampleService {
 | 保留代码 | `// keep:` + 原因 |
 | 注释掉的旧代码 | **不要**留在库里，交给版本控制 |
 
+### 类型字段注释（DTO / Vo / interface 等数据契约）
+
+| 要写 | 不写 |
+|---|---|
+| 单位（毫秒 / 亿元 / 万手）、取值范围、是否可空 | `/** 名称 */ name: string` 这类字段名翻译 |
+| 枚举取值含义、派生字段的计算口径 | 复述类型（「是字符串」） |
+| 敏感字段的脱敏规则（「Cookie 摘要，非原文」） | 无信息量的 `/** 数据 */`、`/** 信息 */` |
+| `undefined` 与空串的语义差别、兼容旧字段的原因 | 每个字段都强行加一句，凑密度 |
+
+- 业务复杂的字段必须写清来源与口径，例如「播放总量（来自 upstat 接口，与空间页展示口径一致）」
+- 自解释字段（`title` / `cover` / `url`）可只给一句话，不必逐字翻译
+
 - **日志**：`error` 须带账号、单号、主键等**业务上下文**，禁止只有 `xxx error`
 - **try/catch 最小化**；预期内错误用本仓自定义异常/错误类型抛出
 - 测试：每次只断言一个概念（若本仓有单测）
@@ -362,14 +435,14 @@ npx eslint --fix --max-warnings 0 <改动路径...>
 
 ### 2. 交付收口（用户要交付 / 提交 / 全量验收）：全量 lint
 
-必须在仓库根跑本仓全量 lint 命令（常见 `pnpm lint` ≡ `npx eslint .`）并确认 **0 errors**（warning 归零与否以本仓策略为准）。存量错误当场修掉，或确认为历史债务后登记 `TODO.md`，**不允许**以「本次改动未引入」为由跳过。
+必须在仓库根跑本仓全量 lint 命令（以 `AGENTS.md` 为准；本仓为 `npx fa lint`）并确认 **0 errors**（warning 归零与否以本仓策略为准）。存量错误当场修掉，或确认为历史债务后登记 `TODO.md`，**不允许**以「本次改动未引入」为由跳过。
 
 ### 3. 读配置，不猜
 
 动手前先读本仓根 `eslint.config.js` / `.eslintrc*`：
 
 - 基础配置（如 `@antfu/eslint-config` 及其封装层）与自定义 `rules`
-- `ignores` 豁免（常见：`CHANGELOG.md`、`.agents/**`、`db/*.sql`）
+- `ignores` 豁免（常见：`changelog.md`、`.agents/**`、`db/*.sql`）
 - markdown 处理器是否关闭（SKILL.md / README 内代码块是否参与 lint）
 - 关键放宽项及其原因（如 DI 兼容、DTO 兼容）
 
@@ -444,13 +517,13 @@ pnpm install
 
 ### 下游镜像（强制 · 消费方必守）
 
-已由 `vip-agent-skills` / `fa ai sync` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit`）：
+已由 `vip-agent-skills` / `fa ai` 写入下游的通用 skill（`workflow` · `code-dev` · `self-check` · `commit` · `taste` · `impeccable`）：
 
 | 禁止 | 应做 |
 |------|------|
 | 在下游仓手改这些镜像「本地定制」通用流程 | 改通用约束 → 改 **`@142vip/agent-skills` 真源**对应 `skills/<name>/SKILL.md` |
 | 只把通用 skill 改动 commit 在下游镜像 | 真源改完 → 发版 → 下游 upgrade → `pnpm exec vip-agent-skills --target .` |
-| 用下游 PR 覆盖包已同步内容 | 下游只维护不被覆盖的：`AGENTS.md` · `business-map` · `.agents/project/*` · 工具薄入口 |
+| 用下游 PR 覆盖包已同步内容 | 下游只维护不被覆盖的：`AGENTS.md` · `.agents/README.md` · `business-map` · 工具薄入口 |
 
 漂移检测：`pnpm exec vip-agent-skills --target . --check`（不一致 exit 1）。
 
@@ -481,7 +554,7 @@ pnpm install
 3. **写代码**：遵守上文纪律，注释与常量同步
 4. **清理死代码**：未使用 import / 变量 / 函数
 5. **局部 Lint**：本仓约定命令（常见 `eslint --fix --max-warnings 0 <paths>`）
-6. **受影响 Build**：见 `self-check` 与 `.agents/project/build-map.md`（若有）
+6. **受影响 Build**：见 `self-check` 与 `.agents/README.md` / `AGENTS.md`
 7. **TODO 维护**（若根目录存在 `TODO.md`）：见 `self-check`
 8. **回复用户**：结论 + 验证 + 变更清单（**不主动 commit；push 由用户手动操作**；提交仅用户指令触发，见 `commit`）
 
