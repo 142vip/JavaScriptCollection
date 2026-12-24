@@ -44,7 +44,7 @@ flowchart TD
 
 利用`next()`可以获取到下一个执行函数的返回结果。例如：在中间件2中可以拿到中间件3的返回结果
 
-![](../images/koa-run-sort.png)
+![Koa 中间件执行顺序](../images/koa-run-sort.png)
 
 到这里应该就能慢慢地理解koa的app对象是如何工作的、调用链路、顺序是怎样的，这也就是来的洋葱圈模型
 
@@ -63,7 +63,7 @@ const app = new Koa({ proxy: true })
 
 通过Koa的构造函数源码，可以看到options支持的一些参数:
 
-![](../images/koa-constructor.png)
+![Koa 构造函数源码](../images/koa-constructor.png)
 
 - `app.env` 默认是 NODE_ENV 或 "development"
 - `app.keys` 签名的 cookie 密钥数组
@@ -99,7 +99,7 @@ app.listen(3000)
 
 那么利用`app.listen`函数到底做了什么呢？不妨查看下`koa`源码，点击`listen`即可：
 
-![](../images/app-listen.png)
+![app.listen 源码](../images/app-listen.png)
 
 其实可以理解app.listen就是语法糖，调用时利用`http.createServer`创建服务端，即等价于：
 
@@ -130,13 +130,13 @@ httpsServer.listen(6000)
 
 运行起来后，可以检查端口是否被监听
 
-![](../images/app-listen-port.png)
+![app.listen 端口处理](../images/app-listen-port.png)
 
 ## app.callback
 
 在上面的启动服务端端口的`app.listen`语法糖中可以很清晰的看到`app.callback()`，查看源码：
 
-![](../images/app-callback.png)
+![app.callback 源码](../images/app-callback.png)
 
 作用是：
 
@@ -146,7 +146,7 @@ httpsServer.listen(6000)
 
 当你需要使用中间件时，可以使用`app.use`方法，传入对应的中间件处理函数，即可调用，查看源码：
 
-![](../images/app-use.png)
+![app.use 源码](../images/app-use.png)
 
 `use()`方法返回的是`this`对象，也就是当`use()`方法执行完中间件函数后，返回的是自己的`app`原型，熟悉原型链调用的可以知道**use()方法支持链式调用**
 

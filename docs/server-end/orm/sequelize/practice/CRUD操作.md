@@ -1,11 +1,11 @@
 ---
-title: CURD操作
-permalink: /server-end/orm/sequelize/db-curd.html
+title: CRUD操作
+permalink: /server-end/orm/sequelize/db-crud.html
 ---
 
-# CURD操作
+# CRUD操作
 
-`CURD`操作是对于数据库的数据执行创建、更新、查询、删除的四种基本操作
+`CRUD`操作是对于数据库的数据执行创建、更新、查询、删除的四种基本操作
 
 ## 创建数据
 

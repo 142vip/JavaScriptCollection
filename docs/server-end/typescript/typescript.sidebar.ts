@@ -5,35 +5,35 @@ export const TypescriptSidebar = [
     children: [
       {
         text: '快速入门',
-        link: '快速入门.md',
+        link: '/server-end/typescript/quick-start.html',
       },
       {
         text: '基础类型',
-        link: '基础类型.md',
+        link: '/server-end/typescript/basic-types.html',
       },
       {
         text: '变量声明',
-        link: '变量声明.md',
+        link: '/server-end/typescript/variable-declarations.html',
       },
       {
         text: '接口',
-        link: '接口.md',
+        link: '/server-end/typescript/interfaces.html',
       },
       {
         text: '泛型',
-        link: '泛型.md',
+        link: '/server-end/typescript/generics.html',
       },
       {
         text: '类',
-        link: '类.md',
+        link: '/server-end/typescript/classes.html',
       },
       {
         text: '高级类型',
-        link: '高级类型.md',
+        link: '/server-end/typescript/advanced-types.html',
       },
       {
         text: '装饰器',
-        link: '装饰器.md',
+        link: '/server-end/typescript/decorators.html',
       },
     ],
   },

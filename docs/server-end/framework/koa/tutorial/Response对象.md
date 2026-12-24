@@ -13,7 +13,7 @@ permalink: /server-end/framework/koa-tutorial/response.html
 
 响应头对象，使用`response.headers`和`resposne.header`效果一样。查看源码：
 
-![](../images/ctx-response-header.png)
+![ctx.response.header 用法](../images/ctx-response-header.png)
 
 可以看到，`response.headers`的别名是`response.header`，同时对Node@7.7以下的版本做了一些兼容
 
@@ -53,7 +53,7 @@ ctx.response.status = 500
 
 查看源码：
 
-![](../images/ctx-response-length.png)
+![ctx.response.length 用法](../images/ctx-response-length.png)
 
 值的注意的是：
 
@@ -69,7 +69,7 @@ ctx.response.status = 500
 
 查看源码：
 
-![](../images/ctx-body.png)
+![ctx.body 用法](../images/ctx-body.png)
 
 可以看到在设置响应体时，支持的数据类型有：
 

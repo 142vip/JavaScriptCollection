@@ -5,7 +5,7 @@ permalink: /server-end/server-deploy/docker-compose.html
 
 # Docker-Compose
 
-### 简介
+## 简介
 
 Docker-Compose项目是Docker官方的开源项目，负责实现对Docker容器集群的快速编排。
 
@@ -29,7 +29,7 @@ Docker-Compose允许用户通过一个单独的docker-compose.yml模板文件（
 
 Docker-Compose项目由Python编写，调用Docker服务提供的API来对容器进行管理;只要所操作的平台支持Docker API，就可以在其上利用Compose来进行编排管理。
 
-### 安装
+## 安装
 
 安装方法一：
 

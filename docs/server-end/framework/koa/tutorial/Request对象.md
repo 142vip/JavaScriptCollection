@@ -27,7 +27,7 @@ app.use(async (ctx, next) => {
 
 可能会疑惑这里的`ctx.request.header`,可以将这里的`Context`上下文上的`Request`理解为`Node`的`Request`对象，查看源码：
 
-![](../images/ctx-request-header.png)
+![ctx.request.header 用法](../images/ctx-request-header.png)
 
 可以看到`request.header`和`request.headers`是等价的，我想这里应该是版本升级时兼容用户惯用思维吧
 
@@ -90,7 +90,7 @@ ctx.request.querystring = '?a=1&b=2'
 
 查询、设置客户端请求的原始查询字符串，查看源码：
 
-![](../images/ctx-request-search.png)
+![ctx.request.search 用法](../images/ctx-request-search.png)
 
 和`querystring`类似，如果`querystring`不存在时返回空串，存在时在返回`?querystring`,用来显示原始查询字符串
 
@@ -102,7 +102,7 @@ ctx.request.querystring = '?a=1&b=2'
 
 获取请求上下文中的 `Content-Type` 字段的值，查看源码：
 
-![](../images/ctx-request-type.png)
+![ctx.request.type 用法](../images/ctx-request-type.png)
 
 从源码的`split`方法可以知道： 这里的`type()`只能获取到`mine-type`
 

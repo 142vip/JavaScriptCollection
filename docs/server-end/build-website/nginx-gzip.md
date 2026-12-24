@@ -7,13 +7,13 @@ permalink: /server-end/nginx-gzip.html
 
 > nginx返回js文件的时候，会判断是否开启gzip，然后压缩后再还给浏览器。但是nginx其实会先判断是否有.gz后缀的相同文件，有的话直接返回，nginx自己不再进行压缩处理。而压缩是要时间的！不同级别的压缩率花的时间也不一样。所以提前准备gz文件，可以更加优化。而且你可以把压缩率提高点，这样带宽消耗会更小
 
-### 安装compression-webpack-plugin
+## 安装compression-webpack-plugin
 
 ```bash
 npm compression-webpack-plugin --save-dev
 ```
 
-### 配置vue.config.js文件
+## 配置vue.config.js文件
 
 ```js
 // 导入compression-webpack-plugin
@@ -50,7 +50,7 @@ module.exports = {
 }
 ```
 
-### 修改nginx配置
+## 修改nginx配置
 
 ```bash
  gzip on; #开启或关闭gzip on off

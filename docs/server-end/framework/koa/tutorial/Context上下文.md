@@ -82,7 +82,7 @@ app.use((ctx) => {
 
 服务端关于`Cookie`的使用，挂载到`Context`上下文中，可以实现对`Cookie`的操作，查看源码：
 
-![](../images/ctx-cookies.png)
+![ctx.cookies 用法](../images/ctx-cookies.png)
 
 利用`Cookies`包进行管理，将`Cookies`对象挂在到`Context`对象中
 

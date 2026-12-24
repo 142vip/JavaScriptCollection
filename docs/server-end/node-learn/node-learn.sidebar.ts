@@ -5,28 +5,28 @@ export const NodeLearnSidebar = [
       {
         text: '常用模块包',
         collapsible: true,
-        link: 'npm-package.md',
+        link: '/server-end/node-learn/npm-package.html',
       },
       {
         text: 'stream',
         collapsible: true,
-        link: 'stream.md',
+        link: '/server-end/node-learn/stream.html',
       },
       {
         text: 'dayjs',
-        link: 'dayjs.md',
+        link: '/server-end/node-learn/dayjs.html',
       },
       {
         text: 'lodash',
-        link: 'lodash.md',
+        link: '/server-end/node-learn/lodash.html',
       },
       {
         text: 'rxjs',
-        link: 'rxjs.md',
+        link: '/server-end/node-learn/rxjs.html',
       },
       {
         text: 'axios',
-        link: 'axios.md',
+        link: '/server-end/node-learn/axios.html',
       },
     ],
   },

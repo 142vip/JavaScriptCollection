@@ -5,44 +5,44 @@ export const EggSidebar = [
     children: [
       {
         text: '简介',
-        link: '简介.md',
+        link: '/server-end/framework/egg-tutorial/introduce.html',
       },
       {
         text: '快速入门',
-        link: '快速入门.md',
+        link: '/server-end/framework/egg-tutorial/quick-start.html',
       },
       {
         text: '框架对象',
-        link: '框架对象.md',
+        link: '/server-end/framework/egg-tutorial/object.html',
       },
       {
         text: '配置和运行环境',
-        link: '配置和运行环境.md',
+        link: '/server-end/framework/egg-tutorial/setting-running.html',
       },
 
       {
         text: '控制器',
-        link: '控制器.md',
+        link: '/server-end/framework/egg-tutorial/controller.html',
       },
       {
         text: '服务',
-        link: '服务.md',
+        link: '/server-end/framework/egg-tutorial/service.html',
       },
       {
         text: '中间件',
-        link: '中间件.md',
+        link: '/server-end/framework/egg-tutorial/middleware.html',
       },
       {
         text: '路由',
-        link: '路由.md',
+        link: '/server-end/framework/egg-tutorial/router.html',
       },
       {
         text: '定时任务',
-        link: '定时任务.md',
+        link: '/server-end/framework/egg-tutorial/schedule.html',
       },
       {
         text: '框架拓展',
-        link: '框架拓展.md',
+        link: '/server-end/framework/egg-tutorial/extends.html',
       },
     ],
   },
@@ -52,19 +52,19 @@ export const EggSidebar = [
     children: [
       {
         text: 'egg-mysql',
-        link: 'egg-mysql.md',
+        link: '/server-end/framework/egg-plugin/egg-mysql.html',
       },
       {
         text: 'egg-redis',
-        link: 'egg-redis.md',
+        link: '/server-end/framework/egg-plugin/egg-redis.html',
       },
       {
         text: 'egg-validate',
-        link: 'egg-validate.md',
+        link: '/server-end/framework/egg-plugin/egg-validate.html',
       },
       {
         text: 'egg-sequelize',
-        link: 'egg-sequelize.md',
+        link: '/server-end/framework/egg-plugin/egg-sequelize.html',
       },
       // {
       //   text: 'egg-sequelize-plus',
@@ -82,6 +82,6 @@ export const EggSidebar = [
   },
   {
     text: '最佳实践',
-    link: '最佳实践.md',
+    link: '/server-end/framework/egg-tutorial/best-practices.html',
   },
 ]

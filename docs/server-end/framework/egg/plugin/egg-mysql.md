@@ -472,7 +472,7 @@ let options = [{
 }]
 
 // 更新多行
-let result = yield db.updateRows('user', options);
+const result = await db.updateRows('user', options)
 console.log(result)
 ```
 

@@ -5,31 +5,31 @@ export const ExpressSidebar = [
     children: [
       {
         text: '快速入门',
-        link: '快速入门.md',
+        link: '/server-end/framework/express-tutorial/quick-start.html',
       },
       {
         text: '模板项目',
-        link: '模板项目.md',
+        link: '/server-end/framework/express-tutorial/template-app.html',
       },
       {
         text: '静态文件',
-        link: '静态文件.md',
+        link: '/server-end/framework/express-tutorial/static-source.html',
       },
       {
         text: '路由的使用',
-        link: '路由的使用.md',
+        link: '/server-end/framework/express-tutorial/router-use.html',
       },
       {
         text: '中间件',
-        link: '中间件.md',
+        link: '/server-end/framework/express-tutorial/middleware-demo.html',
       },
       {
         text: '错误处理',
-        link: '错误处理.md',
+        link: '/server-end/framework/express-tutorial/error-handler.html',
       },
       {
         text: 'API方法介绍',
-        link: '框架API方法.md',
+        link: '/server-end/framework/express-tutorial/express-apis.html',
       },
     ],
   },

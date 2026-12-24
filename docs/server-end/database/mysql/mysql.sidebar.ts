@@ -1,10 +1,10 @@
-export const MongoSideBar = [
+export const MySqlSidebar = [
   {
     text: '使用教程',
     children: [
       {
         text: '基础安装',
-        link: '基础安装.md',
+        link: '/server-end/database/mysql/base-install.html',
       },
     ],
   },

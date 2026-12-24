@@ -5,7 +5,7 @@ permalink: /server-end/linux/vim.html
 
 # Linux vi/vim
 
-![](images/vim.gif)
+![Vim 操作演示](images/vim.gif)
 
 - 命令模式（Command mode）：VIM 的默认模式，可以用于移动游标查看内容；
 - 编辑模式（Insert mode）：按下 "i" 等按键之后进入，可以对文本进行编辑；

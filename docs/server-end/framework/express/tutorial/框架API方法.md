@@ -42,7 +42,7 @@ const app = express()
 
 除了提供创建app实例的方法，在源码导出时，还在express模块上挂载一些中间件，查看源码：
 
-![](../images/express-middleware.png)
+![Express 中间件示意图](../images/express-middleware.png)
 
 > 这里也许会有疑惑，导出的一个函数，使用express变量去接收时，创建出app实例对象，为什么在函数上又能去挂载一些中间件呢？
 > 其实在js发展早期，很多概念都是利用函数、对象、原型链去实现的，导出的函数可以理解为构造函数，挂载的中间件实质上也是一些方法、对象，
@@ -65,7 +65,7 @@ Express框架内置中间件
 
 都是基于`body-parser`模块，实质上就是利用`body-parser`中的`json()`、`raw()`、`text()`、`urlencoded()`方法，查看源码：
 
-![](../images/body-parse-interface.png)
+![body-parser 接口定义](../images/body-parse-interface.png)
 
 具体用法可以参考模块：[body-parser](https://www.npmjs.com/package/body-parser)
 
@@ -116,7 +116,7 @@ Express中内置的中间件功能。提供静态文件托管管理，基于`ser
 
 express.Router()创建路由器对象时也支持一些额外的参数，查看源码：
 
-![](../images/express-router-options.png)
+![Express Router 配置项](../images/express-router-options.png)
 
 其中：
 

@@ -5,43 +5,43 @@ export const SequelizeOrmSidebar = [
     children: [
       {
         text: '快速入门',
-        link: '快速入门.md',
+        link: '/server-end/orm/sequelize/quick-start.html',
       },
       {
         text: '数据库连接',
-        link: '数据库连接.md',
+        link: '/server-end/orm/sequelize/database-connect.html',
       },
       {
         text: '表模型',
-        link: '表模型.md',
+        link: '/server-end/orm/sequelize/db-model.html',
       },
       {
         text: '模型实例',
-        link: '模型实例.md',
+        link: '/server-end/orm/sequelize/model-instance.html',
       },
       {
         text: '数据类型',
-        link: '数据类型.md',
+        link: '/server-end/orm/sequelize/db-datatype.html',
       },
       {
         text: '查询操作',
-        link: '查询操作.md',
+        link: '/server-end/orm/sequelize/db-query.html',
       },
       {
         text: 'OP运算符',
-        link: 'OP运算符.md',
+        link: '/server-end/orm/sequelize/op.html',
       },
       {
         text: '钩子函数',
-        link: '钩子函数.md',
+        link: '/server-end/orm/sequelize/hooks.html',
       },
       {
         text: '索引',
-        link: '索引.md',
+        link: '/server-end/orm/sequelize/indexes.html',
       },
       {
-        text: '事物',
-        link: '事物.md',
+        text: '事务',
+        link: '/server-end/orm/sequelize/transaction.html',
       },
     ],
   },
@@ -50,8 +50,12 @@ export const SequelizeOrmSidebar = [
     prefix: 'practice',
     children: [
       {
-        text: 'CURD操作',
-        link: 'CURD操作.md',
+        text: 'CRUD操作',
+        link: '/server-end/orm/sequelize/db-crud.html',
+      },
+      {
+        text: '分页查询',
+        link: '/server-end/orm/sequelize/db-pagination.html',
       },
     ],
   },

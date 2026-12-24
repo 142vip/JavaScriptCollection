@@ -5,23 +5,23 @@ export const KoaSidebar = [
     children: [
       {
         text: '基本介绍',
-        link: '基本介绍.md',
+        link: '/server-end/framework/koa-tutorial/base-introduce.html',
       },
       {
         text: 'Application对象',
-        link: 'Application对象.md',
+        link: '/server-end/framework/koa-tutorial/application.html',
       },
       {
         text: 'Context上下文',
-        link: 'Context上下文.md',
+        link: '/server-end/framework/koa-tutorial/context.html',
       },
       {
         text: 'Request对象',
-        link: 'Request对象.md',
+        link: '/server-end/framework/koa-tutorial/request.html',
       },
       {
         text: 'Response对象',
-        link: 'Response对象.md',
+        link: '/server-end/framework/koa-tutorial/response.html',
       },
     ],
   },

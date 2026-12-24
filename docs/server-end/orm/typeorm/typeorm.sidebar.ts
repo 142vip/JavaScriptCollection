@@ -5,7 +5,7 @@ export const TypeormSidebar = [
     children: [
       {
         text: '快速入门',
-        link: '快速入门.md',
+        link: '/server-end/orm/typeorm/quick-start.html',
       },
     ],
   },

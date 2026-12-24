@@ -51,7 +51,7 @@ console.log(_.chunk(['a', 'b', 'c', 'd'], 3))
 
 以下列举出常用的函数，**有的很容易忘记**
 
-![](images/lodash.png)
+![Lodash](images/lodash.png)
 
 ## 实际使用
 

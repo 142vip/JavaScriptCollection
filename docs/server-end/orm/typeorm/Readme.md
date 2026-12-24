@@ -5,7 +5,7 @@ permalink: /server-end/typeorm
 
 # TypeORM
 
-![](images/typeorm-logo.png)
+![TypeORM Logo](images/typeorm-logo.png)
 
 `TypeORM` 是一个`ORM`框架，可以运行在 `NodeJS`、`Browser`、`Cordova`、`PhoneGap`、`Ionic`、`React Native`、`Expo` 和 `Electron`
 平台上，可以与 `TypeScript` 和 `JavaScript`一起使用。
