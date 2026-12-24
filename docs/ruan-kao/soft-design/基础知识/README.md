@@ -4,9 +4,9 @@ permalink: /ruan-kao/soft-design/basics.html
 ---
 # 基础知识（上午）
 
-每篇文档将 **知识点、易错难点、真题常见设问** 写在一起，避免「看完重点还要翻难点」的重复劳动；文末附 **速记表** 供背诵与进考场前过一遍。
+每篇文档把知识点、易错点和常见设问放在一起，不用看完重点再翻难点；文末有速记表，方便考前过一遍。
 
-**建议搭配**：[专题速记与拿分要点](/ruan-kao/soft-design/topics/topic-cram.html)、[考试技巧与复习路线](/ruan-kao/soft-design/topics/exam-skills.html)、[真题统计与命题套路](/ruan-kao/soft-design/topics/paper-patterns.html)、[专业英语应试](/ruan-kao/soft-design/topics/english.html)。
+**建议搭配**：[专题速记](/ruan-kao/soft-design/topics/topic-cram.html)、[考试技巧与复习路线](/ruan-kao/soft-design/topics/exam-skills.html)、[真题统计与命题套路](/ruan-kao/soft-design/topics/paper-patterns.html)、[专业英语](/ruan-kao/soft-design/topics/english.html)。
 
 ## 文档索引
 
