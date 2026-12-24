@@ -1,3 +1,10 @@
+import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
+import {
+  createVipViteBuildPlugin,
+  defineVipVuepressConfig,
+  getVipHopeTheme,
+  handleImportCodePath,
+} from '@142vip/vuepress'
 import {
   copyrightHtmlStr,
   footerHtmlStr,
@@ -9,16 +16,10 @@ import {
   siteDevPort,
   siteHead,
   siteLogo,
+  siteLogoDark,
   siteOrigin,
   siteTitle,
-} from '.vuepress/config'
-import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
-import {
-  createVipViteBuildPlugin,
-  defineVipVuepressConfig,
-  getVipHopeTheme,
-  handleImportCodePath,
-} from '@142vip/vuepress'
+} from './.vuepress/config'
 
 /**
  * VuePress 站点配置
@@ -28,7 +29,7 @@ import {
  * - `author` / `docsDir` / `docsBranch` / `contributors` 由 `getVipHopeTheme` 默认注入
  * - 大文档站 chunk 告警用包内 `createVipViteBuildPlugin`
  * - 文档路由依赖各 md 的 frontmatter `permalink`
- * - 侧边栏 `.md` 链接经 `resolveSidebarPermalinks` 对齐 permalink
+ * - 侧边栏链接直接使用页面 permalink
  */
 export default defineVipVuepressConfig({
   base: siteBase,
@@ -66,6 +67,7 @@ export default defineVipVuepressConfig({
       end: ['Language', 'Outlook', 'Repo', 'Search'],
     },
     logo: siteLogo,
+    logoDark: siteLogoDark,
     hostname: siteOrigin,
     // 页脚
     footer: footerHtmlStr,
