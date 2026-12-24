@@ -5,7 +5,7 @@ permalink: /read-books/cs-books/better-nodejs.html
 
 # 更了不起的Node.js
 
-![](./images/better-nodejs.png)
+![更了不起的 Node.js 封面](./images/better-nodejs.png)
 
 《狼书（卷1）：更了不起的Node.js》以`Node.js`为主，讲解了`Node.js`的基础知识、开发调试方法、源码原理和应用场景，
 旨在向读者展示如何通过最新的`Node.js`和`npm`编写出更具前端特色、更具工程化优势的代码。
@@ -48,7 +48,7 @@ Atwood定律：
 
 > Node.js是可扩展的适合用于构建高性能Web应用的最简单的解决方案（**适合构建Web应用、高性能、简单、可拓展**）
 
-##### 适合构建Web应用
+#### 适合构建Web应用
 
 - 构建网站：用Node.js做入门开发和传统的Java、PHP开发并没有什么区别。构建成功的应用是典型的单体式应用。
 - 构建API：后端API接口开发用于数据库访问，将返回的数据进行包裹，以HTTP形式返回；API Proxy针对前端使用的API进行优化，使前端开发更人性化。
@@ -405,10 +405,12 @@ const boy = new Boy('Tim')
 ```js
 // 类似箭头函数 可读性不强
 const map = fn => array => array.map(fn)
+```
 
+```js
 // 等价于
-const map = fn => {
-  return array => {
+const map = (fn) => {
+  return (array) => {
     return array.map(fn)
   }
 }
@@ -701,11 +703,11 @@ module.exports = () => {
 
 Node.js对模块的定义非常简单，主要分为模块应用、模块定义和模块标识三个部分。
 
-##### require
+#### require
 
 > 用来引用模块
 
-##### export
+#### export
 
 > 用来导出模块，包括标识符(identifier)和模块内容(contents)
 
@@ -965,11 +967,11 @@ export {foot as test}
 
 ```js
 // 导出var定义的foo变量
-export var foo;
+export var foo
 // 导出const定义的woo变量
-export const woo;
+export const woo = 'woo'
 // 导出let定义的test变量
-export let test;
+export let test
 ```
 
 函数也可以类似变量进行导出
@@ -1001,6 +1003,7 @@ export class MyClass {
 >
 > 值得注意的是：
 
+<!-- eslint-skip -->
 ```js
 
 export default function myFunc(){
@@ -1161,7 +1164,7 @@ function test(err, data) {
 
 但从代码语义上说，非空的err属于程序异常，而空的err相当于能够正常返回结果，不存在异常。
 
-##### API写法约定
+#### API写法约定
 
 - 模块应该暴露错误优先的回调接口
 
@@ -1178,19 +1181,20 @@ module.exports = function (dragonName, callback) {
 **只有同步代码才能使用try-catch，在回调函数中不能随意使用！**经典异常捕获方法：
 
 ```js
-const fs = require('fs');
+const fs = require('fs')
 
 function readJSON(filePath, callback) {
   fs.readFile(filePath, function (err, data) {
-    const parsedJSON;
+    let parsedJSON
     // 错误处理
     if (err) {
-      return callback(err);
+      return callback(err)
     }
     // 解析
     try {
       parsedJSON = JSON.parse(data)
-    } catch (exception) {
+    }
+    catch (exception) {
       return callback(exception)
     }
 
@@ -1198,7 +1202,6 @@ function readJSON(filePath, callback) {
     return callback(null, parsedJSON)
   })
 }
-
 ```
 
 ### EventEmitter

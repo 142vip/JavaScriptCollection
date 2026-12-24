@@ -6,23 +6,23 @@ export const ReadBooksSidebar = [
     children: [
       {
         text: 'ES6标准入门',
-        link: 'ES6标准入门.md',
+        link: '/read-books/cs-books/standard-es6.html',
       },
       {
         text: '深入浅出Node.js',
-        link: '深入浅出的Node.js.md',
+        link: '/read-books/cs-books/base-nodejs.html',
       },
       {
         text: '更了不起的Node.js ',
-        link: '更了不起的Node.js.md',
+        link: '/read-books/cs-books/better-nodejs.html',
       },
       {
         text: '分布式消息中间件实践',
-        link: '分布式消息中间件实践.md',
+        link: '/read-books/cs-books/middleware-practice.html',
       },
       {
         text: '高性能Web服务器详解',
-        link: '高性能Web服务器详解.md',
+        link: '/read-books/cs-books/high-performance-web-server.html',
       },
     ],
   },
@@ -33,27 +33,27 @@ export const ReadBooksSidebar = [
     children: [
       {
         text: '好的孤独',
-        link: '好的孤独.md',
+        link: '/read-books/not-cs-book/good-alone.html',
       },
       {
         text: '好的爱情',
-        link: '好的爱情.md',
+        link: '/read-books/not-cs-book/good-love.html',
       },
       {
         text: '在细雨中呼喊',
-        link: '在细雨中呼喊.md',
+        link: '/read-books/not-cs-book/shouting-drizzle.html',
       },
       {
         text: '第七天',
-        link: '第七天.md',
+        link: '/read-books/not-cs-book/seven-day.html',
       },
       {
         text: '文城',
-        link: '文城.md',
+        link: '/read-books/not-cs-book/wen-city.html',
       },
       {
         text: '兄弟',
-        link: '兄弟.md',
+        link: '/read-books/not-cs-book/brother.html',
       },
     ],
   },

@@ -5,7 +5,7 @@ permalink: /read-books/cs-books/base-nodejs.html
 
 # 深入浅出Node.js
 
-![](./images/base-nodejs.png)
+![深入浅出 Node.js 封面](./images/base-nodejs.png)
 
 从不同的视角介绍了 Node 内在的特点和结构，很经典、非常推荐阅读
 
@@ -763,7 +763,7 @@ Node中实现IPC通道的是管道（pipe）技术，具体细节由libuv提供
 
 表现在**应用层**上的进程间通信只是简单的message事件和send()方法
 
-![](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/IPC.3x3dokkcglg0.png)
+![IPC 通信示意图](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/IPC.3x3dokkcglg0.png)
 
 父进程在实际创建子进程之前，会创建IPC通道并监听，再真正地创建出子进程，并通过环境变量`NODE_CHANNEL_FD` 来告诉子进程这个IPC通道的**文件描述符**
 
@@ -781,7 +781,7 @@ Node中实现IPC通道的是管道（pipe）技术，具体细节由libuv提供
 
 > 让每个进程监听不同的端口，其中主进程监听主要端口（例如：80），主进程主要是对外接收所有的网络请求，再将这些请求分别代理（这里可以加入负载策略）到不同的端口的进程上；
 
-![](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/muti_process.44jsjnokksu0.png)
+![多进程示意图](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/muti_process.44jsjnokksu0.png)
 
 通过主进程的代理（联想一下网关、Nginx这种）,可以避免端口不能重复监听的问题，当然也是可以在代理进程上做适当的负载均衡，使得每个子进程都可以较为均衡地执行任务。
 
@@ -840,7 +840,7 @@ process.on('message', (message, server) => {
 上面这种方案，能够保证端口不冲突，但是socket请求过来后，请求会在主进程、工作进程上做处理，对于主进程而言，应该是做分发、管理子进程的，具体业务都是放在子进程上处理，因此还需要改造，很神奇的做法是：**
 主进程发送完句柄给子进程，就将自己关闭，此时所有的工作进程都是孤儿进程了，但是这并不会导致端口冲突，相反能够让业务都在工作进程上处理**
 
-![](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/main_process_close.789jzjaj49o0.png)
+![主进程关闭示意图](https://cdn.jsdelivr.net/gh/lir0115/images@main/nodejs_book/main_process_close.789jzjaj49o0.png)
 
 ##### 端口被工作进程共同监听
 
@@ -918,7 +918,7 @@ cluster.schedulingPolicy = cluster.SCHED_NONE
 
 当然，也可以在环境变量中配置`NODE_CLUSTER_SCHED_POLICY`的值
 
-```js
+```bash
 export NODE_CLUSTER_SCHED_POLICY=rr
 export NODE_CLUSTER_SCHED_POLICY=none
 ```

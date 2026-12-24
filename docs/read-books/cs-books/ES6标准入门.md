@@ -7,7 +7,7 @@ toc:
 
 # ES6标准入门
 
-![](./images/es6-standard.png)
+![ES6 标准入门封面](./images/es6-standard.png)
 
 `ES6`是下一代`JavaScript`语言标准的统称，每年6月发布一次修订版，迄今为止已经发布了3个版本，分别是`ES2015`、`ES2016`、`ES2017`。
 本书根据`ES2017`标准，详尽介绍了所有新增的语法，对基本概念、设计目的和用法进行了清晰地讲解，给出了大量简单易懂的示例。
@@ -151,6 +151,7 @@ if (true) {
 
 > let不允许在相同作用域内，重复声明同一个变量。
 
+<!-- eslint-skip -->
 ```js
 // 报错
 function func() {
@@ -265,6 +266,7 @@ catch (e) {
 
 > ES6 规定，块级作用域之中，**函数声明语句的行为类似于let，在块级作用域之外不可引用。**
 
+<!-- eslint-skip -->
 ```js
 function f() {
   console.log('outside')
@@ -373,6 +375,7 @@ function f() {
 
 另外，还有一个需要注意的地方。`ES6` 的块级作用域必须有大括号，如果没有大括号，`JavaScript` 引擎就认为不存在块级作用域。
 
+<!-- eslint-skip -->
 ```js
 // 第一种写法，报错
 if (true) let x = 1;
@@ -448,6 +451,7 @@ if (true) {
 
 **const声明的常量，也与let一样不可重复声明。**
 
+<!-- eslint-skip -->
 ```js
 var student = 'tom'
 let gender = 'girl'
@@ -567,6 +571,7 @@ function getGlobal() {
 
 > `ES6` 允许按照一定模式，从数组和对象中提取值，对变量进行赋值，这被称为解构（`Destructuring`）。
 
+<!-- eslint-skip -->
 ```js
 // 变量赋值
 let a = 1;
@@ -581,6 +586,7 @@ let [a, b, c] = [1, 2, 3]
 
 本质上，这种写法属于“**模式匹配**”，只要等号两边的模式相同，左边的变量就会被赋予对应的值。
 
+<!-- eslint-skip -->
 ```js
 // 嵌套解构
 let [foo, [[bar], baz]] = [1, [[2], 3]];
@@ -622,6 +628,7 @@ d // 4
 
 如果等号的右边不是数组（正确的说：不属于可以遍历的结构）,就会报错
 
+<!-- eslint-skip -->
 ```js
 // 解构时会报错
 let [foo] = 1;
@@ -648,6 +655,7 @@ x // "a"
 
 解构赋值允许指定默认值。
 
+<!-- eslint-skip -->
 ```js
 let [foo = true] = [];
 foo // true
@@ -659,6 +667,7 @@ let [x, y = 'b'] = ['a', undefined]; // x='a', y='b'
 
 **ES6 内部使用严格相等运算符（===），判断一个位置是否有值。所以，只有当一个数组成员严格等于undefined，默认值才会生效。**
 
+<!-- eslint-skip -->
 ```js
 // undefined情况
 let [x = 1] = [undefined];
@@ -697,6 +706,7 @@ else {
 
 默认值可以引用解构赋值的其他变量，但该变量必须已经声明
 
+<!-- eslint-skip -->
 ```js
 let [x = 1, y = x] = [];     // x=1; y=1
 let [x = 1, y = x] = [2];    // x=2; y=2
@@ -806,6 +816,7 @@ msg // "Something went wrong"
 
 **和数组的解构赋值一样，默认值生效的条件是，对象的属性值严格等于`undefined`**
 
+<!-- eslint-skip -->
 ```js
 
 let {x = 3} = {x: undefined}
@@ -878,6 +889,7 @@ len // 5
 
 **解构赋值时，如果等号右边是数值和布尔值，则会先转为对象。**
 
+<!-- eslint-skip -->
 ```js
 // 数值和布尔值的包装对象都有toString属性
 let {toString: s} = 123;
@@ -998,6 +1010,7 @@ let y = 2;
 
 > 函数只能返回一个值，如果要返回多个值，只能将它们放在数组或对象里返回
 
+<!-- eslint-skip -->
 ```js
 // 返回一个数组
 function example() {
@@ -1023,6 +1036,7 @@ let {foo, bar} = example();
 
 > 解构赋值可以方便地将一组参数与变量名对应起来。
 
+<!-- eslint-skip -->
 ```js
 // 参数是一组有次序的值
 function f([x, y, z]) {
@@ -1716,12 +1730,12 @@ Number.isNaN('true' / 'true') // true
 > 只有对于NaN才返回true，非NaN一律返回false。
 
 ```js
-isFinite(25) // true
+Number.isFinite(25) // true
 isFinite('25') // true
 Number.isFinite(25) // true
 Number.isFinite('25') // false
 
-isNaN(Number.NaN) // true
+Number.isNaN(Number.NaN) // true
 isNaN('NaN') // true
 Number.isNaN(Number.NaN) // true
 Number.isNaN('NaN') // false
@@ -1930,6 +1944,7 @@ b **= 3
 
 ES6 之前，不能直接为函数的参数指定默认值，只能采用变通的方法。
 
+<!-- eslint-skip -->
 ```js
 function log(x, y) {
   y = y || 'World';
@@ -1963,6 +1978,7 @@ if (typeof y === 'undefined') {
 
 使用参数默认值时，函数不能有同名参数
 
+<!-- eslint-skip -->
 ```js
 // 不报错
 function test(x, x, y) {
@@ -2210,6 +2226,7 @@ add(2, 5, 3) // 10
 
 rest 参数代替arguments变量
 
+<!-- eslint-skip -->
 ```js
 // arguments变量的写法
 function sortNumbers() {
@@ -2264,6 +2281,7 @@ function doSomething(a, b) {
 ES2016 做了一点修改，**ES2016中规定只要函数参数使用了默认值、解构赋值、或者扩展运算符，那么函数内部就不能显式设定为严格模式，否则会报错。
 **
 
+<!-- eslint-skip -->
 ```js
 
 // 报错
@@ -2426,6 +2444,7 @@ const fn = () => void doesNotReturn()
 
 箭头函数可以与变量解构结合使用。
 
+<!-- eslint-skip -->
 ```js
 const full = ({first, last}) => first + ' ' + last;
 
@@ -2734,6 +2753,7 @@ console.log(...[1, 2])
 
 由于扩展运算符可以展开数组，所以不再需要apply方法，将数组转为函数的参数了。
 
+<!-- eslint-skip -->
 ```js
 // ES5 的写法
 function test(x, y, z) {
@@ -2768,6 +2788,7 @@ Math.max(14, 3, 77);
 由于 JavaScript 不提供求数组最大元素的函数，所以只能**套用`Math.max`函数，将数组转为一个参数序列，然后求最大值。**
 有了扩展运算符以后，就可以直接用`Math.max`了。
 
+<!-- eslint-skip -->
 ```js
 // ES5的 写法
 var arr1 = [0, 1, 2];
@@ -2819,6 +2840,7 @@ a1 // [1, 2]
 
 a1会返回原数组的克隆，再修改a2就不会对a1产生影响。
 
+<!-- eslint-skip -->
 ```js
 // 扩展运算符提供了复制数组的简便写法【都是克隆】。
 const a1 = [1, 2];
@@ -2948,11 +2970,11 @@ const arr = [...map.keys()] // [1, 2, 3]
 **Generator 函数运行后，返回一个遍历器对象，因此也可以使用扩展运算符。**
 
 ```js
-const go = function () {
+function* go() {
   yield 1
   yield 2
   yield 3
-};
+}
 
 [...go()] // [1, 2, 3]
 ```
@@ -3243,6 +3265,7 @@ fill(value, startIndex, endIndex)
 
 **如果填充的类型为对象，那么被赋值的是同一个内存地址的对象，而不是深拷贝对象。**
 
+<!-- eslint-skip -->
 ```js
 let arr = new Array(3).fill({name: "Mike"});
 arr[0].name = "Ben";
@@ -3572,6 +3595,7 @@ arr1.concat(arr2,arr3)
 
 > 与解构赋值的结合，可以帮助生成数组
 
+<!-- eslint-skip -->
 ```js
 // ES5
 const a = list[0]
@@ -3614,6 +3638,7 @@ const d = new Date(...fields)
 
 ES6 允许在大括号里面，直接写入变量和函数，作为对象的属性和方法
 
+<!-- eslint-skip -->
 ```js
 // 属性名就是变量名, 属性值就是变量值
 const foo = 'bar';
@@ -3626,6 +3651,7 @@ const baz = {foo: foo};
 
 除了属性简写，方法也可以简写。
 
+<!-- eslint-skip -->
 ```js
 function test(x, y) {
   return {x, y};
@@ -3758,6 +3784,7 @@ obj.hello() // hi
 
 注意，属性名表达式与简洁表示法，不能同时使用，会报错。
 
+<!-- eslint-skip -->
 ```js
 // 报错
 const foo = 'bar';
@@ -3983,6 +4010,7 @@ obj.find() // "hello"
 
 **注意，super关键字表示原型对象时，只能用在对象的方法之中，用在其他地方都会报错。**
 
+<!-- eslint-skip -->
 ```js
 // 报错
 const obj = {
@@ -4035,6 +4063,7 @@ obj.foo() // "world"
 
 如果读取对象内部的某个属性，往往需要判断一下该对象是否存在
 
+<!-- eslint-skip -->
 ```js
 // 错误的写法
 const firstName = message.body.user.firstName;
@@ -4072,6 +4101,7 @@ iterator.return?.()
 
 `iterator.return`如果有定义，就会调用该方法，否则`iterator.return`直接返回`undefined`，不再执行`?.`后面的部分。
 
+<!-- eslint-skip -->
 ```js
 if (myForm.checkValidity?.() === false) {
   // 表单校验失败
@@ -4144,6 +4174,7 @@ a == null ? undefined : delete a.b
 
 以下写法是禁止的，会报错。
 
+<!-- eslint-skip -->
 ```js
 // 构造函数
 new a?.()
@@ -4469,6 +4500,7 @@ function clone(origin) {
 
 - 合并多个对象
 
+<!-- eslint-skip -->
 ```js
 // 将多个对象合并到某个对象
 const merge =
@@ -4578,6 +4610,7 @@ function shallowMerge(target, source) {
 
 `__proto__`属性（前后各两个下划线），用来读取或设置当前对象的原型对象（`prototype`）。目前，所有浏览器（包括 `IE11`）都部署了这个属性。
 
+<!-- eslint-skip -->
 ```js
 // es5 的写法
 const obj = {
@@ -4803,19 +4836,21 @@ map // Map { name: "bob", age: 24 }
 
 ```js
 // Generator函数的版本
-function entries(obj) {
+function* entries(obj) {
   for (let key of Object.keys(obj)) {
-    yield [key, obj[key]];
+    yield [key, obj[key]]
   }
 }
+```
 
+```js
 // 非Generator函数的版本
 function entries(obj) {
-  let arr = [];
+  let arr = []
   for (let key of Object.keys(obj)) {
-    arr.push([key, obj[key]]);
+    arr.push([key, obj[key]])
   }
-  return arr;
+  return arr
 }
 ```
 
