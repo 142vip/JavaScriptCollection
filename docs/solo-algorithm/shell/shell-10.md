@@ -1,9 +1,9 @@
 ---
-title: 算法相关文档格式模版
+title: SHELL-10 第二列是否有重复
 permalink: /solo-algorithm/shell/shell-10.html
 ---
 
-# 算法相关文档格式模版
+# SHELL-10 第二列是否有重复
 
 ## 题目链接
 
@@ -11,7 +11,7 @@ permalink: /solo-algorithm/shell/shell-10.html
 
 ## 题目描述
 
-给定一个nowcoder.txt文件，其中有3列信息，如下：
+给定一个 `nowcoder.txt` 文件，其中有 3 列信息，如下：
 
 ```text
 20201001 python 99
@@ -26,7 +26,9 @@ permalink: /solo-algorithm/shell/shell-10.html
 20201006 go 97
 ```
 
-编写一个shell脚本来检查文件第二列是否有重复，且有几个重复，并提取出重复的行的第二列信息（先按次数排序，如果次数相同，按照单词字母顺序排序），输入如下：
+编写一个 shell 脚本，检查文件第二列是否有重复、各重复几次，并提取出重复行的第二列信息。要求先按重复次数排序，次数相同再按单词字母顺序排序。
+
+示例输出：
 
 ```text
 2 java
@@ -35,8 +37,17 @@ permalink: /solo-algorithm/shell/shell-10.html
 
 ## 刷题思路
 
+用 `awk` 统计第二列 `$2` 的出现次数，`END` 阶段只输出次数大于 1 的项，格式为“次数 单词”。
+
+排序要求有两个维度，交给 `sort -k1,1n -k2,2`：先按第 1 列数字升序，再按第 2 列字典序升序。
+
 ## 代码实现
 
-@[code bash](@algorithm/shell/shell-1.sh)
+@[code bash](@algorithm/shell/shell-10.sh)
 
 ## 一些建议
+
+- “重复”通常指出现次数大于 1，所以过滤条件写 `count[word] > 1`，不要写成 `>= 1`
+- 如果题目要的是所有第二列的值，只是按次数排序，那才不过滤
+- 这里第二列可能包含 `c++`、`shell` 这类字符串，确保 awk 按空白分列而不是按 `:` 等其他分隔符分列
+- 日志、名单做去重统计时，先确认“重复”的判定列，再决定是否只输出重复项
