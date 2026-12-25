@@ -4,6 +4,59 @@ All notable changes to this project will be documented in this file. See [Conven
 
 <!-- #region recent-alpha -->
 
+## v0.0.2-alpha.28 (2026-12-25)
+
+### ✨ Features
+
+- 新增系统架构师模块，优化导航 &nbsp;-&nbsp; by **142vip.cn** in https://github.com/mmdapl/JavaScriptCollection/issues/239 [<samp>(08c57)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/08c57d5)
+- **algorithm**:
+  - 补全必刷 Top101 题解文档与 JS/TS 双版本实现 &nbsp;-&nbsp; by **chufan** [<samp>(5ef60)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/5ef60ce)
+- **site**:
+  - 改造首页与页脚展示并更新站点视觉资产 &nbsp;-&nbsp; by **chufan** [<samp>(82103)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/8210375)
+
+### 🐛 Bug Fixes
+
+- **ci**:
+  - 锁定 Node 25.9.0 / pnpm 9.15.0 并升级流水线 &nbsp;-&nbsp; by **chufan** [<samp>(d53ad)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/d53adf1)
+
+### 💅 Refactors
+
+- **algorithm**:
+  - 剑指 Offer 代码按 `js` / `ts` 目录拆分并同步题解文档 &nbsp;-&nbsp; by **chufan** [<samp>(6d316)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/6d3165a)
+- **site**:
+  - 精简导航并移除侧边栏 permalink 解析 &nbsp;-&nbsp; by **chufan** [<samp>(7f9bb)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/7f9bbb7)
+
+### 📖 Documentation
+
+- 移除迁移至主站的杂记页面并新增 AI AGENT 模块 &nbsp;-&nbsp; by **chufan** [<samp>(b5355)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/b5355a1)
+- 更新 README 阅读清单链接与项目说明 &nbsp;-&nbsp; by **chufan** [<samp>(34e2c)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/34e2c5b)
+- **algorithm**:
+  - 完善 Shell 算法题解并同步修正脚本实现 &nbsp;-&nbsp; by **chufan** [<samp>(10e6c)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/10e6c9a)
+  - 新增基础算法笔记并完善算法导航索引 &nbsp;-&nbsp; by **chufan** [<samp>(8cc4d)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/8cc4df1)
+- **battle-interview**:
+  - 修复 Node 面试代码示例并统一侧边栏链接 &nbsp;-&nbsp; by **chufan** [<samp>(ed145)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/ed145ca)
+- **develop-skill**:
+  - 补充开发技巧导览并统一侧边栏链接 &nbsp;-&nbsp; by **chufan** [<samp>(bdd4b)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/bdd4b21)
+- **express**:
+  - 为示例 README 图片补充 alt 文本 &nbsp;-&nbsp; by **chufan** [<samp>(4eb18)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/4eb18d7)
+- **front-end**:
+  - 补齐前端文档页面并修复 Markdown 规则 &nbsp;-&nbsp; by **chufan** [<samp>(e9025)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/e9025e6)
+- **microservice**:
+  - 补充监控告警与 RPC 文档并统一侧边栏配置 &nbsp;-&nbsp; by **chufan** [<samp>(32ef1)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/32ef19b)
+- **read-books**:
+  - 修复读书笔记示例代码并统一侧边栏链接 &nbsp;-&nbsp; by **chufan** [<samp>(9bf5e)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/9bf5efc)
+  - 新增《了不起的Node.js》读书笔记页面 &nbsp;-&nbsp; by **chufan** [<samp>(67f11)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/67f110e)
+- **ruan-kao**:
+  - 重写软考笔记并补充真题 Java 代码 &nbsp;-&nbsp; by **chufan** [<samp>(8eb5b)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/8eb5b4f)
+- **server-end**:
+  - 补齐后端文档并统一侧边栏配置 &nbsp;-&nbsp; by **chufan** [<samp>(ba3cf)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/ba3cf4e)
+
+### 📦 Build
+
+- 升级 `@142vip` 工具链依赖并精简构建脚本 &nbsp;-&nbsp; by **chufan** [<samp>(835a1)</samp>](https://github.com/mmdapl/JavaScriptCollection/commit/835a1b6)
+
+**Release New Version v0.0.2-alpha.28 [👉 View Changes On GitHub](https://github.com/mmdapl/JavaScriptCollection/compare/v0.0.2-alpha.27...v0.0.2-alpha.28)**
+
 ## v0.0.2-alpha.27 (2026-09-22)
 
 ### ✨ Features
