@@ -28,4 +28,13 @@ permalink: /front-end/base-begin/html-correlation.html
 
 ## 元素
 
-`<p>` 元素
+标签是写在源码中的标记。以 `<p>` 元素为例，下面的段落包含起始标签、文字、一个链接和结束标签：
+
+```html
+<p id="intro">先读<a href="#example">示例</a>，再看说明。</p>
+<h2 id="example">示例</h2>
+```
+
+`<p>` 和 `</p>` 标出段落边界，中间的文字和 `a` 都属于该段落。点击「示例」会定位到 `id="example"` 的标题。用控制台检查 `document.querySelector('#intro').children.length`，结果为 `1`：`children` 只统计子元素，不统计两侧的文本节点。
+
+为什么不能把标题也包在这个段落里？浏览器解析 HTML 时，遇到 `<h2>` 会自动结束前面的段落。把 `<p>说明<h2>示例</h2></p>` 放进 HTML 文件，在开发者工具的「元素」面板里会看到标题与段落同级，末尾还会多出一个空段落。这也是 `p h2` 匹配不到标题的原因。参见 [MDN：段落元素](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/p)。
