@@ -52,6 +52,16 @@ permalink: /server-end/design-patterns/mvc-mode.html
 
 通过例子创建模型、视图和控制器的实例， 演示添加新任务、更新任务状态和更新视图的过程。
 
-### TypeScript
-
+::: code-tabs#design-patterns-mvc
+@tab TS
 @[code ts](@code/design-patterns/MVC模式/MVCPattern.ts)
+
+@tab JS
+@[code js](@code/design-patterns/MVC模式/MVCPattern.js)
+
+@tab C
+@[code c](@code/design-patterns/MVC模式/MVCPattern.c)
+
+@tab Java
+@[code java](@code/design-patterns/MVC模式/MVCPattern.java)
+:::

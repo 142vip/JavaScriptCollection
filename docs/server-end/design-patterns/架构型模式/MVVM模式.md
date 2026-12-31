@@ -56,3 +56,20 @@ View <- ViewModel <-> Model
   的代码有问题，数据绑定使得一个位置的`Bug`可能被快速传递到别的位置，要定位原始出问题的地方就变得不那么容易了。
 
 ## 代码实现
+
+购物车把件数和单价存在模型里。视图模型负责接收输入、计算应付金额并通知视图。这里用一次回调演示更新方向，不依赖框架的响应式系统。
+
+```js
+function cartViewModel(cart, render) {
+  return {
+    setCount(count) {
+      cart.count = count
+      render(`合计 ${cart.count * cart.price} 元`)
+    },
+  }
+}
+
+const model = { count: 1, price: 12 }
+const view = cartViewModel(model, text => console.log(text))
+view.setCount(3) // 合计 36 元
+```

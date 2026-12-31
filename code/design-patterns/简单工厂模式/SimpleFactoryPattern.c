@@ -1,52 +1,46 @@
 /**
  * 简单工厂模式
- * - C语言实现
+ * - C 语言实现
  */
-
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 typedef struct {
-    void (*operation)();
+    void (*operation)(void);
 } Product;
 
-void ConcreteProductA_operation() {
+void ConcreteProductA_operation(void) {
     printf("ConcreteProductA operation.\n");
 }
 
-void ConcreteProductB_operation() {
+void ConcreteProductB_operation(void) {
     printf("ConcreteProductB operation.\n");
 }
 
-typedef struct {
-    Product* (*createProduct)(const char*);
-} SimpleFactory;
-
 Product* SimpleFactory_createProduct(const char* type) {
+    Product* product = (Product*)malloc(sizeof(Product));
     if (strcmp(type, "A") == 0) {
-        Product* product = (Product*)malloc(sizeof(Product));
         product->operation = ConcreteProductA_operation;
         return product;
     } else if (strcmp(type, "B") == 0) {
-        Product* product = (Product*)malloc(sizeof(Product));
         product->operation = ConcreteProductB_operation;
         return product;
     } else {
-        printf(stderr, "Invalid product type.\n");
+        free(product);
+        fprintf(stderr, "Invalid product type.\n");
         exit(1);
     }
 }
 
-// 使用示例
-void main(){
-  SimpleFactory factory = {SimpleFactory_createProduct};
+int main(void) {
+    Product* productA = SimpleFactory_createProduct("A");
+    productA->operation(); // 输出: ConcreteProductA operation.
+    free(productA);
 
-  Product* productA = factory.createProduct("A");
-  productA->operation(); // 输出: ConcreteProductA operation.
+    Product* productB = SimpleFactory_createProduct("B");
+    productB->operation(); // 输出: ConcreteProductB operation.
+    free(productB);
 
-  Product* productB = factory.createProduct("B");
-  productB->operation(); // 输出: ConcreteProductB operation.
-
-  free(productA);
-  free(productB);
+    return 0;
 }

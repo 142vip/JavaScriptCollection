@@ -28,11 +28,11 @@ function processMarkdownFiles() {
   const tmpPath = process.cwd()
   const currentPath = path.join(tmpPath, '设计原则')
   const files = fs.readdirSync(currentPath)
-  console.log(currentPath)
+  process.stdout.write(`${currentPath}\n`)
   files
     // .filter(file => file.includes('test命令.md'))
     .forEach((file) => {
-      console.log(file)
+      process.stdout.write(`${file}\n`)
       if (path.extname(file) === '.md') {
         const filePath = path.join(currentPath, file)
         const content = fs.readFileSync(filePath, 'utf8')

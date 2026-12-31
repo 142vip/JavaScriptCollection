@@ -1,6 +1,6 @@
 /**
  * 简单工厂模式
- * - java实现
+ * - Java 实现
  */
 interface Product {
     void operation();
@@ -30,8 +30,7 @@ class SimpleFactory {
     }
 }
 
-// 使用示例
-public class Main {
+public class SimpleFactoryPattern {
     public static void main(String[] args) {
         SimpleFactory factory = new SimpleFactory();
 
