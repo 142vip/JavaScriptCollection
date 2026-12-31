@@ -1,6 +1,7 @@
 export const SoftDesignSidebar = [
   {
     text: '基础知识（上午考试）',
+    icon: 'lucide:book-open',
     link: '/ruan-kao/soft-design/basics.html',
     children: [
       { text: '计算机组成与体系结构', link: '/ruan-kao/soft-design/basics/computer-org.html' },
@@ -15,6 +16,7 @@ export const SoftDesignSidebar = [
   },
   {
     text: '应用技术（下午考试）',
+    icon: 'lucide:laptop',
     link: '/ruan-kao/soft-design/applied.html',
     children: [
       { text: '数据流图与结构化分析', link: '/ruan-kao/soft-design/applied/dfd.html' },
@@ -27,6 +29,7 @@ export const SoftDesignSidebar = [
   },
   {
     text: '专题突破',
+    icon: 'lucide:target',
     link: '/ruan-kao/soft-design/topics.html',
     children: [
       { text: '考试技巧与复习路线', link: '/ruan-kao/soft-design/topics/exam-skills.html' },
