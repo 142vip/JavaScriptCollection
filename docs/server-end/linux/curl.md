@@ -421,3 +421,6 @@ curl --user-agent "Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTM
 ```
 
 ## 参考资料
+
+- [curl 命令行手册](https://curl.se/docs/manpage.html)：按参数查找用法和版本要求。
+- [curl 退出码](https://everything.curl.dev/cmdline/exitcode.html)：区分连接失败、超时和传输错误。

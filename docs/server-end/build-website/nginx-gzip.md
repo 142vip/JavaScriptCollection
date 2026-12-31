@@ -9,9 +9,21 @@ permalink: /server-end/nginx-gzip.html
 
 ## 安装compression-webpack-plugin
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
 ```bash
-npm compression-webpack-plugin --save-dev
+pnpm add -D compression-webpack-plugin
 ```
+
+@tab npm
+
+```bash
+npm install -D compression-webpack-plugin
+```
+
+:::
 
 ## 配置vue.config.js文件
 

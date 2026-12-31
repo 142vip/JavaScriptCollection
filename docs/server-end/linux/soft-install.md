@@ -1,88 +1,66 @@
 ---
-title: Linux下软件安装
+title: Linux 下安装常用工具
 permalink: /server-end/linux/soft-install.html
 ---
 
-# Linux下软件安装
+# Linux 下安装常用工具
 
-linux系统，主要分debian系和redhat系，还有其它自由的发布版本
+先看 `/etc/os-release` 确认发行版。Debian、Ubuntu 常用 APT，Fedora 和较新的 RHEL 系发行版常用 DNF。两边的软件包名不一定相同，例如 Vim 在 Fedora 上对应 `vim-enhanced`。
 
-- debian系主要有：`Debian`、`Ubuntu`、`Mint`等及其衍生版本；
-- redhat系主要有：`RedHat`、`Fedora`、`CentOs`等，
+## 通过包管理器安装
 
-在日常的服务端开发中，接触频率较高为：`Debian`、`Ubuntu`、`CentOs`，我们需要知道在不同类型的服务器中，掌握基础软件安装、卸载方式
-；
+在有管理权限的机器上，选择与系统对应的一组命令。先看清将要安装或替换的包，再确认操作。
 
-## RedHat系列
+::: code-tabs
 
-- 安装包格式：rpm包
-- 包管理工具 yum
-- 支持tar包
-
-## Debian系列
-
-- 安装包格式 deb包
-- 包管理工具 apt-get
-- 支持tar包
-
-## 包管理器
-
-### yum
-
-- 下载rpm安装包并自动安装
-- 一次性安装所有的依赖包
+@tab Debian / Ubuntu
 
 ```bash
-## 安装 -y 默认安装，不需要询问
-yum install xx
-## 卸载
-yum remove xxx
-## 更新
-yum update xxx
+sudo apt-get update
+sudo apt-get install curl wget vim gcc
 ```
 
-### apt-get
-
-- 可以用于运作deb包
+@tab Fedora / RHEL
 
 ```bash
-## 安装
-apt-get install
-##卸载
-apt-get remove
-## 更新
-apt-get update
+sudo dnf install curl wget vim-enhanced gcc
 ```
 
-### wget
+:::
 
-**本质是一个下载工具** 特点如下：
+`apt-get update` 更新的是软件包索引，不会把已安装的软件全部升级。安装后用 `command -v curl` 查看当前终端实际运行的路径。
 
-- 只管下载，不会安装
-- 安装的时候需要找rpm命令帮忙
-- 遵循协议：http fpt https这三个都是tcp/ip协议
+## wget 与 curl
+
+下载同一个文件，`wget` 用大写 `-O` 指定文件名，`curl` 用小写 `-o`。下面两条命令选一条即可。
 
 ```bash
-## 一般步骤：直接下载--->解压--->编译安装
-wget https://curl.haxx.se/download/curl-7.30.1.tar.gz
-#解压
-tar -xzvf  curl-7.30.1.tar.gz
-cd curl-7.30.1
-./configure
-## 编译安装
-make && make install
+wget -O example.html https://example.org/
+curl -fSL -o example.html https://example.org/
 ```
 
-当然，如果没有`wget`可以用包管理器下载，也可以使用`curl`命令来代替下载
+如果只想看响应头，使用 `curl -I https://example.org/`。遇到不支持 HEAD 方法的服务，换成普通 GET 请求再判断。更多示例见 [curl](./curl.md)。
+
+## Vim
+
+运行 `vim notes.txt`，按 `i` 进入插入模式。输入内容后按 Esc，输入 `:wq` 并回车即可保存退出。想放弃未保存的改动，用 `:q!`。
+
+## GCC
+
+新建 `hello.c`，写入下面的程序：
+
+```c
+#include <stdio.h>
+
+int main(void) {
+    puts("hello");
+    return 0;
+}
+```
 
 ```bash
-wget https://curl.haxx.se/download/curl-7.30.1.tar.gz
-## 替换curl -o 保存本地
-curl -O https://curl.haxx.se/download/curl-7.30.1.tar.gz
+gcc -Wall -Wextra hello.c -o hello
+./hello
 ```
 
-## curl
-
-## vim
-
-## gcc
+输出 `hello` 就说明编译、链接和执行都成功了。若提示缺少 `stdio.h`，检查系统的 C 库开发头文件是否安装。

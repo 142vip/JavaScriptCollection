@@ -5,7 +5,7 @@ permalink: /server-end/linux/base-install/mv.html
 
 # mv命令
 
-`mv`命令用来为文件或目录改名、或将文件或目录移入其它位置。
+`mv`命令用来为文件或目录改名、或将文件或目录移入其他位置。
 
 ## 语法
 
@@ -24,7 +24,7 @@ mv [OPTION] -t DIRECTORY SOURCE
 - `-n, --no-clobber`: 若指定目录已有同名文件，不覆盖此文件。
 - `--strip-trailing-slashes`: 从每个源中删除所有结尾的斜杠。
 - `-S, --suffix=SUFFIX`: 指定要用于所有备份文件的文件名后缀`SUFFIX`，默认值为`~`。
-- `-t, --target-directory=DIRECTORY`: 将所有源移动到目标目录中，此时目标目录在前，源文件在后。。
+- `-t, --target-directory=DIRECTORY`: 将所有源移动到目标目录中，此时目标目录在前，源文件在后。
 - `-T, --no-target-directory`: 将目标视为普通文件，而不是目录。
 - `-u, --update`: 如果文件较新，则不会覆盖，仅当目标文件早于源文件或目标文件不存在时才会发生移动。
 - `-v, --verbose`: 提供详细的输出，打印每个移动文件的名称。

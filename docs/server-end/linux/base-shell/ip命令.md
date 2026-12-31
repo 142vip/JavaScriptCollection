@@ -5,7 +5,7 @@ permalink: /server-end/linux/base-install/ip.html
 
 # ip命令
 
-`ip`命令与`ifconfig`命令类似，但比`ifconfig`命令更加强大，主要功能是用于显示或设置网络设备、路由和隧道的配置等，`ip`命令是`Linux`加强版的的网络配置工具，用于代替`ifconfig`命令。
+`ip`命令与`ifconfig`命令类似，但比`ifconfig`命令更加强大，主要功能是用于显示或设置网络设备、路由和隧道的配置等，`ip`命令是`Linux`加强版的网络配置工具，用于代替`ifconfig`命令。
 
 ## 语法
 

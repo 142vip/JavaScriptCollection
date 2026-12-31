@@ -1,11 +1,12 @@
 const fs = require('node:fs')
 const path = require('node:path')
+const process = require('node:process')
+const { inspect } = require('node:util')
 
 // 快速生成目录
 // eslint-disable-next-line no-unexpected-multiline
 (() => {
   function getCurrentDirectoryFiles() {
-    // eslint-disable-next-line node/prefer-global/process
     const currentPath = process.cwd()
 
     return fs.readdirSync(currentPath)
@@ -13,20 +14,18 @@ const path = require('node:path')
 
   // 用法示例：
   const files = getCurrentDirectoryFiles()
-  console.log(
-    files.filter(file => file.includes('.md'))
-      .map(file => ({
-        text: file.split('.md')[0],
-        link: file,
-      })),
-  )
+  const entries = files.filter(file => file.includes('.md'))
+    .map(file => ({
+      text: file.split('.md')[0],
+      link: file,
+    }))
+  process.stdout.write(`${inspect(entries)}\n`)
 })()
 
 /**
  * 批量生成URL链接
  */
 function processMarkdownFiles() {
-  // eslint-disable-next-line node/prefer-global/process
   const currentPath = process.cwd()
   const files = fs.readdirSync(currentPath)
 

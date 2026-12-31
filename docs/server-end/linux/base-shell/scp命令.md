@@ -5,7 +5,7 @@ permalink: /server-end/linux/base-install/scp.html
 
 # scp命令
 
-`scp`命令用于`Linux`之间复制文件和目录，`scp`是`secure copy`的缩写，是`Linux`系统下基于`ssh`登陆进行安全的远程文件拷贝命令，使用`scp`可以实现从本地系统到远程系统、从远程系统到本地系统、在本地系统的两个远程系统之间的复制传输。`scp`是加密的，`rcp`是不加密的，可以认为`scp`是`rcp`的加强版。
+`scp`命令用于`Linux`之间复制文件和目录，`scp`是`secure copy`的缩写，是`Linux`系统下基于 `ssh` 登录进行安全的远程文件拷贝命令，使用`scp`可以实现从本地系统到远程系统、从远程系统到本地系统、在本地系统的两个远程系统之间的复制传输。`scp`是加密的，`rcp`是不加密的，可以认为`scp`是`rcp`的加强版。
 
 ## 语法
 

@@ -18,7 +18,7 @@ Docker-Compose将所管理的容器分为三层，分别是:
 Docker-Compose运行目录下的所有文件（docker-compose.yml，extends文件或环境变量文件等）组成一个工程，若无特殊指定工程名即为当前目录名。
 一个工程当中可包含多个服务，每个服务中定义了容器运行的镜像，参数，依赖。
 
-一个服务当中可包括多个容器实例，Docker-Compose并没有解决负载均衡的问题，因此需要借助其它工具实现服务发现及负载均衡。
+一个服务当中可包括多个容器实例，Docker-Compose并没有解决负载均衡的问题，因此需要借助其他工具实现服务发现及负载均衡。
 
 Docker-Compose的工程配置文件默认为docker-compose.yml，可通过环境变量COMPOSE_FILE或-f参数自定义配置文件，其定义了多个有依赖关系的服务及每个服务运行的容器。
 使用一个Dockerfile模板文件，可以让用户很方便的定义一个单独的应用容器。
@@ -330,7 +330,7 @@ docker-compose exec [options] SERVICE COMMAND [ARGS...]
 - –privileged : 获取特权。
 - –user USER : 指定运行的用户。
 - -T : 禁用分配TTY，默认docker-compose exec分配TTY。
-- –index=index : 当一个服务拥有多个容器时，可通过该参数登陆到该服务下的任何服务，例如：docker-compose exec –index=1 web /bin/bash ，web服务中包含多个容器
+- –index=index : 当一个服务拥有多个容器时，可通过该参数登录到该服务下的任何服务，例如：docker-compose exec –index=1 web /bin/bash ，web服务中包含多个容器
 
 #### docker-compose port
 
