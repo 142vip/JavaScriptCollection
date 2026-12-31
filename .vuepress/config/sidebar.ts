@@ -1,5 +1,5 @@
 import { OPEN_SOURCE_ADDRESS } from '@142vip/open-source'
-import { defineVipNavbarConfig, defineVipSidebarConfig } from '@142vip/vuepress'
+import { defineVipNavbarConfig, defineVipSidebarConfig, VIP_ICON_WECHAT_MP } from '@142vip/vuepress'
 import { AlgorithmSidebar } from '../../docs/algorithm/algorithm.sidebar'
 import { BattleInterviewSidebar } from '../../docs/battle-interview/battle-interview.sidebar'
 import { DevelopSkillSidebar } from '../../docs/develop-skill/develop-skill.sidebar'
@@ -13,6 +13,7 @@ import {
   BaseSidebar,
   DesignPatternsSidebar,
   EggSidebar,
+  EsVersionSidebar,
   ExpressSidebar,
   KoaSidebar,
   LinuxSidebar,
@@ -27,70 +28,91 @@ import {
 } from '../../docs/server-end'
 import { SoloAlgorithmSidebar } from '../../docs/solo-algorithm/solo-algorithm.sidebar'
 
-/** 顶部导航栏 */
+// 顶栏标题直达软著首页，子菜单与侧栏共用后续步骤。
+const copyrightSteps = [
+  { text: '准备材料', icon: 'lucide:files', link: '/copyright/materials.html' },
+  { text: '提交与补正', icon: 'lucide:clipboard-check', link: '/copyright/review.html' },
+]
+
+// 考试页与顶栏直接共用入口，避免调整栏目时漏改一处。
+const exams = [
+  { text: '软件设计师（中级）', icon: 'lucide:monitor-cog', link: '/ruan-kao/soft-design.html' },
+  { text: '系统架构设计师（高级）', icon: 'lucide:layers', link: '/ruan-kao/architect.html' },
+]
+
 export const navbarConfig = defineVipNavbarConfig([
-  { text: '🔥 首页', link: '/' },
-  { text: '🧠 SOLO算法', children: SoloAlgorithmSidebar },
-  { text: '💡 Battle面试官', link: '/battle-interview/' },
+  { text: '首页', icon: 'lucide:house', link: '/', activeMatch: '^/$' },
+  { text: '算法', icon: 'lucide:binary', link: '/solo-algorithm/', children: SoloAlgorithmSidebar },
+  { text: '面试', icon: 'lucide:messages-square', link: '/battle-interview/' },
   {
-    // 编码开发子菜单过多，导航栏只保留一级模块入口，点击直接进入对应模块首页，具体章节由页面侧边栏承接
-    text: '💻 编码开发',
+    text: '开发',
+    icon: 'lucide:code-xml',
     children: [
-      { text: '🛠️ 开发技巧', link: '/develop-skill/' },
-      { text: '👩🏻‍💻 前端', link: '/front-end/' },
-      { text: '👨🏻‍💻 后端', link: '/server-end/' },
-      { text: '🕸️ 微服务架构', link: '/microservice/' },
-      { text: '🤖 AI AGENT开发', link: '/ai-agent/' },
+      { text: '开发技巧', icon: 'lucide:terminal', link: '/develop-skill/' },
+      { text: '前端', icon: 'lucide:layout-template', link: '/front-end/' },
+      // 设计模式有独立入口，不同时高亮「开发」。
+      { text: '后端', icon: 'lucide:server', link: '/server-end/', activeMatch: '^/server-end/(?!design-patterns)' },
+      { text: '微服务架构', icon: 'lucide:network', link: '/microservice/' },
     ],
   },
+  { text: '设计模式', icon: 'lucide:blocks', link: '/server-end/design-patterns/' },
+  { text: 'AI 开发', icon: 'lucide:workflow', link: '/ai-agent/' },
   {
-    text: '📖 能力提升',
+    text: '能力提升',
+    icon: 'lucide:graduation-cap',
     children: [
-      { text: '® 软著', link: '/copyright/' },
+      { text: '软著', icon: 'lucide:copyright', link: '/copyright/', children: copyrightSteps },
       {
         text: '考试',
+        icon: 'lucide:clipboard-check',
         link: '/ruan-kao.html',
-        children: [
-          { text: '👨🏻‍💻 软件设计师', link: '/ruan-kao/soft-design.html' },
-          { text: '💫 系统架构师', link: '/ruan-kao/architect.html' },
-        ],
+        children: exams,
       },
       {
         text: '读书',
+        icon: 'lucide:book-open',
         children: [
-          { text: '🕸️ 技术类', link: '/read-books/cs-books/' },
-          { text: '💫 文学类', link: '/read-books/not-cs-book/' },
+          { text: '技术类', icon: 'lucide:book-marked', link: '/read-books/cs-books/' },
+          { text: '文学类', icon: 'lucide:feather', link: '/read-books/not-cs-book/' },
         ],
       },
     ],
   },
   {
-    text: '👉 了解更多',
+    text: '了解更多',
+    icon: 'lucide:compass',
     children: [
-      { text: '📄 变更记录', link: '/changelog.html' },
-      { text: '📣 网站动态', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/history?target=code` },
-      {
-        text: '外链',
-        children: [
-          { text: '🎉 历史版本', link: `${OPEN_SOURCE_ADDRESS.GITHUB_REPO_JSC}/releases` },
-          { text: '🔗 常用站点', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/links` },
-          { text: '公众号文章', icon: '/assets/icons/wechat.png', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/wechat` },
-        ],
-      },
+      { text: '快速开始', icon: 'lucide:zap', link: '/quick-start.html' },
+      { text: '学习路线', icon: 'lucide:map', link: '/learning-path/' },
+      { text: '常用站点', icon: 'lucide:link', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/links` },
+      { text: '公众号文章', icon: VIP_ICON_WECHAT_MP, link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/wechat` },
+      { text: '网站动态', icon: 'lucide:radio', link: `${OPEN_SOURCE_ADDRESS.HOME_PAGE_DOMAIN_VIP}/extra/history?target=code` },
     ],
   },
 ])
 
-/**
- * 各模块侧边栏
- * - 路径键与 Hope 路由前缀一致
- * - 各页面链接直接使用 frontmatter `permalink`，由 `@142vip/vuepress` / Hope 原生解析
- */
+// 按公开路径匹配栏目；同一框架的教程、插件和实践共用一份侧栏。
 export const sidebarConfig = defineVipSidebarConfig({
+  '/learning-path': [
+    { text: '学习路线', link: '/learning-path/' },
+    { text: '大纲版', link: '/learning-path/outline.html' },
+    { text: '站点版', link: '/learning-path/site.html' },
+    { text: '公众号版', link: '/learning-path/wechat.html' },
+  ],
   '/algorithm': AlgorithmSidebar,
   '/front-end': FrontEndSidebar,
   '/server-end': ServerEndSidebar,
+  '/server-end/es-version': EsVersionSidebar,
   '/server-end/framework/egg-tutorial': EggSidebar,
+  '/server-end/framework/egg-plugin': EggSidebar,
+  '/server-end/framework/egg-practice': EggSidebar,
+  '/server-end/framework/nest-': [
+    { text: 'NestJS', link: '/server-end/framework/nest-learn.html' },
+    { text: '创建项目', link: '/server-end/framework/nest-tutorial/quick-start.html' },
+    { text: '模块和依赖注入', link: '/server-end/framework/nest-tutorial/basic-concept.html' },
+    { text: '路由参数', link: '/server-end/framework/nest-tutorial/router-params.html' },
+    { text: '接口文档', link: '/server-end/framework/nest-tutorial/swagger.html' },
+  ],
   '/server-end/framework/koa-tutorial': KoaSidebar,
   '/server-end/framework/express-tutorial': ExpressSidebar,
   '/server-end/database/redis': RedisSidebar,
@@ -102,6 +124,7 @@ export const sidebarConfig = defineVipSidebarConfig({
   '/server-end/base': BaseSidebar,
   '/server-end/node-learn': NodeLearnSidebar,
   '/server-end/orm/sequelize': SequelizeOrmSidebar,
+  '/server-end/typeorm/': TypeormSidebar,
   '/server-end/orm/typeorm': TypeormSidebar,
   '/develop-skill': DevelopSkillSidebar,
   '/solo-algorithm': SoloAlgorithmSidebar,
@@ -110,16 +133,17 @@ export const sidebarConfig = defineVipSidebarConfig({
   '/microservice': MicroserviceSidebar,
   '/battle-interview': BattleInterviewSidebar,
   '/ai-agent': [
-    { text: '🤖 AI AGENT开发', link: '/ai-agent/' },
+    { text: '学习路线', icon: 'lucide:route', link: '/ai-agent/' },
+    { text: '工具调用', icon: 'lucide:wrench', link: '/ai-agent/tools.html' },
+    { text: '检索与上下文', icon: 'lucide:search', link: '/ai-agent/retrieval.html' },
+    { text: '接入 MCP', icon: 'lucide:plug', link: '/ai-agent/mcp.html' },
+    { text: '评测与上线', icon: 'lucide:list-checks', link: '/ai-agent/evaluation.html' },
   ],
   '/copyright': [
-    { text: '软件著作权', link: '/copyright/' },
+    { text: '权利归属', icon: 'lucide:copyright', link: '/copyright/' },
+    ...copyrightSteps,
   ],
-  '/ruan-kao.html': [
-    { text: '👨🏻‍💻 软件设计师（中级）', link: '/ruan-kao/soft-design.html' },
-    { text: '🏗️ 系统架构师（高级）', link: '/ruan-kao/architect.html' },
-  ],
-  // SoftDesignSidebar 已为 permalink；ArchitectSidebar 含 `.md` 需解析
+  '/ruan-kao.html': exams,
   '/ruan-kao/soft-design': SoftDesignSidebar,
   '/ruan-kao/architect': ArchitectSidebar,
 })

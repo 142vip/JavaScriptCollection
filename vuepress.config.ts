@@ -1,10 +1,11 @@
-import { OPEN_SOURCE_ADDRESS, OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
+import { OPEN_SOURCE_AUTHOR } from '@142vip/open-source'
 import {
   createVipViteBuildPlugin,
   defineVipVuepressConfig,
   getVipHopeTheme,
   handleImportCodePath,
 } from '@142vip/vuepress'
+import { isLinkWithProtocol } from 'vuepress/shared'
 import {
   copyrightHtmlStr,
   footerHtmlStr,
@@ -17,20 +18,12 @@ import {
   siteHead,
   siteLogo,
   siteLogoDark,
+  siteLogoUrl,
   siteOrigin,
   siteTitle,
 } from './.vuepress/config'
 
-/**
- * VuePress 站点配置
- *
- * 对齐 `@142vip/vuepress`（见 core-x `packages/vuepress`）：
- * - `locales` / `lang` / `bundler` 由 `defineVipVuepressConfig` 默认注入
- * - `author` / `docsDir` / `docsBranch` / `contributors` 由 `getVipHopeTheme` 默认注入
- * - 大文档站 chunk 告警用包内 `createVipViteBuildPlugin`
- * - 文档路由依赖各 md 的 frontmatter `permalink`
- * - 侧边栏链接直接使用页面 permalink
- */
+// 站点只收录公开的笔记和路线，内部记录不进入搜索和站点地图。
 export default defineVipVuepressConfig({
   base: siteBase,
   title: siteTitle,
@@ -38,20 +31,18 @@ export default defineVipVuepressConfig({
   port: siteDevPort,
   pagePatterns: [
     'docs/**/*.md',
-    '!node_modules',
-    '!.vuepress',
-    '!code/**',
+    '!docs/solo-algorithm/template.md',
+    'learning-path/**/*.md',
   ],
   head: siteHead,
-  plugins: [
-    createVipViteBuildPlugin(),
-  ],
+  plugins: [createVipViteBuildPlugin()],
   markdown: {
+    // 正文用站内永久地址，子路径部署时由路由统一补 base。
+    links: { isExternal: isLinkWithProtocol },
     importCode: {
       handleImportPath: handleImportCodePath([
         ['@code', 'code'],
         ['@algorithm', 'code/algorithm'],
-        ['~', ''],
       ]),
     },
     headers: {
@@ -60,30 +51,47 @@ export default defineVipVuepressConfig({
   },
   theme: getVipHopeTheme({
     navbar: navbarConfig,
+    navbarTitle: '大雪深埋来时路',
     sidebar: sidebarConfig,
+    // 阅读页只显示最近更新时间，开发预览和正式站都不展示提交记录。
+    editLink: false,
+    contributors: false,
+    changelog: false,
     navbarLayout: {
-      start: ['Brand'],
       center: ['Links'],
-      end: ['Language', 'Outlook', 'Repo', 'Search'],
+      end: ['Search'],
     },
     logo: siteLogo,
     logoDark: siteLogoDark,
     hostname: siteOrigin,
-    // 页脚
     footer: footerHtmlStr,
-    // 版权
     copyright: copyrightHtmlStr,
-    // 仓库 142vip/JavaScriptCollection
-    repo: `${OPEN_SOURCE_ADDRESS.GITHUB_ORGANIZATION_NAME}/${pkg.name}`,
-    docsRepo: OPEN_SOURCE_ADDRESS.GITHUB_REPO_JSC,
     plugins: {
+      seo: {
+        canonical: page => page.path === '/404.html' ? null : new URL(page.path, siteOrigin).href,
+        fallBackImage: siteLogoUrl,
+      },
+      // 正文索引随开发服务自动更新，保留主题内置的中文提示。
+      slimsearch: {
+        indexContent: true,
+        locales: { '/': { placeholder: '搜索文章、方法名或框架' } },
+      },
       watermark: {
         enabled: true,
         watermarkOptions: {
           content: OPEN_SOURCE_AUTHOR.name,
+          globalAlpha: 0.09,
+          fontColor: '#5b6b85',
         },
       },
     },
+  }, {
+    // 生产构建额外清理正文和页面数据中的私有仓库链接。
+    closedSource: true,
+    table: { header: true, stripe: true },
+    business: { confirmExternal: true },
+    // 阅读页仅保留联系作者、外观切换和回顶。
+    dock: { columns: false },
   }),
 }, {
   appBuildLog: { version: pkg.version },

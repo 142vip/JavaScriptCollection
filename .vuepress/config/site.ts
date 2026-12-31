@@ -10,7 +10,7 @@ interface PackageMeta {
 export const pkg = VipPackageJSON.getPackageJSON<PackageMeta>()
 
 /** 站点标题 */
-export const siteTitle = '凡是过往、皆为序章'
+export const siteTitle = 'JavaScriptCollection'
 
 /** 站点描述（与 package.json 保持一致） */
 export const siteDescription = pkg.description
@@ -25,24 +25,12 @@ export const siteOrigin = pkg.authorInfo.homePage.replace(/\/$/, '')
  */
 export const siteBase = vipDocSite.getBase(pkg.name)
 
-/** 站点首页绝对地址 */
-export const homeUrl = new URL(siteBase || '/', `${siteOrigin}/`).href
-
 /** 本地开发端口 */
 export const siteDevPort = 7100
 
-/**
- * 站点 Logo（深浅色导航栏通用，圆角外透明 PNG）
- * - 圆角方形深蓝渐变底，中央琥珀金 `JS` 与白色花括号 `{ }`，表达 JavaScript 代码与刷题笔记
- * - 底部 `142vip` 字标与三点元素、右上角电路节点，延续 `142vip` 品牌视觉
- */
+// 浅色与深色背景使用不同亮度的站点标志。
 export const siteLogo = '/logo.png'
-
-/**
- * 深色模式导航栏 Logo
- * - 在原 Logo 基础上提亮藏青底色并加一圈琥珀描边，避免与深色导航栏融为一体
- */
 export const siteLogoDark = '/logo-dark.png'
 
-/** Open Graph / 社交平台分享图绝对地址 */
-export const siteLogoUrl = new URL(siteLogo, homeUrl).href
+/** 分享图始终指向主站，镜像站的部署前缀只用于站内资源 */
+export const siteLogoUrl = new URL(siteLogo, siteOrigin).href
