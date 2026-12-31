@@ -250,7 +250,26 @@ redis 等缓存中，以便保证不同的进程都可以访问该数据；**
 
 路由是一组映射关系，分析URL将访问的内容映射到实际的`Action`或者`Controller`上。
 
-### 5.Node的Event Loop 【重要】
+### 5. Node.js 的事件循环
+
+下面的代码放在 CommonJS 文件里运行。文件读取回调返回后，哪一个回调先执行？
+
+```js
+const fs = require('node:fs')
+
+fs.readFile(__filename, (error) => {
+  if (error)
+    throw error
+  setTimeout(() => console.log('timer'), 0)
+  setImmediate(() => console.log('immediate'))
+})
+```
+
+这里先打印 `immediate`。两者在 I/O 回调里注册，本轮轮询结束后会进入执行 `setImmediate` 的检查阶段。定时器的延迟是开始具备执行条件的时间下限，并不保证回调立刻运行。
+
+把两行注册代码搬到主模块顶层，再问同一个问题，就不能保证先后次序了。面试时别漏掉“从哪里注册”这个条件。
+
+参考：[Node.js 事件循环与定时器](https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick)。
 
 ### 6.介绍一下Node中间件
 

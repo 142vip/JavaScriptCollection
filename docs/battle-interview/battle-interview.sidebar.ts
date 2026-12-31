@@ -1,46 +1,51 @@
 export const BattleInterviewSidebar = [
   {
-    text: '面经分享',
-    collapsible: true,
+    text: '面试题',
+    icon: 'lucide:messages-square',
     children: [
       {
-        text: '接口幂等',
-        link: '/battle-interview/interface-idempotent.html',
+        text: '前端',
+        icon: 'lucide:layout-template',
+        children: [
+          {
+            text: '前端常考',
+            link: '/battle-interview/front-interview.html',
+          },
+        ],
       },
       {
-        text: '乐观锁和悲观锁',
-        link: '/battle-interview/lock.html',
+        text: '后端',
+        link: '/battle-interview/end-interview.html',
+        icon: 'lucide:server',
+        children: [
+          {
+            text: 'MySQL 面试',
+            link: '/battle-interview/mysql.html',
+          },
+          {
+            text: 'Nginx 面试',
+            link: '/battle-interview/nginx.html',
+          },
+          {
+            text: 'Node.js 面试',
+            link: '/battle-interview/node.html',
+          },
+        ],
       },
       {
-        text: 'Node',
-        link: '/battle-interview/node.html',
-      },
-      {
-        text: 'Nginx',
-        link: '/battle-interview/nginx.html',
-      },
-      {
-        text: 'MySQL',
-        link: '/battle-interview/mysql.html',
+        text: '场景题',
+        icon: 'lucide:lightbulb',
+        children: [
+          {
+            text: '接口幂等',
+            link: '/battle-interview/interface-idempotent.html',
+          },
+          {
+            text: '乐观锁和悲观锁',
+            link: '/battle-interview/lock.html',
+          },
+        ],
       },
     ],
-  },
-  {
-    text: '面试题整理',
-    collapsible: true,
-    children: [
-      {
-        text: '前端常考',
-        link: '/battle-interview/front-interview.html',
-      },
-      // {
-      //   text: '后端汇总',
-      //   link: 'problems/后端汇总.md'
-      // }
-    ],
-  },
-  {
-    text: '面试技巧',
-    link: '/battle-interview/social-recruit.html',
   },
 ]

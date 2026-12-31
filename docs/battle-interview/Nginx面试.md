@@ -19,7 +19,7 @@ gunzip就是gzip的[硬连接](https://baike.baidu.com/item/硬连接/3923435)�
 
 ## 限制浏览器方式
 
-> 变量$http_user_agent
+> 变量 `$http_user_agent`
 
 ```nginx
  ## 不允许谷歌浏览器访问 如果是谷歌浏览器返回500
@@ -30,7 +30,7 @@ gunzip就是gzip的[硬连接](https://baike.baidu.com/item/硬连接/3923435)�
 
 ## 禁止特定IP不能访问
 
-> 变量$remote_addr
+> 变量 `$remote_addr`
 
 ```nginx
 # 如果访问的ip地址为192.168.9.115,则返回403
