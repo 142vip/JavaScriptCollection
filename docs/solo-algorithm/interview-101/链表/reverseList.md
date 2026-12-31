@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/reverseList.html
 
 # BM1 反转链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/75e878df47f24fdc9dc3e400ec6058ca)
-
 ## 题目描述
 
 给定一个单链表的头结点 `pHead`（长度为 n），反转该链表后，返回新链表的头结点。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/interview-101/reverseList.html
 数据范围：0 ≤ n ≤ 1000，结点的值满足 0 ≤ val ≤ 1000。
 
 ![BM1 反转链表示例](../images/reverseList.png)
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/75e878df47f24fdc9dc3e400ec6058ca)
 
 ## 刷题思路
 
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/interview-101/reverseList.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#reverse-list
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/ReverseList.ts)
 
-@[code js](@algorithm/interview-101/js/链表/reverseList.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/ReverseList.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/ReverseList.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/reverseList.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/ReverseList.java)
+:::
 
 ## 一些建议
 

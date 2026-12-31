@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/isCompleteTree.html
 
 # BM35 判断是不是完全二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，判断它是否是完全二叉树。完全二叉树要求：除最后一层外，每一层结点都达到最大个数，且最后一层的结点都连续集中在最左边。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/interview-101/isCompleteTree.html
 输出：false
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 用队列做层序遍历，把空结点也一起入队：
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/interview-101/isCompleteTree.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-complete-tree
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/IsCompleteTree.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/isCompleteTree.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/IsCompleteTree.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/IsCompleteTree.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/isCompleteTree.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/IsCompleteTree.java)
+:::
 
 ## 一些建议
 

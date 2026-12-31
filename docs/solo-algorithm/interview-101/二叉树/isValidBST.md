@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/isValidBST.html
 
 # BM34 判断是不是二叉搜索树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，判断它是否是二叉搜索树。二叉搜索树满足：任意结点的左子树所有结点值都小于该结点，右子树所有结点值都大于该结点。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/isValidBST.html
 输入：{5, 1, 4, #, #, 3, 6}
 输出：false
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/isValidBST.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-valid-b-s-t
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/IsValidBST.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/isValidBST.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/IsValidBST.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/IsValidBST.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/isValidBST.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/IsValidBST.java)
+:::
 
 ## 一些建议
 

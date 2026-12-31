@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-one.html
 
 # BM15 删除有序链表中重复的元素-I
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694841529345)
-
 ## 题目描述
 
 删除给出链表中的重复元素（链表是有序的），使链表中的所有元素都只出现一次。例如链表 `1 -> 1 -> 2`，返回 `1 -> 2`。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-one.html
 
 ![BM15 删除有序链表中重复的元素-I示例](../images/deleteDuplicates-1.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694841529345)
+
 ## 刷题思路
 
 链表有序，重复元素一定相邻。用一个指针 `current` 从前往后遍历：
@@ -33,17 +31,23 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-one.html
 - `current.val === current.next.val`：跳过下一个结点，即 `current.next = current.next.next`
 - 否则 `current = current.next`
 
-只修改指针，空间 O(1)。
+只修改指针，空间 $O(1)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#delete-duplicates1
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/DeleteDuplicates1.ts)
 
-@[code js](@algorithm/interview-101/js/链表/deleteDuplicates-1.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/DeleteDuplicates1.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/DeleteDuplicates1.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/deleteDuplicates-1.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/DeleteDuplicates1.java)
+:::
 
 ## 一些建议
 

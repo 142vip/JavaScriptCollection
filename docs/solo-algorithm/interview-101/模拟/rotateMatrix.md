@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/rotateMatrix.html
 
 # BM99 顺时针旋转矩阵
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 有一个 n × n 整数矩阵，请编写一个算法，将矩阵顺时针旋转 90 度。返回旋转后的矩阵。
 
-要求：空间复杂度 O(n^2)，时间复杂度 O(n^2)。
+要求：空间复杂度 $O(n^2)$，时间复杂度 $O(n^2)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/rotateMatrix.html
 输入：[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 输出：[[7, 4, 1], [8, 5, 2], [9, 6, 3]]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,15 +30,21 @@ permalink: /solo-algorithm/interview-101/rotateMatrix.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#rotate-matrix
+@tab TS
+@[code ts](@algorithm/interview-101/ts/模拟/RotateMatrix.ts)
 
-@[code js](@algorithm/interview-101/js/模拟/rotateMatrix.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/模拟/RotateMatrix.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/模拟/RotateMatrix.c)
 
-@[code ts](@algorithm/interview-101/ts/模拟/rotateMatrix.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/模拟/RotateMatrix.java)
+:::
 
 ## 一些建议
 
-- 面试常追问原地旋转（O(1) 空间），用「转置 + 每行反转」在原矩阵上操作，会改掉入参
+- 面试常追问原地旋转（$O(1)$ 空间），用「转置 + 每行反转」在原矩阵上操作，会改掉入参
 - 坐标变换 `(i, j) -> (j, n - 1 - i)` 要记熟，顺时针、逆时针都能推出来

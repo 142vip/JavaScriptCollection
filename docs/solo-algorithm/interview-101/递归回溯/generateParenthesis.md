@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/generateParenthesis.html
 
 # BM60 括号生成
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出 n 对括号，请编写一个函数来生成所有的由 n 对括号组成的合法组合。
 
-要求：空间复杂度 O(n)，时间复杂度 O(2^n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(2^n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/generateParenthesis.html
 输入：3
 输出：["((()))", "(()())", "(())()", "()(())", "()()()"]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/generateParenthesis.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#generate-parenthesis
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/GenerateParenthesis.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/generateParenthesis.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/GenerateParenthesis.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/GenerateParenthesis.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/generateParenthesis.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/GenerateParenthesis.java)
+:::
 
 ## 一些建议
 

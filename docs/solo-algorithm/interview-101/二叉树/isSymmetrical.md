@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/isSymmetrical.html
 
 # BM31 对称的二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，判断它是否是对称的。对称是指这棵二叉树和它自己的镜像完全一样。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/isSymmetrical.html
 输入：{1, 2, 2, 3, 4, 4, 3}
 输出：true
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -34,13 +32,19 @@ permalink: /solo-algorithm/interview-101/isSymmetrical.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-symmetrical
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/IsSymmetrical.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/isSymmetrical.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/IsSymmetrical.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/IsSymmetrical.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/isSymmetrical.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/IsSymmetrical.java)
+:::
 
 ## 一些建议
 

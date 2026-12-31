@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/zigzagLevelOrder.html
 
 # BM27 按之字形顺序打印二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，按之字形顺序打印：第一层从左到右，第二层从右到左，第三层从左到右，以此类推，每一层作为一行输出。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/zigzagLevelOrder.html
 输入：{1, 2, 3, #, #, 4, 5}
 输出：[[1], [3, 2], [4, 5]]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/interview-101/zigzagLevelOrder.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#zigzag-level-order
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/ZigzagLevelOrder.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/zigzagLevelOrder.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/ZigzagLevelOrder.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/ZigzagLevelOrder.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/zigzagLevelOrder.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/ZigzagLevelOrder.java)
+:::
 
 ## 一些建议
 

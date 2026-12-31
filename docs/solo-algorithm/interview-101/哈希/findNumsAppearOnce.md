@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/findNumsAppearOnce.html
 
 # BM52 数组中只出现一次的两个数字
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 一个整型数组里除了两个数字只出现一次之外，其他的数字都出现了两次。请写程序找出这两个只出现一次的数字，返回结果按升序排列。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/findNumsAppearOnce.html
 输入：[1, 4, 1, 6]
 输出：[4, 6]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/findNumsAppearOnce.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find-nums-appear-once
+@tab TS
+@[code ts](@algorithm/interview-101/ts/哈希/FindNumsAppearOnce.ts)
 
-@[code js](@algorithm/interview-101/js/哈希/findNumsAppearOnce.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/哈希/FindNumsAppearOnce.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/哈希/FindNumsAppearOnce.c)
 
-@[code ts](@algorithm/interview-101/ts/哈希/findNumsAppearOnce.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/哈希/FindNumsAppearOnce.java)
+:::
 
 ## 一些建议
 

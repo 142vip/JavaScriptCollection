@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/uniquePaths.html
 
 # BM67 不同路径的数目(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 一个机器人在 m × n 大小的地图的左上角（起点）。机器人每次可以向下或向右移动。机器人要到达地图的右下角（终点），可以有多少种不同的路径从起点走到终点？
 
-要求：空间复杂度 O(n)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/interview-101/uniquePaths.html
 输出：6
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 定义 `dp[i][j]` 为到达格 `(i, j)` 的路径数：
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/interview-101/uniquePaths.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#unique-paths
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/UniquePaths.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/uniquePaths.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/UniquePaths.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/UniquePaths.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/uniquePaths.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/UniquePaths.java)
+:::
 
 ## 一些建议
 

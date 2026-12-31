@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/stringPermutation.html
 
 # BM58 字符串的排列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 输入一个长度为 n 的字符串（可能包含重复字符），打印出该字符串中字符的所有排列。你可以以任意顺序返回这个字符串数组，但不能有重复元素。
 
-要求：空间复杂度 O(n!)，时间复杂度 O(n! × n)。
+要求：空间复杂度 $O(n!)$，时间复杂度 $O(n! \times n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/stringPermutation.html
 输入："aab"
 输出：["aab", "aba", "baa"]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/stringPermutation.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#string-permutation
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/StringPermutation.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/stringPermutation.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/StringPermutation.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/StringPermutation.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/stringPermutation.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/StringPermutation.java)
+:::
 
 ## 一些建议
 

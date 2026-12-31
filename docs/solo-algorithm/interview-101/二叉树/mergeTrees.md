@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/mergeTrees.html
 
 # BM32 合并二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定两棵二叉树 `t1` 和 `t2`，将它们合并成一棵新二叉树。合并规则是：如果两个结点都存在，把它们的值相加作为新结点的值；如果只有一个结点存在，不存在的结点视为 0，新结点直接使用存在的结点值。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/mergeTrees.html
 输入：t1 = {1, 3, 2, 5}, t2 = {2, 1, 3, #, 4, #, 7}
 输出：{3, 4, 5, 5, 4, #, 7}
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/mergeTrees.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#merge-trees
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/MergeTrees.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/mergeTrees.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/MergeTrees.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/MergeTrees.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/mergeTrees.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/MergeTrees.java)
+:::
 
 ## 一些建议
 

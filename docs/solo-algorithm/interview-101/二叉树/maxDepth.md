@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/maxDepth.html
 
 # BM28 二叉树的最大深度
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，返回它的最大深度。深度指从根结点到最远叶子结点路径上的结点数。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -22,21 +18,29 @@ permalink: /solo-algorithm/interview-101/maxDepth.html
 输出：3
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 递归定义：空树深度为 0；非空树的深度等于左右子树最大深度加 1。
 
-代码只有一行递归，每个结点访问一次，时间复杂度 O(n)。
+代码只有一行递归，每个结点访问一次，时间复杂度 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#max-depth
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/MaxDepth.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/maxDepth.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/MaxDepth.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/MaxDepth.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/maxDepth.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/MaxDepth.java)
+:::
 
 ## 一些建议
 

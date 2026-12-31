@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/longestCommonSubsequence.html
 
 # BM65 最长公共子序列(二)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定两个字符串 s1、s2，找到它们的最长公共子序列（LCS），并返回该子序列。如果不存在公共子序列，返回 `"-1"`。如果存在多个最长公共子序列，返回其中任意一个即可。
 
-要求：空间复杂度 O(mn)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(mn)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/longestCommonSubsequence.html
 输入："abc", "def"
 输出："-1"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/longestCommonSubsequence.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#longest-common-subsequence
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/LongestCommonSubsequence.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/longestCommonSubsequence.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/LongestCommonSubsequence.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/LongestCommonSubsequence.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/longestCommonSubsequence.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/LongestCommonSubsequence.java)
+:::
 
 ## 一些建议
 

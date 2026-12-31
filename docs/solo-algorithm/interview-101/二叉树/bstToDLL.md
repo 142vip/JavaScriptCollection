@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/bstToDLL.html
 
 # BM30 二叉搜索树与双向链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 输入一棵二叉搜索树，将该二叉搜索树转换成一个排序的双向链表。要求不能创建任何新的结点，只能调整树中结点指针的指向。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/bstToDLL.html
 输入：{5, 3, 7, 1, 4, 6, 8}
 输出：双向链表 1 <-> 3 <-> 4 <-> 5 <-> 6 <-> 7 <-> 8，返回头结点 1
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/bstToDLL.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#bst-to-d-l-l
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/BstToDLL.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/bstToDLL.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/BstToDLL.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/BstToDLL.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/bstToDLL.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/BstToDLL.java)
+:::
 
 ## 一些建议
 

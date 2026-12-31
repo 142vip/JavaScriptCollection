@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/solveNQueens.html
 
 # BM59 N皇后问题
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个整数 n，返回 n 皇后问题不同的解决方案的数量，即把 n 个皇后放在 n × n 的棋盘上，使得任意两个皇后不能位于同一行、同一列或同一条斜线上。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n!)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n!)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/solveNQueens.html
 输入：1
 输出：1
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/solveNQueens.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#solve-n-queens
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/SolveNQueens.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/solveNQueens.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/SolveNQueens.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/SolveNQueens.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/solveNQueens.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/SolveNQueens.java)
+:::
 
 ## 一些建议
 

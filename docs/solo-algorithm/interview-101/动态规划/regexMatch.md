@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/regexMatch.html
 
 # BM76 正则表达式匹配
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 请实现一个函数用来匹配包含 `.` 和 `*` 的正则表达式。模式中的字符 `.` 表示任意一个字符，`*` 表示它前面的字符可以出现任意次（含 0 次）。匹配是指字符串的整个内容匹配整个模式，判断字符串 str 是否匹配 pattern。
 
-要求：空间复杂度 O(mn)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(mn)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/regexMatch.html
 输入："mississippi", "mis*is*p*."
 输出：false
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -37,13 +35,19 @@ permalink: /solo-algorithm/interview-101/regexMatch.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#regex-match
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/RegexMatch.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/regexMatch.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/RegexMatch.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/RegexMatch.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/regexMatch.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/RegexMatch.java)
+:::
 
 ## 一些建议
 

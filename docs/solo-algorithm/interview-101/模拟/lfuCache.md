@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/lfuCache.html
 
 # BM101 设计LFU缓存结构
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 设计 LFU（最不经常使用）缓存结构，该结构在构造时确定容量 capacity，支持两个操作：
@@ -16,7 +12,7 @@ permalink: /solo-algorithm/interview-101/lfuCache.html
 1. `get(key)`：返回 key 对应的 value 值，不存在返回 -1。每次访问后该 key 的访问频次加 1
 2. `put(key, value)`：插入或更新记录。缓存满时，先淘汰访问频次最低的记录；若频次相同，淘汰最久未使用的记录
 
-要求：`get` 和 `put` 的时间复杂度为 O(1)。
+要求：`get` 和 `put` 的时间复杂度为 $O(1)$。
 
 示例（capacity = 2）：
 
@@ -33,6 +29,8 @@ get(3)    -> 返回 3
 get(4)    -> 返回 4
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 三个哈希表 + `minFreq`：
@@ -46,13 +44,19 @@ get(4)    -> 返回 4
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#lfu-cache
+@tab TS
+@[code ts](@algorithm/interview-101/ts/模拟/LfuCache.ts)
 
-@[code js](@algorithm/interview-101/js/模拟/lfuCache.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/模拟/LfuCache.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/模拟/LfuCache.c)
 
-@[code ts](@algorithm/interview-101/ts/模拟/lfuCache.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/模拟/LfuCache.java)
+:::
 
 ## 一些建议
 

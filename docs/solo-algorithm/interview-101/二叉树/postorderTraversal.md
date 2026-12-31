@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/postorderTraversal.html
 
 # BM25 二叉树的后序遍历
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树的根结点 `root`，返回它的后序遍历序列。后序遍历的顺序是：左子树 → 右子树 → 根结点。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/postorderTraversal.html
 输入：{1, #, 2, 3}
 输出：[3, 2, 1]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/interview-101/postorderTraversal.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#postorder-traversal
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/PostorderTraversal.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/postorderTraversal.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/PostorderTraversal.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/PostorderTraversal.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/postorderTraversal.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/PostorderTraversal.java)
+:::
 
 ## 一些建议
 

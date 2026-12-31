@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/isBalanced.html
 
 # BM36 判断是不是平衡二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 输入一棵二叉树，判断它是否是平衡二叉树。平衡二叉树要求：任意结点的左右子树高度差的绝对值不超过 1。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/isBalanced.html
 输入：{1, 2, 3, 4, 5, #, #, 6}
 输出：false
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,15 +34,21 @@ permalink: /solo-algorithm/interview-101/isBalanced.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-balanced
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/IsBalanced.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/isBalanced.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/IsBalanced.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/IsBalanced.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/isBalanced.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/IsBalanced.java)
+:::
 
 ## 一些建议
 
-- 用 `-1` 标记不平衡，可以在一趟递归里同时求高度和判断，时间从 O(n²) 降到 O(n)
+- 用 `-1` 标记不平衡，可以在一趟递归里同时求高度和判断，时间从 $O(n^2)$ 降到 $O(n)$
 - 空树是平衡的；子树返回值出现负数时要优先处理，不要继续算高度

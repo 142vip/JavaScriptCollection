@@ -5,17 +5,13 @@ permalink: /solo-algorithm/interview-101/longestCommonSubstring.html
 
 # BM66 最长公共子串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定两个字符串 str1 和 str2，输出两个字符串的最长公共子串，保证 str1 和 str2 的最长公共子串存在且唯一。如果不存在，返回 `"-1"`。
 
 注意子串要求连续，和子序列不同。
 
-要求：空间复杂度 O(mn)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(mn)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/interview-101/longestCommonSubstring.html
 输入："abc", "def"
 输出："-1"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/interview-101/longestCommonSubstring.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#longest-common-substring
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/LongestCommonSubstring.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/longestCommonSubstring.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/LongestCommonSubstring.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/LongestCommonSubstring.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/longestCommonSubstring.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/LongestCommonSubstring.java)
+:::
 
 ## 一些建议
 

@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/bigNumberAdd.html
 
 # BM86 大数加法
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 以字符串的形式读入两个数字，编写一个函数计算它们的和，以字符串形式返回。数据范围：字符串长度不超过 100000，保证字符串仅由 `'0' ~ '9'` 组成。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/bigNumberAdd.html
 输入："0", "0"
 输出："0"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -37,13 +35,19 @@ permalink: /solo-algorithm/interview-101/bigNumberAdd.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#big-number-add
+@tab TS
+@[code ts](@algorithm/interview-101/ts/字符串/BigNumberAdd.ts)
 
-@[code js](@algorithm/interview-101/js/字符串/bigNumberAdd.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/字符串/BigNumberAdd.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/字符串/BigNumberAdd.c)
 
-@[code ts](@algorithm/interview-101/ts/字符串/bigNumberAdd.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/字符串/BigNumberAdd.java)
+:::
 
 ## 一些建议
 

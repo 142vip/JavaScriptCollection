@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/preorderTraversal.html
 
 # BM23 二叉树的前序遍历
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树的根结点 `root`，返回它的前序遍历序列。前序遍历的顺序是：根结点 → 左子树 → 右子树。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/preorderTraversal.html
 输入：{1, #, 2, 3}
 输出：[1, 2, 3]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/interview-101/preorderTraversal.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#preorder-traversal
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/PreorderTraversal.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/preorderTraversal.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/PreorderTraversal.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/PreorderTraversal.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/preorderTraversal.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/PreorderTraversal.java)
+:::
 
 ## 一些建议
 

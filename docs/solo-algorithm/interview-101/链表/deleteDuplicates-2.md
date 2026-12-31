@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-two.html
 
 # BM16 删除有序链表中重复的元素-II
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694841743148)
-
 ## 题目描述
 
 给出一个升序排序的链表，删除链表中的所有重复出现的元素，只保留原链表中只出现一次的元素。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-two.html
 
 ![BM16 删除有序链表中重复的元素-II示例](../images/deleteDuplicates-2.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694841743148)
+
 ## 刷题思路
 
 用哨兵结点 `dummy` 指向 `head`，`prev` 指向最后一个确定保留的结点，`current` 遍历链表：
@@ -37,13 +35,19 @@ permalink: /solo-algorithm/interview-101/deleteDuplicates-two.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#delete-duplicates2
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/DeleteDuplicates2.ts)
 
-@[code js](@algorithm/interview-101/js/链表/deleteDuplicates-2.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/DeleteDuplicates2.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/DeleteDuplicates2.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/deleteDuplicates-2.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/DeleteDuplicates2.java)
+:::
 
 ## 一些建议
 

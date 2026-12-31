@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/longestIncreasingSubsequence.html
 
 # BM71 最长上升子序列(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个长度为 n 的数组 arr，求它的最长严格上升子序列的长度。所谓子序列，指一个数组删掉部分元素后剩下的数组，不改变剩余元素的顺序。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n log n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n \log n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/longestIncreasingSubsequence.html
 输入：[6, 3, 1, 5, 2, 3, 7, 4, 2]
 输出：4
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/longestIncreasingSubsequence.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#longest-increasing-subsequence
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/LongestIncreasingSubsequence.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/longestIncreasingSubsequence.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/LongestIncreasingSubsequence.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/LongestIncreasingSubsequence.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/longestIncreasingSubsequence.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/LongestIncreasingSubsequence.java)
+:::
 
 ## 一些建议
 

@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/validBrackets.html
 
 # BM44 有效括号序列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一个仅包含字符 `(`、`)`、`{`、`}`、`[`、`]` 的字符串，判断给出的字符串是否是合法的括号序列。括号必须以正确的顺序关闭，`(` 和 `)` 是同一类型括号。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/validBrackets.html
 输入："([)]"
 输出：false
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/validBrackets.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#valid-brackets
+@tab TS
+@[code ts](@algorithm/interview-101/ts/堆栈队列/ValidBrackets.ts)
 
-@[code js](@algorithm/interview-101/js/堆栈队列/validBrackets.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/堆栈队列/ValidBrackets.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/堆栈队列/ValidBrackets.c)
 
-@[code ts](@algorithm/interview-101/ts/堆栈队列/validBrackets.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/堆栈队列/ValidBrackets.java)
+:::
 
 ## 一些建议
 

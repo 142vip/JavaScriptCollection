@@ -5,17 +5,13 @@ permalink: /solo-algorithm/interview-101/serializeTree.html
 
 # BM39 序列化二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 请实现两个函数，分别用来序列化和反序列化二叉树。序列化是把一棵二叉树按照某种遍历方式的结果以某种格式保存为字符串，从而使得内存中建立起来的二叉树可以持久保存；反序列化是根据序列化的字符串重构出相同的二叉树。
 
 本题约定：使用前序遍历顺序序列化，结点之间用逗号分隔，空结点用 `#` 表示。
 
-要求：序列化与反序列化的时间复杂度均为 O(n)。
+要求：序列化与反序列化的时间复杂度均为 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/serializeTree.html
 序列化结果：1,2,#,#,3,4,#,#,5,#,#
 反序列化后与原树一致
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -40,13 +38,19 @@ permalink: /solo-algorithm/interview-101/serializeTree.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#serialize-tree
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/SerializeTree.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/serializeTree.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/SerializeTree.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/SerializeTree.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/serializeTree.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/SerializeTree.java)
+:::
 
 ## 一些建议
 

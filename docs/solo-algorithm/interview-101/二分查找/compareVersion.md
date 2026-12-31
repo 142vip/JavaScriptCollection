@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/compareVersion.html
 
 # BM22 比较版本号
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出两个用点号分隔的版本号字符串 `version1` 和 `version2`，请比较它们的大小：
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/interview-101/compareVersion.html
 输出：0
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 按点号切分，逐段比较对应位置的数字：
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/interview-101/compareVersion.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#compare-version
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二分查找/CompareVersion.ts)
 
-@[code js](@algorithm/interview-101/js/二分查找/compareVersion.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二分查找/CompareVersion.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二分查找/CompareVersion.c)
 
-@[code ts](@algorithm/interview-101/ts/二分查找/compareVersion.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二分查找/CompareVersion.java)
+:::
 
 ## 一些建议
 

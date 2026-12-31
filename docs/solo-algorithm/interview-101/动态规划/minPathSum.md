@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/minPathSum.html
 
 # BM68 矩阵的最小路径和
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个 n × m 的矩阵 matrix，从左上角开始每次只能向右或者向下走，最后到达右下角的位置，路径上所有数字累加起来就是路径和，返回所有路径中最小的路径和。
 
-要求：空间复杂度 O(nm)，时间复杂度 O(nm)。
+要求：空间复杂度 $O(nm)$，时间复杂度 $O(nm)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/minPathSum.html
 输入：[[1, 3, 5, 9], [8, 1, 3, 4], [5, 0, 6, 1], [8, 8, 4, 0]]
 输出：12
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/minPathSum.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#min-path-sum
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/MinPathSum.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/minPathSum.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/MinPathSum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/MinPathSum.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/minPathSum.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/MinPathSum.java)
+:::
 
 ## 一些建议
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/editDistance.html
 
 # BM75 编辑距离(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定两个字符串 str1 和 str2，可以将 str1 进行以下三种操作：
@@ -19,7 +15,7 @@ permalink: /solo-algorithm/interview-101/editDistance.html
 
 请计算将 str1 转换成 str2 所需的最少操作次数。
 
-要求：空间复杂度 O(mn)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(mn)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -27,6 +23,8 @@ permalink: /solo-algorithm/interview-101/editDistance.html
 输入："nowcoder", "new"
 输出：6
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -41,13 +39,19 @@ permalink: /solo-algorithm/interview-101/editDistance.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#edit-distance
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/EditDistance.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/editDistance.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/EditDistance.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/EditDistance.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/editDistance.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/EditDistance.java)
+:::
 
 ## 一些建议
 

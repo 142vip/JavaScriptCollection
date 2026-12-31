@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/trap.html
 
 # BM94 接雨水问题
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个整形数组 arr，已知其中所有的值都是非负的，将这个数组看作一个柱子高度图，计算按此排列的柱子，下雨之后能接多少雨水（每根柱子宽度为 1）。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/interview-101/trap.html
 输出：5
 说明：能接的雨水总量为 5
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -34,16 +32,22 @@ permalink: /solo-algorithm/interview-101/trap.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#trap
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/Trap.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/trap.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/Trap.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/Trap.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/trap.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/Trap.java)
+:::
 
 ## 一些建议
 
-- 预处理 `leftMax`、`rightMax` 两个数组再逐位求和，O(n) 时间、O(n) 空间，最好写
-- 双指针把空间降到 O(1)，依据是较矮的一侧已经确定，不再受另一侧更高柱子的影响
+- 预处理 `leftMax`、`rightMax` 两个数组再逐位求和，$O(n)$ 时间、$O(n)$ 空间，最好写
+- 双指针把空间降到 $O(1)$，依据是较矮的一侧已经确定，不再受另一侧更高柱子的影响
 - 单调栈按横向分层算也可以，思路不同，结果一样

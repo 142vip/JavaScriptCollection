@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/isValidIP.html
 
 # BM85 验证IP地址
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 编写一个函数来验证输入的字符串是否是有效的 IPv4 或 IPv6 地址。
@@ -17,7 +13,7 @@ permalink: /solo-algorithm/interview-101/isValidIP.html
 - IPv6 地址由 8 组 16 进制的数来表示，用 `:` 分割，每组 1 ~ 4 位，可以包含大小写字母
 - 如果既不是 IPv4 也不是 IPv6，返回 `"Neither"`
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -32,6 +28,8 @@ permalink: /solo-algorithm/interview-101/isValidIP.html
 输出："Neither"
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 根据分隔符分别校验：
@@ -42,13 +40,19 @@ permalink: /solo-algorithm/interview-101/isValidIP.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-valid-i-p
+@tab TS
+@[code ts](@algorithm/interview-101/ts/字符串/IsValidIP.ts)
 
-@[code js](@algorithm/interview-101/js/字符串/isValidIP.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/字符串/IsValidIP.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/字符串/IsValidIP.c)
 
-@[code ts](@algorithm/interview-101/ts/字符串/isValidIP.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/字符串/IsValidIP.java)
+:::
 
 ## 一些建议
 

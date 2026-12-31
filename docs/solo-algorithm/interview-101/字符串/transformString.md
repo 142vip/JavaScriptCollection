@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/transformString.html
 
 # BM83 字符串变形
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 对于一个长度为 n 的字符串，需要按照规则进行变形：
@@ -16,7 +12,7 @@ permalink: /solo-algorithm/interview-101/transformString.html
 - 将这个字符串中每个单词按单词在字符串中出现的顺序依次逆序（即单词整体反转顺序，但单词内部的字符顺序不变）
 - 同时对每个单词内的大小写进行互换
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/transformString.html
 输入："This is a sample"
 输出："SAMPLE A IS tHIS"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/transformString.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#transform-string
+@tab TS
+@[code ts](@algorithm/interview-101/ts/字符串/TransformString.ts)
 
-@[code js](@algorithm/interview-101/js/字符串/transformString.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/字符串/TransformString.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/字符串/TransformString.c)
 
-@[code ts](@algorithm/interview-101/ts/字符串/transformString.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/字符串/TransformString.java)
+:::
 
 ## 一些建议
 

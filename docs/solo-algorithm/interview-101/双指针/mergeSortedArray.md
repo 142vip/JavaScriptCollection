@@ -5,17 +5,13 @@ permalink: /solo-algorithm/interview-101/mergeSortedArray.html
 
 # BM87 合并两个有序的数组
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出两个有序的整数数组 A 和 B，请将数组 B 合并到数组 A 中，变成一个有序的数组。可以假设 A 数组有足够的空间存放 B 数组的元素。
 
 本题实现为返回合并后的新升序数组，不修改入参。
 
-要求：空间复杂度 O(m + n)，时间复杂度 O(m + n)。
+要求：空间复杂度 $O(m + n)$，时间复杂度 $O(m + n)$。
 
 示例：
 
@@ -23,6 +19,8 @@ permalink: /solo-algorithm/interview-101/mergeSortedArray.html
 输入：[1, 3, 5], [2, 4, 6]
 输出：[1, 2, 3, 4, 5, 6]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -34,13 +32,19 @@ permalink: /solo-algorithm/interview-101/mergeSortedArray.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#merge-sorted-array
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/MergeSortedArray.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/mergeSortedArray.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/MergeSortedArray.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/MergeSortedArray.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/mergeSortedArray.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/MergeSortedArray.java)
+:::
 
 ## 一些建议
 

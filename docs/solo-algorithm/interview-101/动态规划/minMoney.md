@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/minMoney.html
 
 # BM70 兑换零钱(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定数组 arr，arr 中所有值都是正整数且无重复。每个值代表一种面值的货币，每种面值的货币可以使用任意张。再给定一个整数 aim，代表要找的钱数，求组成 aim 的最少货币数。如果无解，请返回 -1。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n × aim)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n \times aim)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/interview-101/minMoney.html
 输出：1
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 定义 `dp[i]` 为凑出金额 i 所需的最少硬币数：
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/interview-101/minMoney.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#min-money
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/MinMoney.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/minMoney.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/MinMoney.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/MinMoney.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/minMoney.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/MinMoney.java)
+:::
 
 ## 一些建议
 

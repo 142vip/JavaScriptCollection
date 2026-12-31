@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/lowestCommonAncestorBST.html
 
 # BM37 二叉搜索树的最近公共祖先
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉搜索树，以及树中的两个结点 `p`、`q`，找到它们的最近公共祖先。最近公共祖先指离两个结点最近的公共父结点，一个结点也可以是它自身的祖先。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/lowestCommonAncestorBST.html
 输入：{5, 3, 7, 1, 4}, 1, 4
 输出：3
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/lowestCommonAncestorBST.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#lowest-common-ancestor-b-s-t
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/LowestCommonAncestorBST.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/lowestCommonAncestorBST.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/LowestCommonAncestorBST.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/LowestCommonAncestorBST.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/lowestCommonAncestorBST.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/LowestCommonAncestorBST.java)
+:::
 
 ## 一些建议
 

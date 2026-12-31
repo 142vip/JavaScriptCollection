@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/firstMissingPositive.html
 
 # BM53 缺失的第一个正整数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个无重复元素的整数数组 nums，请你找出其中没有出现的最小的正整数。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/firstMissingPositive.html
 输入：[-2, 3, 1]
 输出：2
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/firstMissingPositive.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#first-missing-positive
+@tab TS
+@[code ts](@algorithm/interview-101/ts/哈希/FirstMissingPositive.ts)
 
-@[code js](@algorithm/interview-101/js/哈希/firstMissingPositive.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/哈希/FirstMissingPositive.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/哈希/FirstMissingPositive.c)
 
-@[code ts](@algorithm/interview-101/ts/哈希/firstMissingPositive.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/哈希/FirstMissingPositive.java)
+:::
 
 ## 一些建议
 

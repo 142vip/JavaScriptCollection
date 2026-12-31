@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/numIslands.html
 
 # BM57 岛屿数量
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给一个 `'0'` 和 `'1'` 组成的二维网格，其中 `'0'` 代表水域，`'1'` 代表陆地。岛屿是由四面相连的 `'1'` 组成的一个最大区域，假设网格的四条边均被水包围，求岛屿的数量。
 
-要求：空间复杂度 O(mn)，时间复杂度 O(mn)。
+要求：空间复杂度 $O(mn)$，时间复杂度 $O(mn)$。
 
 示例：
 
@@ -27,6 +23,8 @@ permalink: /solo-algorithm/interview-101/numIslands.html
 输出：3
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 遍历网格，每遇到一个 `'1'` 就说明发现一座新岛，岛屿数量加一，然后用 DFS 把与它相连的所有 `'1'` 都「淹没」掉（改成 `'0'`），避免后续重复计数：
@@ -37,13 +35,19 @@ permalink: /solo-algorithm/interview-101/numIslands.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#num-islands
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/NumIslands.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/numIslands.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/NumIslands.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/NumIslands.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/numIslands.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/NumIslands.java)
+:::
 
 ## 一些建议
 

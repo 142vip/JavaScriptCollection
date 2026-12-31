@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/evaluateExpression.html
 
 # BM49 表达式求值
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 请写一个整数计算器，支持加法、减法、乘法以及括号运算，并支持多位数。保证表达式合法，运算结果在整数范围内。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -27,6 +23,8 @@ permalink: /solo-algorithm/interview-101/evaluateExpression.html
 输入："3+2*3*4-1"
 输出：26
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -42,13 +40,19 @@ permalink: /solo-algorithm/interview-101/evaluateExpression.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#evaluate-expression
+@tab TS
+@[code ts](@algorithm/interview-101/ts/堆栈队列/EvaluateExpression.ts)
 
-@[code js](@algorithm/interview-101/js/堆栈队列/evaluateExpression.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/堆栈队列/EvaluateExpression.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/堆栈队列/EvaluateExpression.c)
 
-@[code ts](@algorithm/interview-101/ts/堆栈队列/evaluateExpression.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/堆栈队列/EvaluateExpression.java)
+:::
 
 ## 一些建议
 

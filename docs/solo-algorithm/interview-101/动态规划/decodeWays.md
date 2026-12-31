@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/decodeWays.html
 
 # BM69 把数字翻译成字符串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 有一种将字母编码成数字的方式：`'a' -> 1`，`'b' -> 2`，...，`'z' -> 26`。现在给一个数字字符串，请计算这个字符串有多少种可能的解码方式。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/decodeWays.html
 输入："226"
 输出：3
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/decodeWays.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#decode-ways
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/DecodeWays.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/decodeWays.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/DecodeWays.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/DecodeWays.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/decodeWays.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/DecodeWays.java)
+:::
 
 ## 一些建议
 

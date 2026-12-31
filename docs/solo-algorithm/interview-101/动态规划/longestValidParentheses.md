@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/longestValidParentheses.html
 
 # BM77 最长的括号子串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一个长度为 n 的仅包含 `'('` 和 `')'` 的字符串，计算最长的格式正确的括号子串的长度。子串必须连续。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/longestValidParentheses.html
 输入："(()"
 输出：2
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/longestValidParentheses.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#longest-valid-parentheses
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/LongestValidParentheses.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/longestValidParentheses.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/LongestValidParentheses.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/LongestValidParentheses.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/longestValidParentheses.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/LongestValidParentheses.java)
+:::
 
 ## 一些建议
 

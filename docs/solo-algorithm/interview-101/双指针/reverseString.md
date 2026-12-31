@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/reverseString.html
 
 # BM91 反转字符串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 写出一个程序，接受一个字符串，然后输出该字符串反转后的字符串。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/reverseString.html
 输入："abcd"
 输出："dcba"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/reverseString.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#reverse-string
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/ReverseString.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/reverseString.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/ReverseString.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/ReverseString.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/reverseString.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/ReverseString.java)
+:::
 
 ## 一些建议
 

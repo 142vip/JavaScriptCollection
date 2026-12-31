@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/spiralMatrix.html
 
 # BM98 螺旋矩阵
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个 m × n 大小的矩阵（m 行，n 列），按螺旋的顺序返回矩阵中的所有元素。
 
-要求：空间复杂度 O(m × n)，时间复杂度 O(m × n)。
+要求：空间复杂度 $O(m \times n)$，时间复杂度 $O(m \times n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/spiralMatrix.html
 输入：[[1, 2, 3], [4, 5, 6], [7, 8, 9]]
 输出：[1, 2, 3, 6, 9, 8, 7, 4, 5]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/interview-101/spiralMatrix.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#spiral-matrix
+@tab TS
+@[code ts](@algorithm/interview-101/ts/模拟/SpiralMatrix.ts)
 
-@[code js](@algorithm/interview-101/js/模拟/spiralMatrix.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/模拟/SpiralMatrix.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/模拟/SpiralMatrix.c)
 
-@[code ts](@algorithm/interview-101/ts/模拟/spiralMatrix.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/模拟/SpiralMatrix.java)
+:::
 
 ## 一些建议
 

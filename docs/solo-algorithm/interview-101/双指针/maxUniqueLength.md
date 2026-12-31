@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/maxUniqueLength.html
 
 # BM92 最长无重复子数组
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个长度为 n 的数组 arr，返回 arr 的最长无重复元素子数组的长度，无重复指的是所有数字都不相同。子数组是连续的，比如 `[1,3,5,7,9]` 的子数组有 `[1,3]`、`[3,5,7]` 等等，但 `[1,3,7]` 不是子数组。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -27,6 +23,8 @@ permalink: /solo-algorithm/interview-101/maxUniqueLength.html
 说明：[2, 3, 4] 和 [3, 4, 3] 中前者无重复，长度为 3
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
 滑动窗口 + Set：
@@ -37,13 +35,19 @@ permalink: /solo-algorithm/interview-101/maxUniqueLength.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#max-unique-length
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/MaxUniqueLength.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/maxUniqueLength.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/MaxUniqueLength.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/MaxUniqueLength.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/maxUniqueLength.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/MaxUniqueLength.java)
+:::
 
 ## 一些建议
 

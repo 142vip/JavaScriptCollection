@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/threeSum.html
 
 # BM54 三数之和
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一个有 n 个元素的数组 num，判断数组中是否存在三个元素 a、b、c 使得 `a + b + c = 0`，请找出所有和为 0 且不重复的三元组，按字典序排列。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n²)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n^2)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/threeSum.html
 输入：[1, 2, 3]
 输出：[]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/interview-101/threeSum.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#three-sum
+@tab TS
+@[code ts](@algorithm/interview-101/ts/哈希/ThreeSum.ts)
 
-@[code js](@algorithm/interview-101/js/哈希/threeSum.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/哈希/ThreeSum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/哈希/ThreeSum.c)
 
-@[code ts](@algorithm/interview-101/ts/哈希/threeSum.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/哈希/ThreeSum.java)
+:::
 
 ## 一些建议
 

@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/minWindow.html
 
 # BM90 最小覆盖子串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出两个字符串 s 和 t，要求在 s 中找出最短的包含 t 中所有字符的连续子串。保证 s 和 t 中只包含大小写英文字母。如果 s 中不存在这样的子串，返回空字符串 `""`。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/minWindow.html
 输入："XDOYEZODEYXNZ", "XYZ"
 输出："YXNZ"
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/minWindow.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#min-window
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/MinWindow.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/minWindow.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/MinWindow.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/MinWindow.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/minWindow.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/MinWindow.java)
+:::
 
 ## 一些建议
 

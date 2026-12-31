@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/maxInWindows.html
 
 # BM45 滑动窗口的最大值
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个长度为 n 的数组 num 和一个窗口大小 size，窗口从数组的最左侧移动到最右侧，每次向右滑动一个位置。求出每个窗口里的最大值。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/maxInWindows.html
 输入：[2, 3, 4, 2, 6, 2, 5, 1], 3
 输出：[4, 4, 6, 6, 6, 5]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/maxInWindows.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#max-in-windows
+@tab TS
+@[code ts](@algorithm/interview-101/ts/堆栈队列/MaxInWindows.ts)
 
-@[code js](@algorithm/interview-101/js/堆栈队列/maxInWindows.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/堆栈队列/MaxInWindows.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/堆栈队列/MaxInWindows.c)
 
-@[code ts](@algorithm/interview-101/ts/堆栈队列/maxInWindows.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/堆栈队列/MaxInWindows.java)
+:::
 
 ## 一些建议
 

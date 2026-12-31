@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/permute.html
 
 # BM55 没有重复项数字的全排列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一组互不相同的数字，返回该组数字的所有排列（按字典序排列）。
 
-要求：空间复杂度 O(n!)，时间复杂度 O(n!)。
+要求：空间复杂度 $O(n!)$，时间复杂度 $O(n!)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/permute.html
 输入：[1, 2, 3]
 输出：[[1, 2, 3], [1, 3, 2], [2, 1, 3], [2, 3, 1], [3, 1, 2], [3, 2, 1]]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/permute.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#permute
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/Permute.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/permute.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/Permute.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/Permute.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/permute.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/Permute.java)
+:::
 
 ## 一些建议
 

@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/binarySearch.html
 
 # BM17 二分查找-I
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一个长度为 n 的升序数组 `nums` 和一个目标值 `target`，在数组中查找 `target` 是否存在，存在则返回其下标（下标从 0 开始），不存在返回 -1。
 
-要求：时间复杂度 O(log n)，空间复杂度 O(1)。
+要求：时间复杂度 $O(\log n)$，空间复杂度 $O(1)$。
 
 示例：
 
@@ -23,6 +19,8 @@ permalink: /solo-algorithm/interview-101/binarySearch.html
 ```
 
 数据范围：1 ≤ n ≤ 10⁵，数组中的元素互不相同。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/binarySearch.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#binary-search
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二分查找/BinarySearch.ts)
 
-@[code js](@algorithm/interview-101/js/二分查找/binarySearch.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二分查找/BinarySearch.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二分查找/BinarySearch.c)
 
-@[code ts](@algorithm/interview-101/ts/二分查找/binarySearch.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二分查找/BinarySearch.java)
+:::
 
 ## 一些建议
 

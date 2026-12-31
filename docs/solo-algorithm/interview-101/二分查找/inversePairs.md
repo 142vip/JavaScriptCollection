@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/inversePairs.html
 
 # BM20 数组中的逆序对
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 在数组中的两个数字，如果前面一个数字大于后面的数字，则这两个数字组成一个逆序对。输入一个数组，求出这个数组中的逆序对的总数，结果对 1000000007 取模。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n log n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n \log n)$。
 
 示例：
 
@@ -22,9 +18,11 @@ permalink: /solo-algorithm/interview-101/inversePairs.html
 输出：4
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+
 ## 刷题思路
 
-暴力两两比较是 O(n²)，会超时。用归并排序统计：
+暴力两两比较是 $O(n^2)$，会超时。用归并排序统计：
 
 - 递归把区间分成左右两半，分别排好序并统计各自内部的逆序对
 - 合并时，如果 `nums[i] <= nums[j]`，直接放入辅助数组
@@ -34,13 +32,19 @@ permalink: /solo-algorithm/interview-101/inversePairs.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#inverse-pairs
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二分查找/InversePairs.ts)
 
-@[code js](@algorithm/interview-101/js/二分查找/inversePairs.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二分查找/InversePairs.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二分查找/InversePairs.c)
 
-@[code ts](@algorithm/interview-101/ts/二分查找/inversePairs.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二分查找/InversePairs.java)
+:::
 
 ## 一些建议
 

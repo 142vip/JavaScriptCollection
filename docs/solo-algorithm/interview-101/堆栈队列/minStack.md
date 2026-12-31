@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/minStack.html
 
 # BM43 包含min函数的栈
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 定义栈的数据结构，请在该类型中实现一个能够得到栈中所含最小元素的 `min` 函数，输入操作时保证 `pop`、`top`、`min` 操作不会在空栈上进行。
 
-要求：`push`、`pop`、`top`、`getMin` 的时间复杂度均为 O(1)，空间复杂度 O(n)。
+要求：`push`、`pop`、`top`、`getMin` 的时间复杂度均为 $O(1)$，空间复杂度 $O(n)$。
 
 示例：
 
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/interview-101/minStack.html
 参数：[[-2], [0], [-3], [], [], [], []]
 输出：[null, null, null, -3, null, 0, -2]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/minStack.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#min-stack
+@tab TS
+@[code ts](@algorithm/interview-101/ts/堆栈队列/MinStack.ts)
 
-@[code js](@algorithm/interview-101/js/堆栈队列/minStack.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/堆栈队列/MinStack.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/堆栈队列/MinStack.c)
 
-@[code ts](@algorithm/interview-101/ts/堆栈队列/minStack.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/堆栈队列/MinStack.java)
+:::
 
 ## 一些建议
 

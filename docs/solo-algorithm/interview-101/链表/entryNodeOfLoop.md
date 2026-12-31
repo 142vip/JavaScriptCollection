@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/entryNodeOfLoop.html
 
 # BM7 链表中环的入口结点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694593953358)
-
 ## 题目描述
 
 给一个长度为 n 的链表，若其中包含环，请找出该链表的环的入口结点，否则返回 `null`。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/interview-101/entryNodeOfLoop.html
 
 ![BM7 链表中环的入口结点示例](../images/entryNodeOfLoop.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694593953358)
+
 ## 刷题思路
 
 先用快慢指针判断是否有环，两个指针相遇后，让一个指针回到头结点，然后两个指针每次各走一步，再次相遇的位置就是环的入口。
@@ -34,13 +32,19 @@ permalink: /solo-algorithm/interview-101/entryNodeOfLoop.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#entry-node-of-loop
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/EntryNodeOfLoop.ts)
 
-@[code js](@algorithm/interview-101/js/链表/entryNodeOfLoop.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/EntryNodeOfLoop.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/EntryNodeOfLoop.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/entryNodeOfLoop.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/EntryNodeOfLoop.java)
+:::
 
 ## 一些建议
 

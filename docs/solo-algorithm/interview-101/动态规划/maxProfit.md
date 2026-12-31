@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/maxProfit.html
 
 # BM80 买卖股票的最好时机(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 假设你有一个数组 prices，长度为 n，其中 `prices[i]` 是某只股票在第 i 天的价格。你最多只能买入一次和卖出一次，并且卖出必须在买入之后，请计算你能获得的最大收益。如果亏损，返回 0。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/maxProfit.html
 输入：[1]
 输出：0
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/maxProfit.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#max-profit
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/MaxProfit.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/maxProfit.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/MaxProfit.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/MaxProfit.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/maxProfit.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/MaxProfit.java)
+:::
 
 ## 一些建议
 

@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/isPalindrome.html
 
 # BM88 判断是否为回文字符串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一个长度为 n 的字符串，编写一个函数来判断该字符串是否为回文字符串。回文字符串是指正着读和反着读都一样的字符串。判断时忽略大小写和非字母数字字符。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/isPalindrome.html
 输入："ranko"
 输出：false
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/isPalindrome.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-palindrome
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/IsPalindrome.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/isPalindrome.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/IsPalindrome.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/IsPalindrome.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/isPalindrome.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/IsPalindrome.java)
+:::
 
 ## 一些建议
 

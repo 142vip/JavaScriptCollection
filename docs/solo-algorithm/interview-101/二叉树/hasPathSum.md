@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/hasPathSum.html
 
 # BM29 二叉树中和为某一值的路径(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树 `root` 和一个整数 `sum`，判断是否存在一条从根结点到叶子结点的路径，使得路径上所有结点值之和等于 `sum`。路径必须从根结点开始，到叶子结点结束。
 
-要求：空间复杂度 O(1)（不计递归栈），时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$（不计递归栈），时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/hasPathSum.html
 输入：{1, 2, 3}, 3
 输出：true
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/interview-101/hasPathSum.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#has-path-sum
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/HasPathSum.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/hasPathSum.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/HasPathSum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/HasPathSum.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/hasPathSum.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/HasPathSum.java)
+:::
 
 ## 一些建议
 

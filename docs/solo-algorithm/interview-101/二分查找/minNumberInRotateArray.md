@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/minNumberInRotateArray.html
 
 # BM21 旋转数组的最小数字
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 有一个长度为 n 的非递减数组，将它前面的若干元素搬到数组末尾，称为数组的旋转。输入一个旋转后的数组，输出旋转数组的最小元素。
 
-要求：时间复杂度 O(log n)，空间复杂度 O(1)。
+要求：时间复杂度 $O(\log n)$，空间复杂度 $O(1)$。
 
 示例：
 
@@ -23,6 +19,8 @@ permalink: /solo-algorithm/interview-101/minNumberInRotateArray.html
 ```
 
 数据范围：1 ≤ n ≤ 5000，数组中可能存在重复元素。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -34,16 +32,22 @@ permalink: /solo-algorithm/interview-101/minNumberInRotateArray.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#min-number-in-rotate-array
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二分查找/MinNumberInRotateArray.ts)
 
-@[code js](@algorithm/interview-101/js/二分查找/minNumberInRotateArray.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二分查找/MinNumberInRotateArray.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二分查找/MinNumberInRotateArray.c)
 
-@[code ts](@algorithm/interview-101/ts/二分查找/minNumberInRotateArray.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二分查找/MinNumberInRotateArray.java)
+:::
 
 ## 一些建议
 
-- 有重复元素时，`nums[right] === nums[mid]` 要执行 `right--`，最坏退化为 O(n)，如 `[1,1,1,0,1]`
+- 有重复元素时，`nums[right] === nums[mid]` 要执行 `right--`，最坏退化为 $O(n)$，如 `[1,1,1,0,1]`
 - 比较对象用 `nums[right]` 而不是 `nums[left]`，最小值靠近右半段末尾，用左端点容易判断错
 - 与剑指 Offer 的「旋转数组的最小数字」是同一题

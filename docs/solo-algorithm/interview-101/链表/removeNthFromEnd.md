@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/removeNthFromEnd.html
 
 # BM9 删除链表的倒数第n个节点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694594387319)
-
 ## 题目描述
 
 给定一个链表，删除链表的倒数第 n 个结点并返回链表的头结点。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/interview-101/removeNthFromEnd.html
 数据范围：0 ≤ 链表长度 ≤ 100，1 ≤ n ≤ 链表长度。
 
 ![BM9 删除链表的倒数第n个节点示例](../images/removeNthFromEnd.png)
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694594387319)
 
 ## 刷题思路
 
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/interview-101/removeNthFromEnd.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#remove-nth-from-end
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/RemoveNthFromEnd.ts)
 
-@[code js](@algorithm/interview-101/js/链表/removeNthFromEnd.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/RemoveNthFromEnd.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/RemoveNthFromEnd.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/removeNthFromEnd.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/RemoveNthFromEnd.java)
+:::
 
 ## 一些建议
 

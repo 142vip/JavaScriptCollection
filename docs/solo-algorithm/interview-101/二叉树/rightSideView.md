@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/rightSideView.html
 
 # BM41 输出二叉树的右视图
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给定一棵二叉树，求它的右视图。右视图是从二叉树的右侧看过去，每一层能看到的结点值，按从上到下的顺序输出。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/rightSideView.html
 输入：{1, 2, 3, #, 5, #, 4}
 输出：[1, 3, 4]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/rightSideView.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#right-side-view
+@tab TS
+@[code ts](@algorithm/interview-101/ts/二叉树/RightSideView.ts)
 
-@[code js](@algorithm/interview-101/js/二叉树/rightSideView.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/二叉树/RightSideView.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/二叉树/RightSideView.c)
 
-@[code ts](@algorithm/interview-101/ts/二叉树/rightSideView.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/二叉树/RightSideView.java)
+:::
 
 ## 一些建议
 

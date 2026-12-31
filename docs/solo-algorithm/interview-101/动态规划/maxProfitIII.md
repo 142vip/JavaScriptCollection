@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/maxProfitIII.html
 
 # BM82 买卖股票的最好时机(三)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 假设你有一个数组 prices，长度为 n，其中 `prices[i]` 是某只股票在第 i 天的价格。你最多可以完成两笔交易（买入并卖出算一笔），但同一时间最多只能持有一股（买入前必须先清空持仓），请计算你能获得的最大收益。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/maxProfitIII.html
 输入：[8, 9, 2, 5, 4, 7, 1]
 输出：6
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -34,13 +32,19 @@ permalink: /solo-algorithm/interview-101/maxProfitIII.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#max-profit-i-i-i
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/MaxProfitIII.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/maxProfitIII.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/MaxProfitIII.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/MaxProfitIII.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/maxProfitIII.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/MaxProfitIII.java)
+:::
 
 ## 一些建议
 

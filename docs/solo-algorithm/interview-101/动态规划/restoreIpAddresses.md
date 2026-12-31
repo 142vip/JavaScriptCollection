@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/restoreIpAddresses.html
 
 # BM74 数字字符串转化成IP地址
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 现在有一个只包含数字的字符串，将该字符串转化成 IP 地址的形式，返回所有可能的情况。合法的 IP 地址由四个整数组成，每个整数范围是 `0 ~ 255`（不能有前导零，除非这个整数就是 0）。
 
-要求：空间复杂度 O(n)，时间复杂度 O(3^n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(3^n)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/restoreIpAddresses.html
 输入："1111"
 输出：["1.1.1.1"]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/restoreIpAddresses.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#restore-ip-addresses
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/RestoreIpAddresses.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/restoreIpAddresses.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/RestoreIpAddresses.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/RestoreIpAddresses.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/restoreIpAddresses.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/RestoreIpAddresses.java)
+:::
 
 ## 一些建议
 

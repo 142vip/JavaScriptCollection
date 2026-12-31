@@ -5,13 +5,9 @@ permalink: /solo-algorithm/interview-101/reverseBetween.html
 
 # BM2 链表内指定区间反转
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694574050421)
-
 ## 题目描述
 
-将一个结点数为 size 的链表 `head` 反转其中的第 m 个结点到第 n 个结点，要求时间复杂度 O(n)，空间复杂度 O(1)。
+将一个结点数为 size 的链表 `head` 反转其中的第 m 个结点到第 n 个结点，要求时间复杂度 $O(n)$，空间复杂度 $O(1)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/reverseBetween.html
 
 ![BM2 链表内指定区间反转示例](../images/reverseBetween.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694574050421)
+
 ## 刷题思路
 
 加一个哨兵结点 `dummy` 指向 `head`，方便处理 m = 1 的情况。先找到第 m 个结点的前驱 `prev`，再对区间内的 n - m + 1 个结点做「头插式」反转：
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/interview-101/reverseBetween.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#reverse-between
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/ReverseBetween.ts)
 
-@[code js](@algorithm/interview-101/js/链表/reverseBetween.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/ReverseBetween.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/ReverseBetween.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/reverseBetween.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/ReverseBetween.java)
+:::
 
 ## 一些建议
 

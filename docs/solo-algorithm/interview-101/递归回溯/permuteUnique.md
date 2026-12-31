@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/permuteUnique.html
 
 # BM56 有重复项数字的全排列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一组可能包含重复项的数字，返回该组数字的所有排列，结果按字典序排列且不能有重复的排列。
 
-要求：空间复杂度 O(n!)，时间复杂度 O(n! × n)。
+要求：空间复杂度 $O(n!)$，时间复杂度 $O(n! \times n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/permuteUnique.html
 输入：[1, 1, 2]
 输出：[[1, 1, 2], [1, 2, 1], [2, 1, 1]]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/interview-101/permuteUnique.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#permute-unique
+@tab TS
+@[code ts](@algorithm/interview-101/ts/递归回溯/PermuteUnique.ts)
 
-@[code js](@algorithm/interview-101/js/递归回溯/permuteUnique.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/递归回溯/PermuteUnique.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/递归回溯/PermuteUnique.c)
 
-@[code ts](@algorithm/interview-101/ts/递归回溯/permuteUnique.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/递归回溯/PermuteUnique.java)
+:::
 
 ## 一些建议
 

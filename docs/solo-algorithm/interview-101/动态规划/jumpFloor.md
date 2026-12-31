@@ -5,17 +5,15 @@ permalink: /solo-algorithm/interview-101/jumpFloor.html
 
 # 跳台阶
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/8c82a5b80378478f9484d87d1c5f12a4)
-
 ## 题目描述
 
 一只青蛙一次可以跳上 1 级台阶，也可以跳上 2 级台阶。求该青蛙跳上一个 n 级的台阶总共有多少种跳法（先后次序不同算不同结果）。
 
-要求：时间复杂度 O(n)，空间复杂度 O(1)。
+要求：时间复杂度 $O(n)$，空间复杂度 $O(1)$。
 
 数据范围：1 ≤ n ≤ 40。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/8c82a5b80378478f9484d87d1c5f12a4)
 
 ## 刷题思路
 
@@ -28,13 +26,19 @@ permalink: /solo-algorithm/interview-101/jumpFloor.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#jump-floor
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/JumpFloor.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/jumpFloor.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/JumpFloor.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/JumpFloor.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/jumpFloor.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/JumpFloor.java)
+:::
 
 ## 一些建议
 

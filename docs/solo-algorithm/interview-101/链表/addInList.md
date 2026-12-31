@@ -5,10 +5,6 @@ permalink: /solo-algorithm/interview-101/addList.html
 
 # BM11 链表相加(二)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461694840620281)
-
 ## 题目描述
 
 假设链表中每一个结点的值都在 0 到 9 之间，那么链表整体就可以代表一个整数。给定两个这种链表，请生成代表两个整数相加值的结果链表。
@@ -32,6 +28,8 @@ permalink: /solo-algorithm/interview-101/addList.html
 
 ![BM11 链表相加(二)示例](../images/addInList.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461694840620281)
+
 ## 刷题思路
 
 链表头是高位，按位相加要从低位开始，所以先把两个链表反转，再像做竖式加法一样从头遍历：
@@ -44,13 +42,19 @@ permalink: /solo-algorithm/interview-101/addList.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#add-in-list
+@tab TS
+@[code ts](@algorithm/interview-101/ts/链表/AddInList.ts)
 
-@[code js](@algorithm/interview-101/js/链表/addInList.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/链表/AddInList.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/链表/AddInList.c)
 
-@[code ts](@algorithm/interview-101/ts/链表/addInList.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/链表/AddInList.java)
+:::
 
 ## 一些建议
 

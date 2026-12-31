@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/getLongestPalindrome.html
 
 # BM73 最长回文子串
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 对于一个字符串，请设计一个高效算法，计算其中最长回文子串的长度。回文子串是正着读和反着读都一样的连续子串。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n²)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n^2)$。
 
 示例：
 
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/interview-101/getLongestPalindrome.html
 输入："abba"
 输出：4
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -36,13 +34,19 @@ permalink: /solo-algorithm/interview-101/getLongestPalindrome.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#get-longest-palindrome
+@tab TS
+@[code ts](@algorithm/interview-101/ts/动态规划/GetLongestPalindrome.ts)
 
-@[code js](@algorithm/interview-101/js/动态规划/getLongestPalindrome.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/动态规划/GetLongestPalindrome.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/动态规划/GetLongestPalindrome.c)
 
-@[code ts](@algorithm/interview-101/ts/动态规划/getLongestPalindrome.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/动态规划/GetLongestPalindrome.java)
+:::
 
 ## 一些建议
 

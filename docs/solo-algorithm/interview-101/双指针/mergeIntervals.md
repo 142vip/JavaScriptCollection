@@ -5,15 +5,11 @@ permalink: /solo-algorithm/interview-101/mergeIntervals.html
 
 # BM89 合并区间
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
-
 ## 题目描述
 
 给出一组区间，请合并所有重叠的区间。请保证合并后的区间按区间起点升序排列。
 
-要求：空间复杂度 O(n)，时间复杂度 O(n log n)。
+要求：空间复杂度 $O(n)$，时间复杂度 $O(n \log n)$。
 
 示例：
 
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/interview-101/mergeIntervals.html
 输入：[[10, 30], [20, 60], [80, 100], [150, 180]]
 输出：[[10, 60], [80, 100], [150, 180]]
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -31,13 +29,19 @@ permalink: /solo-algorithm/interview-101/mergeIntervals.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#merge-intervals
+@tab TS
+@[code ts](@algorithm/interview-101/ts/双指针/MergeIntervals.ts)
 
-@[code js](@algorithm/interview-101/js/双指针/mergeIntervals.js)
+@tab JS
+@[code js](@algorithm/interview-101/js/双指针/MergeIntervals.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/interview-101/c/双指针/MergeIntervals.c)
 
-@[code ts](@algorithm/interview-101/ts/双指针/mergeIntervals.ts)
+@tab Java
+@[code java](@algorithm/interview-101/java/双指针/MergeIntervals.java)
+:::
 
 ## 一些建议
 
