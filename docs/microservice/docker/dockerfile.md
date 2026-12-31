@@ -11,26 +11,26 @@ permalink: /microservice/dockerfile.html
 - 执行一条指令并对容器做出修改
 - 执行类似docker commit 的操作提交一个新的镜像层
 - docker再基于提交的镜像运行一个容器
-- 执行dockerfile中的下一条指令知道所有指令都执行完成
+- 执行dockerfile中的下一条指令直到所有指令都执行完成
 
 ## 常用指令
 
 ### FROM
 
-基础镜像，当前新镜像基于那个镜像，指定一个已经存在的镜像作为模板，一般第一条指令为FROM
+基础镜像，当前新镜像基于哪个镜像，指定一个已经存在的镜像作为模板，一般第一条指令为FROM
 
 ### MAINTAINER
 
-镜像维护者的姓名和邮箱地址，表明联系方式
+镜像维护者的姓名和邮箱地址，表明联系方式。该指令已废弃，推荐改用 `LABEL`：`LABEL maintainer="name <email>"`。
 
 ### RUN
 
 容器构建时需要运行的命令，一般有两种格式：
 
 - `shell`指令格式
-- `exec`命令格式 ：RUN ['参数一' , '参数二' , ...]
+- `exec`命令格式：`RUN ["参数一", "参数二", ...]`
 
-RUN是在执行`docker bulid`命令时候运行的
+RUN是在执行`docker build`命令时候运行的
 
 ### EXPOSE
 
@@ -38,7 +38,7 @@ RUN是在执行`docker bulid`命令时候运行的
 
 ### WORKDIR
 
-指定在容器创建后，终端默认登陆后进来的工作目录，即：文件路径落脚点
+指定在容器创建后，终端默认登录后进入的工作目录，即：文件路径落脚点
 
 ### USER
 
@@ -94,8 +94,8 @@ CMD指令和RUN指令的区别：
 
 ```dockerfile
 
-# 安装node
-FROM node:12.6.0-alpine
+# 安装node（选择与项目 engines 匹配的 LTS 版本）
+FROM node:24-alpine
 # 标签
 LABEL version="Beta1.0"
 LABEL description="基于egg框架实现的Oauth2统一认证登录"
@@ -105,14 +105,22 @@ LABEL email="mmdapl@163.com"
 # 创建项目空间
 RUN mkdir -p /web-project/node/oauth2-service
 # 将当前代码文件复制到工作区域
-COPY .. /web-project/node/oauth2-service
+COPY . /web-project/node/oauth2-service
 # 进入 vendors
 WORKDIR /web-project/node/oauth2-service
-# 指定npm仓库
-RUN npm install --registry https://registry.npm.taobao.org
+# 指定npm仓库（npmmirror）并安装依赖
+# pnpm 项目改用下一行，基础镜像须已安装 pnpm，并复制 pnpm-lock.yaml。
+# RUN pnpm install --frozen-lockfile
+RUN npm install --registry https://registry.npmmirror.com
 # 暴露端口
 EXPOSE 8848
 # 项目启动
 CMD ["npm","run","start"]
 
 ```
+
+要点：
+
+- 镜像标签选用固定版本（如 `node:24-alpine`）而非 `latest`，保证每次构建可复现。
+- 配合 `.dockerignore` 排除 `node_modules`、`.git`、日志目录，避免把本地依赖打进镜像。
+- 生产环境可改为多阶段构建：先用 `pnpm install --frozen-lockfile` 或 `npm ci` 安装依赖，只把运行所需的文件复制到最终镜像。

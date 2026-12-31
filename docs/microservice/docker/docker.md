@@ -269,6 +269,10 @@ docker run -it xxxx
 
 #### 文件相关
 
+后台容器没有交互终端，怎么知道进程写了哪些文件？用 `docker diff 容器名` 查看容器创建以来可写层的变化：`A` 表示新增，`C` 表示修改，`D` 表示删除。例如看到 `A /tmp/report.csv`，可以先用下面的 `docker cp` 取出报表，再替换容器。
+
+挂载目录里的写入不属于容器可写层。找不到预期的文件时，用 `docker inspect` 查看 `Mounts` 中的来源和挂载目标，别仅凭 [docker diff](https://docs.docker.com/reference/cli/docker/container/diff/) 的输出判断数据丢失。
+
 ### 文件拷贝
 
 通过docker cp指令能够将文件复制到容器中，也可以将容器中的文件复制出来
@@ -348,6 +352,22 @@ docker import web.tar web:v1
 命令格式： `-v  xxx容器文件路径:宿主机文件路径:读写规则`
 
 ## 实战操作
+
+### 换一个容器，文件还在吗？
+
+用一个新的命名卷做实验。第一个容器写入文件，退出后自动删除；第二个容器把同一个卷挂到另一个目录，只读打开。
+
+```bash
+volume=$(docker volume create)
+docker run --rm --mount "type=volume,src=$volume,dst=/out" \
+  alpine sh -c 'echo A17 > /out/order.txt'
+docker run --rm --mount "type=volume,src=$volume,dst=/in,readonly" \
+  alpine sh -c 'cat /in/order.txt; echo B23 >> /in/order.txt'
+```
+
+应先读到 `A17`，随后追加操作报只读文件系统错误。报错是预期结果：只读限制针对这一次挂载，不会把整个卷永久锁住。实验结束可用 `docker volume rm "$volume"` 清理这个临时卷。
+
+若换成宿主机目录，`-v` 的顺序是 **宿主机路径在前、容器路径在后**，例如 `-v "$PWD/public:/srv:ro"`。普通挂载无需 `--privileged`；权限不足时先检查目录权限与容器进程的用户。可对照[命名卷](https://docs.docker.com/engine/storage/volumes/)和[绑定挂载](https://docs.docker.com/engine/storage/bind-mounts/)的参数说明。
 
 ## 参考资料
 
