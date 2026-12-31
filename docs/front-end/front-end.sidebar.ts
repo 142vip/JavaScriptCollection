@@ -1,6 +1,3 @@
-export * from '../battle-interview/battle-interview.sidebar'
-export * from '../develop-skill/develop-skill.sidebar'
-
 export const FrontEndSidebar = [
   {
     text: 'HTML',
@@ -16,51 +13,72 @@ export const FrontEndSidebar = [
   },
   {
     text: '前端框架',
+    icon: 'lucide:component',
     // collapsible: true,
-    prefix: 'front-framework',
     children: [
       {
         text: 'Vue',
         link: '/front-end/front-framework/vue.html',
       },
       {
+        text: 'React',
+        link: '/front-end/front-framework/react.html',
+      },
+      {
         text: 'Nuxt',
         link: '/front-end/front-framework/nuxt.html',
       },
       {
-        text: 'Vuepress',
-        link: 'vuepress',
-      },
-      {
-        text: 'jQuery',
-        link: '/front-end/front-framework/jquery.html',
+        text: 'VuePress',
+        link: '/front-end/vuepress/vuepress-tutorial.html',
       },
     ],
   },
   {
-    text: 'UI框架',
+    text: 'jQuery',
+    icon: 'lucide:braces',
+    link: '/front-end/front-framework/jquery.html',
+    children: [
+      { text: '选择器', link: '/front-end/front-framework/jquery/selector.html' },
+      { text: '筛选', link: '/front-end/front-framework/jquery/filter.html' },
+      { text: '基本属性', link: '/front-end/front-framework/jquery/basic-attribute.html' },
+      { text: 'CSS 样式', link: '/front-end/front-framework/jquery/css-style.html' },
+      { text: '文档处理', link: '/front-end/front-framework/jquery/document.html' },
+      { text: '效果', link: '/front-end/front-framework/jquery/effect.html' },
+      { text: '事件', link: '/front-end/front-framework/jquery/event.html' },
+      { text: '事件对象', link: '/front-end/front-framework/jquery/event-object.html' },
+      { text: '回调函数', link: '/front-end/front-framework/jquery/callback.html' },
+      { text: '延迟对象', link: '/front-end/front-framework/jquery/deferred.html' },
+    ],
+  },
+  {
+    text: 'UI 组件库',
+    icon: 'lucide:palette',
     // collapsible: true,
-    prefix: 'ui-framework',
     children: [
       {
-        text: 'Ant-Design-Vue',
+        text: 'Vue 组件封装',
+        link: '/front-end/ui-framework/vue.html',
+      },
+      {
+        text: 'Ant Design Vue',
         link: '/front-end/ui-framework/ant-design-vue.html',
       },
       {
-        text: 'Element-UI',
+        text: 'Element UI',
         link: '/front-end/ui-framework/element.html',
       },
       {
-        text: 'IView-Design',
+        text: 'View UI',
         link: '/front-end/ui-framework/iview-design.html',
       },
 
       {
-        text: 'VAnt-UI',
+        text: 'Vant',
         link: '/front-end/ui-framework/vant-ui.html',
       },
       {
-        text: 'Layer-UI',
+        text: 'Layer UI',
         link: '/front-end/ui-framework/layer-ui.html',
       },
       {
@@ -71,7 +89,7 @@ export const FrontEndSidebar = [
   },
   {
     text: '服务部署',
-    prefix: 'server-deploy',
+    icon: 'lucide:rocket',
     children: [
       {
         text: '静态文件部署',
@@ -82,7 +100,7 @@ export const FrontEndSidebar = [
         link: '/front-end/server-deploy/ssr.html',
       },
       {
-        text: 'SSR优化',
+        text: 'SSR 优化',
         link: '/front-end/server-deploy/ssr-improve.html',
       },
     ],
