@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/find.html
 
 # 二维数组中的查找
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/abc3fe2ce8e146608e868a70efebf62e)
-
 ## 题目描述
 
 在一个二维数组 array 中（每个一维数组长度相同），每一行都按从左到右递增的顺序排序，每一列都按从上到下递增的顺序排序。请完成一个函数，输入这样的一个二维数组和一个整数 target，判断数组中是否含有该整数。
@@ -26,21 +22,29 @@ permalink: /solo-algorithm/sword-point/find.html
 
 target 为 7 时返回 `true`，target 为 3 时返回 `false`。
 
+在线刷题：[牛客网](https://www.nowcoder.com/practice/abc3fe2ce8e146608e868a70efebf62e)
+
 ## 刷题思路
 
 从右上角开始比较：如果当前值等于 target 就返回 `true`；当前值大于 target，说明这一列下面的数都更大，把列号减一；当前值小于 target，说明这一行左边的数都更小，把行号加一。每次比较都能排除一整行或一整列。
 
-也可以从左下角出发，移动方向对称。时间复杂度 O(m + n)，额外空间 O(1)。
+也可以从左下角出发，移动方向对称。时间复杂度 $O(m + n)$，额外空间 $O(1)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find
+@tab TS
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/Find.ts)
 
-@[code js](@algorithm/sword-point/js/数组和矩阵/find.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/数组和矩阵/Find.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/数组和矩阵/Find.c)
 
-@[code ts](@algorithm/sword-point/ts/数组和矩阵/find.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/数组和矩阵/Find.java)
+:::
 
 ## 一些建议
 

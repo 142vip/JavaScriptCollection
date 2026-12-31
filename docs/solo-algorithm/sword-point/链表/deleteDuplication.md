@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/delete-duplicate-node.html
 
 # 删除链表中重复的结点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 在一个排序的链表中，存在重复的结点，请删除该链表中重复的结点，重复的结点不保留，返回链表头指针。
@@ -16,6 +12,8 @@ permalink: /solo-algorithm/sword-point/delete-duplicate-node.html
 例如链表 `1 -> 2 -> 3 -> 3 -> 4 -> 4 -> 5` 处理后为 `1 -> 2 -> 5`。
 
 数据范围：链表长度不超过 1000，结点值在 0 ~ 1000 之间。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -25,13 +23,19 @@ permalink: /solo-algorithm/sword-point/delete-duplicate-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#delete-duplication
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/DeleteDuplication.ts)
 
-@[code js](@algorithm/sword-point/js/链表/deleteDuplication.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/DeleteDuplication.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/DeleteDuplication.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/deleteDuplication.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/DeleteDuplication.java)
+:::
 
 ## 一些建议
 

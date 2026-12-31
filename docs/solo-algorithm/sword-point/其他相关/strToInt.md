@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/str-to-int.html
 
 # 把字符串转换成整数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 将一个字符串转换成一个整数，要求不能使用字符串转整数的库函数。数值为 0 或者字符串不是合法的数值时返回 0。
@@ -31,7 +27,9 @@ permalink: /solo-algorithm/sword-point/str-to-int.html
 
 数据范围：字符串长度 1 ≤ n ≤ 100。
 
-进阶：空间复杂度 O(1)，时间复杂度 O(n)。
+进阶：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -45,13 +43,19 @@ permalink: /solo-algorithm/sword-point/str-to-int.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#str-to-int
+@tab TS
+@[code ts](@algorithm/sword-point/ts/其他相关/StrToInt.ts)
 
-@[code js](@algorithm/sword-point/js/其他相关/strToInt.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/其他相关/StrToInt.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/其他相关/StrToInt.c)
 
-@[code ts](@algorithm/sword-point/ts/其他相关/strToInt.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/其他相关/StrToInt.java)
+:::
 
 ## 一些建议
 

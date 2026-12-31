@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/is-continuous.html
 
 # 扑克牌顺子
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 抽 5 张扑克牌，其中大小王可以看成任意数字（用 `0` 表示），判断这 5 张牌能否组成顺子。
@@ -28,6 +24,8 @@ permalink: /solo-algorithm/sword-point/is-continuous.html
 
 示例说明：两个 0 分别当作 2 和 4，组成 1、2、3、4、5。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 先排序，再统计 0 的个数。然后遍历非 0 部分：
@@ -39,13 +37,19 @@ permalink: /solo-algorithm/sword-point/is-continuous.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-continuous
+@tab TS
+@[code ts](@algorithm/sword-point/ts/其他相关/IsContinuous.ts)
 
-@[code js](@algorithm/sword-point/js/其他相关/isContinuous.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/其他相关/IsContinuous.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/其他相关/IsContinuous.c)
 
-@[code ts](@algorithm/sword-point/ts/其他相关/isContinuous.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/其他相关/IsContinuous.java)
+:::
 
 ## 一些建议
 

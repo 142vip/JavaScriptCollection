@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/print-list.html
 
 # 从尾到头打印链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/d0267f7f55b3412ba93bd35cfa8e8035)
-
 ## 题目描述
 
 输入一个链表的头结点，按链表从尾到头的顺序返回每个结点的值（用数组返回）。
@@ -19,6 +15,8 @@ permalink: /solo-algorithm/sword-point/print-list.html
 
 ![从尾到头打印链表示例](../images/printListFromTailToHead.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/practice/d0267f7f55b3412ba93bd35cfa8e8035)
+
 ## 刷题思路
 
 从头遍历链表把结点值压入数组，最后反转数组。链表只能单向遍历，先收集再反转是最直接的思路。
@@ -27,13 +25,19 @@ permalink: /solo-algorithm/sword-point/print-list.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#print-list-from-tail-to-head
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/PrintListFromTailToHead.ts)
 
-@[code js](@algorithm/sword-point/js/链表/printListFromTailToHead.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/PrintListFromTailToHead.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/PrintListFromTailToHead.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/printListFromTailToHead.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/PrintListFromTailToHead.java)
+:::
 
 ## 一些建议
 

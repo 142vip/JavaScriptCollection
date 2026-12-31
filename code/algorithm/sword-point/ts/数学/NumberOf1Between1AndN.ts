@@ -1,0 +1,28 @@
+/**
+ * 整数中 1 出现的次数
+ * 思路：按位统计，分别计算每一位上 1 出现的次数，由高位、当前位、低位三部分决定
+ * 时间复杂度 O(log n)，空间复杂度 O(1)
+ */
+
+/**
+ * 统计 1 到 n 的十进制表示中 1 出现的次数
+ */
+function numberOf1Between1AndN(n: number): number {
+  if (n <= 0)
+    return 0
+  let count: number = 0
+  // factor 表示当前正在统计的数位
+  for (let factor: number = 1; factor <= n; factor *= 10) {
+    const lower: number = n % factor
+    const current: number = Math.floor(n / factor) % 10
+    const higher: number = Math.floor(n / (factor * 10))
+    count += higher * factor
+    if (current === 1)
+      count += lower + 1
+    else if (current > 1)
+      count += factor
+  }
+  return count
+}
+
+console.log(`1 到 13 中 1 出现的次数：${numberOf1Between1AndN(13)}`)

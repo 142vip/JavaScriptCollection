@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/find-sum-nums.html
 
 # 和为S的两个数字
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/390da4f7a00f44bea7c2f3d19491311b)
-
 ## 题目描述
 
 输入一个升序数组 `array` 和一个数字 `sum`，在数组中查找两个数，使得它们的和正好是 `sum`。如果有多对数字的和等于 `sum`，返回乘积最小的一对；如果找不出这样的数字，返回空数组。
@@ -17,21 +13,29 @@ permalink: /solo-algorithm/sword-point/find-sum-nums.html
 
 示例：输入 `[1, 2, 4, 7, 11, 15]`，`sum = 15`，返回 `[4, 11]`。
 
+在线刷题：[牛客网](https://www.nowcoder.com/practice/390da4f7a00f44bea7c2f3d19491311b)
+
 ## 刷题思路
 
 数组是升序的，用左右两个指针从两端向中间夹逼：两数之和等于 `sum` 时返回；小于 `sum` 说明左指针的数太小，左指针右移；大于 `sum` 说明右指针的数太大，右指针左移。
 
-第一次命中的组合就是乘积最小的一组，因为两数越接近乘积越大，和最远的两数一定先被比较到。时间 O(n)，空间 O(1)。
+第一次命中的组合就是乘积最小的一组，因为两数越接近乘积越大，和最远的两数一定先被比较到。时间 $O(n)$，空间 $O(1)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find-numbers-with-sum
+@tab TS
+@[code ts](@algorithm/sword-point/ts/双指针/FindNumbersWithSum.ts)
 
-@[code js](@algorithm/sword-point/js/双指针/findNumbersWithSum.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/双指针/FindNumbersWithSum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/双指针/FindNumbersWithSum.c)
 
-@[code ts](@algorithm/sword-point/ts/双指针/findNumbersWithSum.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/双指针/FindNumbersWithSum.java)
+:::
 
 ## 一些建议
 

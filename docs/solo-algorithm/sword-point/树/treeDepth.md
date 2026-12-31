@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/tree-depth.html
 
 # 二叉树的深度
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699857221284)
-
 ## 题目描述
 
 输入一棵二叉树，求该树的深度。深度是从根结点到叶子结点最长路径上的结点数。
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/sword-point/tree-depth.html
 
 ![二叉树的深度示例](../images/treeDepth.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699857221284)
+
 ## 刷题思路
 
 递归计算左右子树的深度，取较大值加 1。空树深度为 0。
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/sword-point/tree-depth.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#tree-depth
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/TreeDepth.ts)
 
-@[code js](@algorithm/sword-point/js/树/treeDepth.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/TreeDepth.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/TreeDepth.c)
 
-@[code ts](@algorithm/sword-point/ts/树/treeDepth.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/TreeDepth.java)
+:::
 
 ## 一些建议
 

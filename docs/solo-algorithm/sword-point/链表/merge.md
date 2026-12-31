@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/merge-sort-link.html
 
 # 合并两个排序的链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 输入两个递增排序的链表，合并这两个链表并使新链表中的结点仍然是按递增排序的，返回合并后的链表头结点。
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/sword-point/merge-sort-link.html
 
 数据范围：0 ≤ 链表长度 ≤ 1000。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 创建一个哨兵结点 `dummy`，用指针挨个比较两个链表的头结点，把较小者接到结果链表末尾；某个链表走完后，把另一个链表剩下的部分整段接上即可。
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/sword-point/merge-sort-link.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#merge
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/Merge.ts)
 
-@[code js](@algorithm/sword-point/js/链表/merge.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/Merge.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/Merge.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/merge.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/Merge.java)
+:::
 
 ## 一些建议
 

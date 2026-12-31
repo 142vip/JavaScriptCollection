@@ -5,15 +5,11 @@ permalink: /solo-algorithm/sword-point/get-k-number.html
 
 # 数字在升序数组中出现的次数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699865663169)
-
 ## 题目描述
 
 给定一个长度为 n 的非降序数组和一个非负数 k，统计 k 在数组中出现的次数。
 
-要求：空间复杂度 O(1)，时间复杂度 O(log n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(\log n)$。
 
 示例：数组 `[1, 2, 3, 3, 3, 3, 4, 5]`，`k = 3`，返回 `4`。
 
@@ -21,9 +17,11 @@ permalink: /solo-algorithm/sword-point/get-k-number.html
 
 ![数字在升序数组中出现的次数示例](../images/getNumberOfK.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699865663169)
+
 ## 刷题思路
 
-因为数组有序且要求 O(log n)，直接遍历不行。改成两次二分：
+因为数组有序且要求 $O(\log n)$，直接遍历不行。改成两次二分：
 
 - 找第一个大于等于 k 的位置 `lower`
 - 找第一个大于 k 的位置 `upper`
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/sword-point/get-k-number.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#get-number-of-k
+@tab TS
+@[code ts](@algorithm/sword-point/ts/二分查找/GetNumberOfK.ts)
 
-@[code js](@algorithm/sword-point/js/二分查找/getNumberOfK.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/二分查找/GetNumberOfK.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/二分查找/GetNumberOfK.c)
 
-@[code ts](@algorithm/sword-point/ts/二分查找/getNumberOfK.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/二分查找/GetNumberOfK.java)
+:::
 
 ## 一些建议
 

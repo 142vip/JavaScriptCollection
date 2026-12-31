@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/has-path-sum.html
 
 # 二叉树中和为某一值的路径(一)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699864785772)
-
 ## 题目描述
 
 给定一棵二叉树的根结点 `root` 和一个值 `sum`，判断是否存在从根结点到叶子结点的路径，使得路径上所有结点值之和等于 `sum`。
@@ -19,21 +15,29 @@ permalink: /solo-algorithm/sword-point/has-path-sum.html
 
 ![二叉树中和为某一值的路径(一)示例](../images/hasPathSum.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699864785772)
+
 ## 刷题思路
 
 递归判断：当前结点如果已经是叶子结点，直接比较结点值和剩余目标 `sum`；否则把目标减去当前结点值，递归左右子树，任意一侧满足即可。
 
-时间 O(n)，递归深度等于树高，最坏情况下为 O(n)。
+时间 $O(n)$，递归深度等于树高，最坏情况下为 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#has-path-sum
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/HasPathSum.ts)
 
-@[code js](@algorithm/sword-point/js/树/hasPathSum.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/HasPathSum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/HasPathSum.c)
 
-@[code ts](@algorithm/sword-point/ts/树/hasPathSum.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/HasPathSum.java)
+:::
 
 ## 一些建议
 

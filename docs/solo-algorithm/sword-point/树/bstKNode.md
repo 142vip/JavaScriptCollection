@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/bst-k-node.html
 
 # 二叉搜索树的第k个节点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699856363112)
-
 ## 题目描述
 
 给定一棵二叉搜索树，请找出其中第 k 小的结点（按结点值从小到大数）。
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/sword-point/bst-k-node.html
 
 ![二叉搜索树的第k个节点示例](../images/bstKNode.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699856363112)
+
 ## 刷题思路
 
 二叉搜索树的中序遍历结果是递增序列，所以中序遍历的第 k 个结点就是答案。
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/sword-point/bst-k-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#bst-k-node
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/BstKNode.ts)
 
-@[code js](@algorithm/sword-point/js/树/bstKNode.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/BstKNode.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/BstKNode.c)
 
-@[code ts](@algorithm/sword-point/ts/树/bstKNode.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/BstKNode.java)
+:::
 
 ## 一些建议
 

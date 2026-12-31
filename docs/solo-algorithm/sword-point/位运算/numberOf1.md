@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/number-count.html
 
 # 二进制中1的个数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 输入一个整数 n，输出该数 32 位二进制表示中 1 的个数，其中负数用补码表示。
@@ -22,7 +18,9 @@ permalink: /solo-algorithm/sword-point/number-count.html
 
 数据范围：-2147483648 ≤ n ≤ 2147483647。
 
-进阶：空间复杂度 O(1)，时间复杂度 O(log n)。
+进阶：空间复杂度 $O(1)$，时间复杂度 $O(\log n)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/sword-point/number-count.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#number-of1
+@tab TS
+@[code ts](@algorithm/sword-point/ts/位运算/NumberOf1.ts)
 
-@[code js](@algorithm/sword-point/js/位运算/numberOf1.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/位运算/NumberOf1.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/位运算/NumberOf1.c)
 
-@[code ts](@algorithm/sword-point/ts/位运算/numberOf1.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/位运算/NumberOf1.java)
+:::
 
 ## 一些建议
 

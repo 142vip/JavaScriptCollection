@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/verify-bst-sequence.html
 
 # 二叉搜索树的后序遍历序列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699855607710)
-
 ## 题目描述
 
 输入一个整数数组，判断该数组是不是某二叉搜索树的后序遍历结果。如果是则返回 `true`，否则返回 `false`。假设输入的数组的任意两个数字都互不相同。
@@ -30,21 +26,29 @@ permalink: /solo-algorithm/sword-point/verify-bst-sequence.html
 
 ![二叉搜索树的后序遍历序列示例](../images/verifySequenceOfBST.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699855607710)
+
 ## 刷题思路
 
 后序遍历的最后一个元素是根结点。在数组中从左往右找第一个大于根结点的位置，它前面是左子树，后面是右子树。右子树中不能出现小于根结点的值；再递归检查左右两段是否也满足条件。
 
-时间复杂度最坏 O(n²)，数组有序时会退化成每次只切掉一个元素；用单调栈可以做到 O(n)。
+时间复杂度最坏 $O(n^2)$，数组有序时会退化成每次只切掉一个元素；用单调栈可以做到 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#verify-sequence-of-b-s-t
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/VerifySequenceOfBST.ts)
 
-@[code js](@algorithm/sword-point/js/树/verifySequenceOfBST.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/VerifySequenceOfBST.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/VerifySequenceOfBST.c)
 
-@[code ts](@algorithm/sword-point/ts/树/verifySequenceOfBST.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/VerifySequenceOfBST.java)
+:::
 
 ## 一些建议
 

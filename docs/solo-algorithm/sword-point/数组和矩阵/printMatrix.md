@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/print-matrix.html
 
 # 顺时针打印矩阵
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/9b4c81a02cd34f76be2659fa0d54342a)
-
 ## 题目描述
 
 输入一个矩阵，按照从外向里以顺时针的顺序依次打印出每一个数字。
@@ -30,6 +26,8 @@ permalink: /solo-algorithm/sword-point/print-matrix.html
 
 数据范围：`0 <= matrix.length <= 100`，`0 <= matrix[i].length <= 100`。
 
+在线刷题：[牛客网](https://www.nowcoder.com/practice/9b4c81a02cd34f76be2659fa0d54342a)
+
 ## 刷题思路
 
 维护上下左右四个边界：先打印上边一行，然后上边界下移；再打印右边一列，右边界左移；接着打印下边一行，下边界上移；最后打印左边一列，左边界右移。循环到边界交错为止。
@@ -38,13 +36,19 @@ permalink: /solo-algorithm/sword-point/print-matrix.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#print-matrix
+@tab TS
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/PrintMatrix.ts)
 
-@[code js](@algorithm/sword-point/js/数组和矩阵/printMatrix.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/数组和矩阵/PrintMatrix.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/数组和矩阵/PrintMatrix.c)
 
-@[code ts](@algorithm/sword-point/ts/数组和矩阵/printMatrix.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/数组和矩阵/PrintMatrix.java)
+:::
 
 ## 一些建议
 

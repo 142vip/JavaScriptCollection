@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/is-symmetrical.html
 
 # 对称的二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 请实现一个函数，用来判断一棵二叉树是不是对称的。如果一棵二叉树和它的镜像一样，那么它是对称的。
@@ -16,6 +12,8 @@ permalink: /solo-algorithm/sword-point/is-symmetrical.html
 对称二叉树的定义：对于树中任意两个对称结点，它们的值相同；一个结点的左子树和另一个结点的右子树对称，右子树和另一个结点的左子树对称。
 
 示例：`{1, 2, 2, 3, 4, 4, 3}` 返回 `true`，`{1, 2, 2, null, 3, null, 3}` 返回 `false`。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -25,13 +23,19 @@ permalink: /solo-algorithm/sword-point/is-symmetrical.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-symmetrical
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/IsSymmetrical.ts)
 
-@[code js](@algorithm/sword-point/js/树/isSymmetrical.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/IsSymmetrical.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/IsSymmetrical.c)
 
-@[code ts](@algorithm/sword-point/ts/树/isSymmetrical.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/IsSymmetrical.java)
+:::
 
 ## 一些建议
 

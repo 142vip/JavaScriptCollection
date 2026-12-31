@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/multiply.html
 
 # 构建乘积数组
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 给定一个数组 `A`，请构建一个数组 `B`，其中 `B[i]` 的值是数组 `A` 中除下标 i 之外所有元素的乘积。
@@ -27,6 +23,8 @@ permalink: /solo-algorithm/sword-point/multiply.html
 
 数据范围：0 ≤ n ≤ 1000，数组中元素满足 1 ≤ val ≤ 100。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 把 `B[i]` 拆成「左边所有数的乘积」乘「右边所有数的乘积」：
@@ -34,17 +32,23 @@ permalink: /solo-algorithm/sword-point/multiply.html
 - 正序遍历一次，`B[i]` 先存 `A[0] * ... * A[i - 1]`
 - 逆序遍历一次，用一个变量记录右边乘积，乘进去
 
-两次遍历都不用除法，时间复杂度 O(n)。
+两次遍历都不用除法，时间复杂度 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#multiply
+@tab TS
+@[code ts](@algorithm/sword-point/ts/动态规划/Multiply.ts)
 
-@[code js](@algorithm/sword-point/js/动态规划/multiply.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/动态规划/Multiply.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/动态规划/Multiply.c)
 
-@[code ts](@algorithm/sword-point/ts/动态规划/multiply.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/动态规划/Multiply.java)
+:::
 
 ## 一些建议
 

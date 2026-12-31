@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/get-next-node.html
 
 # 二叉树的下一个结点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 给定一个二叉树和其中的一个结点，请找出中序遍历顺序的下一个结点并且返回。注意，树中的结点不仅包含左右子结点，还包含指向父结点的指针（本题用 `TreeLinkNode` 表示，`next` 指向父结点）。
@@ -16,6 +12,8 @@ permalink: /solo-algorithm/sword-point/get-next-node.html
 如果不存在下一个结点，返回 `null`。
 
 示例：中序遍历序列为 `4, 2, 5, 1, 3`，结点 2 的下一个结点是 5，结点 1 的下一个结点是 3，结点 3 没有下一个结点，返回 `null`。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -27,13 +25,19 @@ permalink: /solo-algorithm/sword-point/get-next-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#get-next
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/GetNext.ts)
 
-@[code js](@algorithm/sword-point/js/树/getNext.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/GetNext.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/GetNext.c)
 
-@[code ts](@algorithm/sword-point/ts/树/getNext.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/GetNext.java)
+:::
 
 ## 一些建议
 

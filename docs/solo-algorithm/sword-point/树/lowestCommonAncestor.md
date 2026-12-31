@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/lowest-common-ancestor-tree.html
 
 # 二叉搜索树的最近公共祖先
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699858890043)
-
 ## 题目描述
 
 给定一个二叉搜索树，找到该树中两个指定结点的最近公共祖先。
@@ -19,21 +15,29 @@ permalink: /solo-algorithm/sword-point/lowest-common-ancestor-tree.html
 
 ![二叉搜索树的最近公共祖先示例](../images/lowestCommonAncestor.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699858890043)
+
 ## 刷题思路
 
 利用二叉搜索树的性质：如果 p、q 都小于当前结点值，说明它们都在左子树，往左走；都大于当前结点值，说明都在右子树，往右走；否则当前结点就是分叉点，也就是最近公共祖先。
 
-从头结点一路向下走即可，不需要递归，时间复杂度 O(h)。
+从头结点一路向下走即可，不需要递归，时间复杂度 $O(h)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#lowest-common-ancestor
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/LowestCommonAncestor.ts)
 
-@[code js](@algorithm/sword-point/js/树/lowestCommonAncestor.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/LowestCommonAncestor.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/LowestCommonAncestor.c)
 
-@[code ts](@algorithm/sword-point/ts/树/lowestCommonAncestor.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/LowestCommonAncestor.java)
+:::
 
 ## 一些建议
 

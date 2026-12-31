@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/is-pop-order.html
 
 # 栈的压入、弹出序列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699859812169)
-
 ## 题目描述
 
 输入两个整数序列，第一个序列表示栈的压入顺序，第二个序列表示栈的弹出顺序。请判断第二个序列是否可能为该栈的弹出顺序。假设压入栈的所有数字均不相等。
@@ -19,6 +15,8 @@ permalink: /solo-algorithm/sword-point/is-pop-order.html
 
 ![栈的压入、弹出序列示例](../images/isPopOrder.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699859812169)
+
 ## 刷题思路
 
 用一个辅助栈模拟压入过程：按入栈序列依次压栈，每次压入后，只要栈顶等于出栈序列当前等待的元素，就弹出栈顶并把出栈指针后移，能弹就继续弹。
@@ -27,13 +25,19 @@ permalink: /solo-algorithm/sword-point/is-pop-order.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#is-pop-order
+@tab TS
+@[code ts](@algorithm/sword-point/ts/栈队列堆/IsPopOrder.ts)
 
-@[code js](@algorithm/sword-point/js/栈队列堆/isPopOrder.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/栈队列堆/IsPopOrder.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/栈队列堆/IsPopOrder.c)
 
-@[code ts](@algorithm/sword-point/ts/栈队列堆/isPopOrder.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/栈队列堆/IsPopOrder.java)
+:::
 
 ## 一些建议
 

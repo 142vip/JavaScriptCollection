@@ -5,17 +5,13 @@ permalink: /solo-algorithm/sword-point/more-than-half-num.html
 
 # 数组中出现次数超过一半的数字
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/e8a1b01a2df14cb2b228b30ee6a92163)
-
 ## 题目描述
 
 给一个长度为 n 的数组，数组中有一个数字出现的次数超过数组长度的一半，请找出这个数字。
 
 例如输入长度为 9 的数组 `[1, 2, 3, 2, 2, 2, 5, 4, 2]`，数字 2 出现了 5 次，超过数组长度的一半，返回 2。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：
 
@@ -25,6 +21,8 @@ permalink: /solo-algorithm/sword-point/more-than-half-num.html
 ```
 
 数据范围：0 ≤ n ≤ 50000，数组中元素的值 0 ≤ val ≤ 10000。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/e8a1b01a2df14cb2b228b30ee6a92163)
 
 ## 刷题思路
 
@@ -37,16 +35,22 @@ permalink: /solo-algorithm/sword-point/more-than-half-num.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#more-than-half-num
+@tab TS
+@[code ts](@algorithm/sword-point/ts/数学/MoreThanHalfNum.ts)
 
-@[code js](@algorithm/sword-point/js/数学/moreThanHalfNum.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/数学/MoreThanHalfNum.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/数学/MoreThanHalfNum.c)
 
-@[code ts](@algorithm/sword-point/ts/数学/moreThanHalfNum.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/数学/MoreThanHalfNum.java)
+:::
 
 ## 一些建议
 
-- 哈希表计数 O(n) 能过，但空间 O(n)，题目要求 O(1)，面试最好写摩尔投票
-- 排序取中间位置也是一种思路，时间 O(n log n)，还会修改原数组
+- 哈希表计数 $O(n)$ 能过，但空间 $O(n)$，题目要求 $O(1)$，面试最好写摩尔投票
+- 排序取中间位置也是一种思路，时间 $O(n \log n)$，还会修改原数组
 - 最后一步校验不能省，输入不保证有解时会返回错误结果

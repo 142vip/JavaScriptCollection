@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/k-node.html
 
 # 二叉搜索树的第k大节点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 给定一棵二叉搜索树，请找出其中第 k 大的结点的值。
@@ -24,6 +20,8 @@ permalink: /solo-algorithm/sword-point/k-node.html
 
 数据范围：1 ≤ k ≤ 结点数 ≤ 10000。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 二叉搜索树的中序遍历是升序，把遍历顺序换成「右子树 -> 根 -> 左子树」就是降序。用栈模拟这种逆中序遍历，数到第 k 个结点时返回它的值。
@@ -32,13 +30,19 @@ permalink: /solo-algorithm/sword-point/k-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#kthe-node
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/KtheNode.ts)
 
-@[code js](@algorithm/sword-point/js/树/ktheNode.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/KtheNode.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/KtheNode.c)
 
-@[code ts](@algorithm/sword-point/ts/树/ktheNode.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/KtheNode.java)
+:::
 
 ## 一些建议
 

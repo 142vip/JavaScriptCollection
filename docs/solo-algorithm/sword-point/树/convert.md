@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/bst-convert.html
 
 # 二叉搜索树与双向链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699856748932)
-
 ## 题目描述
 
 输入一棵二叉搜索树，将该二叉搜索树转换成一个排序的双向链表。
@@ -23,6 +19,8 @@ permalink: /solo-algorithm/sword-point/bst-convert.html
 
 ![二叉搜索树与双向链表示例](../images/convert.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699856748932)
+
 ## 刷题思路
 
 二叉搜索树的中序遍历是递增序列，中序遍历过程中相邻访问的结点在双向链表里也相邻。用一个 `prev` 记录上一个访问的结点、用 `head` 记录第一个结点：
@@ -35,13 +33,19 @@ permalink: /solo-algorithm/sword-point/bst-convert.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#convert
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/Convert.ts)
 
-@[code js](@algorithm/sword-point/js/树/convert.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/Convert.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/Convert.c)
 
-@[code ts](@algorithm/sword-point/ts/树/convert.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/Convert.java)
+:::
 
 ## 一些建议
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/power.html
 
 # 数值的整数次方
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 给定一个浮点数 `base` 和一个整数 `exponent`，求 `base` 的 `exponent` 次方。
@@ -30,9 +26,11 @@ permalink: /solo-algorithm/sword-point/power.html
 
 数据范围：|base| ≤ 100，|exponent| ≤ 150。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
-暴力相乘需要 O(|exponent|) 次乘法，用快速幂可以降到 O(log|exponent|)：把指数看成二进制，从低位开始：
+暴力相乘需要 $O(|exponent|)$ 次乘法，用快速幂可以降到 $O(\log |exponent|)$：把指数看成二进制，从低位开始：
 
 - 当前位为 1，把当前底数乘入结果
 - 每轮底数平方，指数右移一位
@@ -41,13 +39,19 @@ permalink: /solo-algorithm/sword-point/power.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#power
+@tab TS
+@[code ts](@algorithm/sword-point/ts/分治/Power.ts)
 
-@[code js](@algorithm/sword-point/js/分治/power.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/分治/Power.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/分治/Power.c)
 
-@[code ts](@algorithm/sword-point/ts/分治/power.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/分治/Power.java)
+:::
 
 ## 一些建议
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/reverse-list.html
 
 # 反转链表
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 输入一个链表，反转链表后，输出新链表的表头。
@@ -22,21 +18,29 @@ permalink: /solo-algorithm/sword-point/reverse-list.html
 
 数据范围：0 ≤ 链表长度 ≤ 1000。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 用三个指针 `prev`、`current`、`next` 迭代：每次先用 `next` 记下当前结点的后继，把 `current.next` 指回 `prev`，然后 `prev` 和 `current` 一起前进。遍历结束时 `prev` 就是新头结点。
 
-原地反转，空间复杂度 O(1)。
+原地反转，空间复杂度 $O(1)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#reverse-list
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/ReverseList.ts)
 
-@[code js](@algorithm/sword-point/js/链表/reverseList.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/ReverseList.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/ReverseList.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/reverseList.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/ReverseList.java)
+:::
 
 ## 一些建议
 

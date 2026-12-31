@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/first-appear-str.html
 
 # 字符流中的第一个不重复的字符
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 请实现一个函数，用来找出字符流中第一个只出现一次的字符。
@@ -28,21 +24,29 @@ insert('g') -> firstAppearingOnce() = '#'
 insert('l') -> firstAppearingOnce() = 'l'
 ```
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 用 `Map` 记录每个字符出现的次数，`Map` 会保留键的插入顺序。查询时按插入顺序遍历，返回第一个次数为 1 的字符；所有字符次数都不为 1 时返回 `#`。
 
-如果要让查询也做到 O(1)，可以再加一个队列保存字符：读入字符时入队，查询时不断弹出队头那些计数大于 1 的字符，队头就是答案。
+如果要让查询也做到 $O(1)$，可以再加一个队列保存字符：读入字符时入队，查询时不断弹出队头那些计数大于 1 的字符，队头就是答案。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#first-appearing-once
+@tab TS
+@[code ts](@algorithm/sword-point/ts/栈队列堆/FirstAppearingOnce.ts)
 
-@[code js](@algorithm/sword-point/js/栈队列堆/firstAppearingOnce.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/栈队列堆/FirstAppearingOnce.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/栈队列堆/FirstAppearingOnce.c)
 
-@[code ts](@algorithm/sword-point/ts/栈队列堆/firstAppearingOnce.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/栈队列堆/FirstAppearingOnce.java)
+:::
 
 ## 一些建议
 

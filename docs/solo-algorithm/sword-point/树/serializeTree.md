@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/serialize-tree.html
 
 # 序列化二叉树
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699856019045)
-
 ## 题目描述
 
 请实现两个函数，分别用来序列化和反序列化二叉树。
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/sword-point/serialize-tree.html
 
 ![序列化二叉树示例](../images/serializeTree.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699856019045)
+
 ## 刷题思路
 
 采用前序遍历：遇到空结点输出 `#`，非空结点输出结点值，然后递归序列化左子树和右子树，结果用逗号拼接。
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/sword-point/serialize-tree.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#serialize-tree
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/SerializeTree.ts)
 
-@[code js](@algorithm/sword-point/js/树/serializeTree.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/SerializeTree.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/SerializeTree.c)
 
-@[code ts](@algorithm/sword-point/ts/树/serializeTree.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/SerializeTree.java)
+:::
 
 ## 一些建议
 

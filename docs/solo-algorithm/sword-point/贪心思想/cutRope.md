@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/cut-rope.html
 
 # 剪绳子
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/57d85990ba5b440ab888fc72b0751bf8)
-
 ## 题目描述
 
 给你一根长度为 n 的绳子，请把绳子剪成整数长的 m 段（m、n 都是整数，n > 1 且 m > 1），每段绳子的长度记为 k[1]、……、k[m]，求 k[1] × k[2] × …… × k[m] 的最大乘积。
@@ -24,7 +20,9 @@ permalink: /solo-algorithm/sword-point/cut-rope.html
 
 数据范围：2 ≤ n ≤ 60。
 
-进阶：空间复杂度 O(1)，时间复杂度 O(n)。
+进阶：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/57d85990ba5b440ab888fc72b0751bf8)
 
 ## 刷题思路
 
@@ -38,16 +36,22 @@ n ≤ 3 时题目要求至少剪一刀，结果是 `n - 1`。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#cut-rope
+@tab TS
+@[code ts](@algorithm/sword-point/ts/贪心思想/CutRope.ts)
 
-@[code js](@algorithm/sword-point/js/贪心思想/cutRope.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/贪心思想/CutRope.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/贪心思想/CutRope.c)
 
-@[code ts](@algorithm/sword-point/ts/贪心思想/cutRope.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/贪心思想/CutRope.java)
+:::
 
 ## 一些建议
 
 - 有些版本允许不剪，n ≤ 3 直接返回 n；本题必须剪成多段，所以是 `n - 1`，提交前看清题意
-- 动态规划也能过，但贪心是 O(1) 空间，「尽量取 3」的结论也能讲清原因
+- 动态规划也能过，但贪心是 $O(1)$ 空间，「尽量取 3」的结论也能讲清原因
 - `rest === 1` 是唯一容易写错的分支

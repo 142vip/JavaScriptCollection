@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/find-path-sum.html
 
 # 二叉树中和为某一值的路径(二)
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699864980328)
-
 ## 题目描述
 
 输入一棵二叉树的根结点和一个整数 `target`，按顺序打印出二叉树中结点值的和为 `target` 的所有路径。
@@ -21,6 +17,8 @@ permalink: /solo-algorithm/sword-point/find-path-sum.html
 
 ![二叉树中和为某一值的路径(二)示例](../images/findPath.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699864980328)
+
 ## 刷题思路
 
 DFS 回溯：进入结点时把结点值加入当前路径并累加和，叶子结点且路径和等于 `target` 时记录一份路径副本；回溯时把结点值从路径中移除。
@@ -29,13 +27,19 @@ DFS 回溯：进入结点时把结点值加入当前路径并累加和，叶子�
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find-path
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/FindPath.ts)
 
-@[code js](@algorithm/sword-point/js/树/findPath.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/FindPath.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/FindPath.c)
 
-@[code ts](@algorithm/sword-point/ts/树/findPath.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/FindPath.java)
+:::
 
 ## 一些建议
 

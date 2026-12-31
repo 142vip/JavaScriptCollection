@@ -5,17 +5,15 @@ permalink: /solo-algorithm/sword-point/add.html
 
 # 不用加减乘除做加法
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/59ac416b4b944300b617d4f7f111b215)
-
 ## 题目描述
 
 写一个函数求两个整数之和，要求函数体内不得使用 `+`、`-`、`*`、`/` 四则运算符号。
 
 数据范围：两个数都满足 -10 ≤ n ≤ 1000。
 
-进阶：空间复杂度 O(1)，时间复杂度 O(1)。
+进阶：空间复杂度 $O(1)$，时间复杂度 $O(1)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/59ac416b4b944300b617d4f7f111b215)
 
 ## 刷题思路
 
@@ -29,13 +27,19 @@ permalink: /solo-algorithm/sword-point/add.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#add
+@tab TS
+@[code ts](@algorithm/sword-point/ts/其他相关/Add.ts)
 
-@[code js](@algorithm/sword-point/js/其他相关/add.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/其他相关/Add.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/其他相关/Add.c)
 
-@[code ts](@algorithm/sword-point/ts/其他相关/add.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/其他相关/Add.java)
+:::
 
 ## 一些建议
 

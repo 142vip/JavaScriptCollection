@@ -5,17 +5,15 @@ permalink: /solo-algorithm/sword-point/jump-floor-random.html
 
 # 跳台阶扩展问题
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/22243d016f6b47f2a6928b4313c85387)
-
 ## 题目描述
 
 一只青蛙一次可以跳上 1 级台阶，也可以跳上 2 级……它也可以跳上 n 级。求该青蛙跳上一个 n 级台阶（n 为正整数）总共有多少种跳法。
 
 数据范围：1 ≤ n ≤ 20。
 
-进阶：空间复杂度 O(1)，时间复杂度 O(1)。
+进阶：空间复杂度 $O(1)$，时间复杂度 $O(1)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/22243d016f6b47f2a6928b4313c85387)
 
 ## 刷题思路
 
@@ -29,13 +27,19 @@ permalink: /solo-algorithm/sword-point/jump-floor-random.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#jump-floor-i-i
+@tab TS
+@[code ts](@algorithm/sword-point/ts/动态规划/JumpFloorII.ts)
 
-@[code js](@algorithm/sword-point/js/动态规划/jumpFloorII.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/动态规划/JumpFloorII.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/动态规划/JumpFloorII.c)
 
-@[code ts](@algorithm/sword-point/ts/动态规划/jumpFloorII.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/动态规划/JumpFloorII.java)
+:::
 
 ## 一些建议
 

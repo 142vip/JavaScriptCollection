@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/replace-space.html
 
 # 替换空格
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/0e26e5551f2b489b9f58bc83aa4b6c68)
-
 ## 题目描述
 
 请实现一个函数，把字符串 s 中的每个空格替换成 `%20`。
@@ -16,6 +12,8 @@ permalink: /solo-algorithm/sword-point/replace-space.html
 例如输入 `We Are Happy`，输出 `We%20Are%20Happy`。
 
 数据范围：0 ≤ len(s) ≤ 1000，字符串只包含大小写英文字母和空格。
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/0e26e5551f2b489b9f58bc83aa4b6c68)
 
 ## 刷题思路
 
@@ -25,13 +23,19 @@ JavaScript 的字符串不可变，没法像 C/C++ 那样在内存里原地扩�
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#replace-space
+@tab TS
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/ReplaceSpace.ts)
 
-@[code js](@algorithm/sword-point/js/数组和矩阵/replaceSpace.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/数组和矩阵/ReplaceSpace.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/数组和矩阵/ReplaceSpace.c)
 
-@[code ts](@algorithm/sword-point/ts/数组和矩阵/replaceSpace.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/数组和矩阵/ReplaceSpace.java)
+:::
 
 ## 一些建议
 

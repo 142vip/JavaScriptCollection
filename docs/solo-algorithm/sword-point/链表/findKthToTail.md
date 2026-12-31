@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/find-k-node.html
 
 # 链表中倒数第K个结点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 输入一个链表，输出该链表中倒数第 k 个结点。如果链表为空或 k 大于链表长度，返回 `null`。
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/sword-point/find-k-node.html
 
 数据范围：0 ≤ 链表长度 ≤ 1000，0 ≤ k ≤ 1000。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 快慢指针：快指针先走 k 步，然后快慢指针一起走，快指针走到末尾时慢指针正好指向倒数第 k 个结点。
@@ -30,13 +28,19 @@ permalink: /solo-algorithm/sword-point/find-k-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find-kth-to-tail
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/FindKthToTail.ts)
 
-@[code js](@algorithm/sword-point/js/链表/findKthToTail.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/FindKthToTail.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/FindKthToTail.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/findKthToTail.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/FindKthToTail.java)
+:::
 
 ## 一些建议
 

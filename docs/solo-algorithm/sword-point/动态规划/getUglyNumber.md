@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/get-ugly-num.html
 
 # 丑数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 把只包含质因子 2、3 和 5 的数称作丑数（Ugly Number）。例如 6、8 都是丑数，但 14 不是，因为它包含质因子 7。
@@ -26,7 +22,9 @@ permalink: /solo-algorithm/sword-point/get-ugly-num.html
 
 数据范围：1 ≤ n ≤ 2000。
 
-进阶：空间复杂度 O(n)，时间复杂度 O(n)。
+进阶：空间复杂度 $O(n)$，时间复杂度 $O(n)$。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
 
 ## 刷题思路
 
@@ -39,13 +37,19 @@ permalink: /solo-algorithm/sword-point/get-ugly-num.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#get-ugly-number
+@tab TS
+@[code ts](@algorithm/sword-point/ts/动态规划/GetUglyNumber.ts)
 
-@[code js](@algorithm/sword-point/js/动态规划/getUglyNumber.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/动态规划/GetUglyNumber.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/动态规划/GetUglyNumber.c)
 
-@[code ts](@algorithm/sword-point/ts/动态规划/getUglyNumber.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/动态规划/GetUglyNumber.java)
+:::
 
 ## 一些建议
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/rect-cover.html
 
 # 矩形覆盖
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 可以用 2×1 的小矩形横着或者竖着去覆盖更大的矩形。请问用 n 个 2×1 的小矩形无重叠地覆盖一个 2×n 的大矩形，总共有多少种方法？
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/sword-point/rect-cover.html
 
 数据范围：0 ≤ n ≤ 40。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 看 2×n 矩形最左边怎么放：
@@ -33,13 +31,19 @@ permalink: /solo-algorithm/sword-point/rect-cover.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#rect-cover
+@tab TS
+@[code ts](@algorithm/sword-point/ts/动态规划/RectCover.ts)
 
-@[code js](@algorithm/sword-point/js/动态规划/rectCover.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/动态规划/RectCover.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/动态规划/RectCover.c)
 
-@[code ts](@algorithm/sword-point/ts/动态规划/rectCover.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/动态规划/RectCover.java)
+:::
 
 ## 一些建议
 

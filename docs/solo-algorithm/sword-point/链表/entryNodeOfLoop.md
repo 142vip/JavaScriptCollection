@@ -5,19 +5,17 @@ permalink: /solo-algorithm/sword-point/entry-loop-node.html
 
 # 链表中环的入口结点
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699847061818)
-
 ## 题目描述
 
 给一个长度为 n 的链表，若其中包含环，请找出该链表的环的入口结点，否则返回 `null`。
 
-要求：空间复杂度 O(1)，时间复杂度 O(n)。
+要求：空间复杂度 $O(1)$，时间复杂度 $O(n)$。
 
 示例：链表 `1 -> 2 -> 3 -> 4 -> 5`，其中结点 5 指向结点 3，则环的入口结点是结点 3。
 
 ![链表中环的入口结点示例](../images/entryNodeOfLoop.png)
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699847061818)
 
 ## 刷题思路
 
@@ -27,16 +25,22 @@ permalink: /solo-algorithm/sword-point/entry-loop-node.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#entry-node-of-loop
+@tab TS
+@[code ts](@algorithm/sword-point/ts/链表/EntryNodeOfLoop.ts)
 
-@[code js](@algorithm/sword-point/js/链表/entryNodeOfLoop.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/链表/EntryNodeOfLoop.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/链表/EntryNodeOfLoop.c)
 
-@[code ts](@algorithm/sword-point/ts/链表/entryNodeOfLoop.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/链表/EntryNodeOfLoop.java)
+:::
 
 ## 一些建议
 
 - 判环条件 `fast !== null && fast.next !== null`，少了后一个在链尾会抛异常
 - 相遇后一个指针回表头，两个都一次走一步，一定在入口相遇，不用额外记录步数
-- 用 `Set` 记录访问过的结点也能 O(n) 空间解，但牛客要求 O(1) 空间
+- 用 `Set` 记录访问过的结点也能 $O(n)$ 空间解，但牛客要求 $O(1)$ 空间

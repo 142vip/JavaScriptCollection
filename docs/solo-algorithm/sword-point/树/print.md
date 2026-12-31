@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/print-tree.html
 
 # 把二叉树打印成多行
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699855028639)
-
 ## 题目描述
 
 从上到下按层打印二叉树，同一层的结点按从左到右的顺序打印，每一层打印到一行。返回二维数组，每个子数组表示一层。
@@ -24,21 +20,29 @@ permalink: /solo-algorithm/sword-point/print-tree.html
 
 ![把二叉树打印成多行示例](../images/print.png)
 
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699855028639)
+
 ## 刷题思路
 
 用队列做层序遍历，区别在于每一轮先记录当前队列的长度 `size`，这个长度就是当前层的结点数；处理完这 `size` 个结点后，把收集到的值作为一行加入结果，再进入下一层。
 
-时间复杂度 O(n)。
+时间复杂度 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#print
+@tab TS
+@[code ts](@algorithm/sword-point/ts/树/Print.ts)
 
-@[code js](@algorithm/sword-point/js/树/print.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/树/Print.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/树/Print.c)
 
-@[code ts](@algorithm/sword-point/ts/树/print.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/树/Print.java)
+:::
 
 ## 一些建议
 

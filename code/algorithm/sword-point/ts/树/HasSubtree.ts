@@ -1,0 +1,47 @@
+/**
+ * 树的子结构
+ * 思路：先遍历树 A 的每个结点，用 isSame 判断以该结点为根的子树是否与树 B 匹配
+ * 时间复杂度 O(n * m)，空间复杂度 O(h)，h 为树高
+ */
+
+class TreeNode {
+  val: number
+  left: TreeNode | null
+  right: TreeNode | null
+
+  constructor(val: number, left: TreeNode | null = null, right: TreeNode | null = null) {
+    this.val = val
+    this.left = left
+    this.right = right
+  }
+}
+
+/**
+ * 判断 rootB 是否为 rootA 的子结构
+ */
+function hasSubtree(pRoot1: TreeNode | null, pRoot2: TreeNode | null): boolean {
+  if (pRoot1 === null || pRoot2 === null)
+    return false
+  return isSame(pRoot1, pRoot2)
+    || hasSubtree(pRoot1.left, pRoot2)
+    || hasSubtree(pRoot1.right, pRoot2)
+}
+
+/**
+ * 判断两棵树从当前结点开始是否结构相同
+ */
+function isSame(a: TreeNode | null, b: TreeNode | null): boolean {
+  if (b === null)
+    return true
+  if (a === null)
+    return false
+  if (a.val !== b.val)
+    return false
+  return isSame(a.left, b.left) && isSame(a.right, b.right)
+}
+
+// 构造示例用的树 A：8(8(9, 2(4, 7)), 7)
+const treeA: TreeNode = new TreeNode(8, new TreeNode(8, new TreeNode(9), new TreeNode(2, new TreeNode(4), new TreeNode(7))), new TreeNode(7))
+// 构造示例用的树 B：8(9, 2)
+const treeB: TreeNode = new TreeNode(8, new TreeNode(9), new TreeNode(2))
+console.log(`B 是否为 A 的子结构：${hasSubtree(treeA, treeB)}`)

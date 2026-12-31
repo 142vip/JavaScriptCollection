@@ -5,10 +5,6 @@ permalink: /solo-algorithm/sword-point/find-continuous-sequence.html
 
 # 和为S的连续正数序列
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
-
 ## 题目描述
 
 输入一个正数 `sum`，打印出所有和为 `sum` 的连续正数序列（至少含有两个数）。
@@ -17,21 +13,29 @@ permalink: /solo-algorithm/sword-point/find-continuous-sequence.html
 
 数据范围：1 ≤ sum ≤ 100。
 
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=13)
+
 ## 刷题思路
 
 维护一个窗口 `[left, right]` 及窗口内元素和 `current`。初始 `left = 1, right = 2`，当 `current` 小于 `sum` 时右指针右移并加上新元素；当 `current` 大于 `sum` 时把左指针元素移出窗口并左移；相等时记录当前序列，再一起移动左指针。
 
-左右指针都只向右移动，时间复杂度 O(n)。
+左右指针都只向右移动，时间复杂度 $O(n)$。
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#find-continuous-sequence
+@tab TS
+@[code ts](@algorithm/sword-point/ts/双指针/FindContinuousSequence.ts)
 
-@[code js](@algorithm/sword-point/js/双指针/findContinuousSequence.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/双指针/FindContinuousSequence.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/双指针/FindContinuousSequence.c)
 
-@[code ts](@algorithm/sword-point/ts/双指针/findContinuousSequence.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/双指针/FindContinuousSequence.java)
+:::
 
 ## 一些建议
 
