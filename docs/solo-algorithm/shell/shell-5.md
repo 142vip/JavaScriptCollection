@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-5.html
 
 # SHELL-5 打印空行的行号
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699867386356)
-
 ## 题目描述
 
 编写一个 shell 脚本，输出文本文件 `nowcoder.txt` 中空行的行号。空行可能连续出现，行号从 1 开始。
@@ -39,6 +35,8 @@ f
 9
 10
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699867386356)
 
 ## 刷题思路
 

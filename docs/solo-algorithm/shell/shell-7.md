@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-7.html
 
 # SHELL-7 打印字母数小于8的单词
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699868037131)
-
 ## 题目描述
 
 写一个 bash 脚本，统计文本文件 `nowcoder.txt` 中字母数小于 8 的单词。
@@ -34,6 +30,8 @@ in
 说明：不用太担心输出的空格以及换行。
 
 > 原文示例把部分单词连在了一起，这里按每个单词一行的形式展示。
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699868037131)
 
 ## 刷题思路
 

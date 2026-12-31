@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-8.html
 
 # SHELL-8 统计所有进程占用内存大小的和
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699868052924)
-
 ## 题目描述
 
 `nowcoder.txt` 中保存了 `ps aux` 的输出，格式如下（节选）：
@@ -22,6 +18,8 @@ root       586  0.0  0.3  72308  6244 ?        Ss    2021   0:01 /usr/sbin/sshd 
 ```
 
 请你写一个脚本，计算所有进程占用内存大小的和。
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699868052924)
 
 ## 刷题思路
 

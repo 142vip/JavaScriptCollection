@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-17.html
 
 # SHELL-17 将字段逆序输出文件的每行
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 将字段逆序输出文件 `nowcoder.txt` 的每一行，其中每个字段用英文冒号 `:` 分隔。
@@ -27,6 +23,8 @@ root:*:0:0:System Administrator:/var/root:/bin/sh
 /usr/bin/false:/var/empty:Unprivileged User:-2:-2:*:nobody
 /bin/sh:/var/root:System Administrator:0:0:*:root
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

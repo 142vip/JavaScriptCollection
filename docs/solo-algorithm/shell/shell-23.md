@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-23.html
 
 # SHELL-23 nginx日志分析1-IP统计
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设 nginx 日志存储在 `nowcoder.txt` 中，格式如下（节选）：
@@ -26,6 +22,8 @@ permalink: /solo-algorithm/shell/shell-23.html
 2 192.168.1.22
 1 192.168.1.20
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

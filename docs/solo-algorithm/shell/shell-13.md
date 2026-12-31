@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-13.html
 
 # SHELL-13 去掉所有包含this的句子
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个 bash 脚本，去掉输入中含有 `this` 的语句，把不含 `this` 的语句输出。
@@ -33,6 +29,8 @@ welcome to nowcoder
 ```
 
 说明：不用太在意输出中的空格和换行。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

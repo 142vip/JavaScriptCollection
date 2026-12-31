@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-16.html
 
 # SHELL-16 判断输入的是否为IP地址
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个脚本，统计文件 `nowcoder.txt` 中的每一行是否是正确的 IP 地址。
@@ -35,6 +31,8 @@ yes
 no
 error
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

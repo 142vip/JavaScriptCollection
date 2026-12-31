@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-30.html
 
 # SHELL-30 netstat练习2-查看和3306端口建立的连接
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-29](shell-29.md)。
@@ -19,6 +15,8 @@ permalink: /solo-algorithm/shell/shell-30.html
 2 172.16.0.24
 1 172.16.34.144
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

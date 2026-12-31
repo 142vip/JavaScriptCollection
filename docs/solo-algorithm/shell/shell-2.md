@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-2.html
 
 # SHELL-2 打印文件的最后5行
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 查看日志时经常需要从文件末尾往前看。编写一个 bash 脚本，输出文本文件 `nowcoder.txt` 中的最后 5 行。
@@ -37,6 +33,8 @@ cout << "a + b:" << a + b << endl;
 return 0;
 }
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

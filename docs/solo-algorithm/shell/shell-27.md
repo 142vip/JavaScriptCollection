@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-27.html
 
 # SHELL-27 nginx日志分析5-统计爬虫抓取404的次数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-23](shell-23.md)。
@@ -18,6 +14,8 @@ permalink: /solo-algorithm/shell/shell-27.html
 ```text
 2
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

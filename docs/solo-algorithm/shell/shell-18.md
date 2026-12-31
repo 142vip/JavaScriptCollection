@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-18.html
 
 # SHELL-18 域名进行计数排序处理
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设有一些域名存储在 `nowcoder.txt` 中，现在需要写一个脚本，把域名取出来并按域名进行计数排序处理。
@@ -28,6 +24,8 @@ http://m.nowcoder.com/index.html
 2 www.nowcoder.com
 1 m.nowcoder.com
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

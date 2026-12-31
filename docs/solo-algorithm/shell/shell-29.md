@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-29.html
 
 # SHELL-29 netstat练习1-查看各个状态的连接数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设 netstat 命令运行的结果存储在 `nowcoder.txt` 中，格式如下（节选）：
@@ -31,6 +27,8 @@ ESTABLISHED 3
 LISTEN 2
 TIME_WAIT 1
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

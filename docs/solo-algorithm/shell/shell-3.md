@@ -5,13 +5,11 @@ permalink: /solo-algorithm/shell/shell-3.html
 
 # SHELL-3 输出7的倍数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699866785693)
-
 ## 题目描述
 
 写一个 bash 脚本，输出数字 0 到 500 中 7 的倍数（0、7、14、21……）。
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699866785693)
 
 ## 刷题思路
 

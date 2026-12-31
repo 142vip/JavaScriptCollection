@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-22.html
 
 # SHELL-22 处理文本
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设有一个 `nowcoder.txt`，内容如下：
@@ -33,6 +29,8 @@ permalink: /solo-algorithm/shell/shell-22.html
 [333]
 12341
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

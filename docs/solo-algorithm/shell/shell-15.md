@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-15.html
 
 # SHELL-15 去掉不需要的单词
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个 bash 脚本，去掉输入中含有 `B` 和 `b` 的单词。
@@ -28,6 +24,8 @@ test
 ```
 
 说明：不用太在意输出格式，空格和换行都可以。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-4.html
 
 # SHELL-4 输出第5行的内容
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699866812329)
-
 ## 题目描述
 
 编写一个 bash 脚本，输出文本文件 `nowcoder.txt` 中第 5 行的内容。
@@ -31,6 +27,8 @@ code
 ```text
 is
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699866812329)
 
 ## 刷题思路
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-10.html
 
 # SHELL-10 第二列是否有重复
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699868200977)
-
 ## 题目描述
 
 给定一个 `nowcoder.txt` 文件，其中有 3 列信息，如下：
@@ -34,6 +30,8 @@ permalink: /solo-algorithm/shell/shell-10.html
 2 java
 3 go
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699868200977)
 
 ## 刷题思路
 

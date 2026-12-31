@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-1.html
 
 # SHELL-1 统计文件的行数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/practice/205ccba30b264ae697a78f425f276779)
-
 ## 题目描述
 
 编写一个 bash 脚本，输出文本文件 `nowcoder.txt` 中的行数。
@@ -33,6 +29,8 @@ int main()
 ```text
 9
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/practice/205ccba30b264ae697a78f425f276779)
 
 ## 刷题思路
 

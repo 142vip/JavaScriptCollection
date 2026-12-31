@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-25.html
 
 # SHELL-25 nginx日志分析3-统计访问3次以上的IP
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-23](shell-23.md)。
@@ -20,6 +16,8 @@ permalink: /solo-algorithm/shell/shell-25.html
 ```
 
 说明：访问 3 次以上按严格大于 3 理解，3 次不在输出范围内。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

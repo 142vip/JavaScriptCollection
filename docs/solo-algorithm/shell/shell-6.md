@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-6.html
 
 # SHELL-6 去掉空行
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699868025437)
-
 ## 题目描述
 
 写一个 bash 脚本，去掉文本文件 `nowcoder.txt` 中的空行。
@@ -36,6 +32,8 @@ aaa
 bbb
 ccc
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699868025437)
 
 ## 刷题思路
 

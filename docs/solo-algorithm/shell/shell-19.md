@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-19.html
 
 # SHELL-19 打印等腰三角形
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 打印边长为 5 的等腰三角形。
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/shell/shell-19.html
  * * * *
 * * * * *
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

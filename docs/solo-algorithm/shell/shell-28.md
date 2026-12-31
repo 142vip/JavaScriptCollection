@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-28.html
 
 # SHELL-28 nginx日志分析6-统计每分钟的请求数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-23](shell-23.md)。
@@ -22,6 +18,8 @@ permalink: /solo-algorithm/shell/shell-28.html
 ```
 
 说明：请求数相同时，按分钟倒序排列。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

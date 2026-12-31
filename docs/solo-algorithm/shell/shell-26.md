@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-26.html
 
 # SHELL-26 nginx日志分析4-查询某个IP的详细访问情况
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-23](shell-23.md)。
@@ -19,6 +15,8 @@ permalink: /solo-algorithm/shell/shell-26.html
 3 /1/index.php
 1 /3/index.php
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-34.html
 
 # SHELL-34 ps分析-统计VSZ,RSS各自总和
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设命令运行的结果存储在 `nowcoder.txt` 中，格式如下（节选）：
@@ -26,6 +22,8 @@ root       237  0.0  0.0      0     0 ?        S<    2020   2:06 [kworker/0:1H]
 MEM TOTAL
 VSZ_SUM:3250.8M,RSS_SUM:179.777M
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-14.html
 
 # SHELL-14 求平均值
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个 bash 脚本，求输入数组的平均值。
@@ -28,6 +24,8 @@ permalink: /solo-algorithm/shell/shell-14.html
 ```text
 5.000
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

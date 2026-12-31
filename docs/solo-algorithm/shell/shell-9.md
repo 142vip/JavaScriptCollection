@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-9.html
 
 # SHELL-9 统计每个单词出现的个数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/share/jump/8484115461699868088684)
-
 ## 题目描述
 
 写一个 bash 脚本，统计文本文件 `nowcoder.txt` 中每个单词出现的个数。
@@ -36,6 +32,8 @@ nowcoder 3
 ```
 
 说明：不用担心个数相同的单词的排序问题，题目保证每个单词出现的个数都不相同。
+
+在线刷题：[牛客网](https://www.nowcoder.com/share/jump/8484115461699868088684)
 
 ## 刷题思路
 

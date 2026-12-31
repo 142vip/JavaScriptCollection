@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-12.html
 
 # SHELL-12 打印每一行出现的数字个数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个 bash 脚本，统计文本文件 `nowcoder.txt` 中每一行出现的 `1、2、3、4、5` 数字个数，并计算整个文档中一共出现了几个 `1、2、3、4、5`。
@@ -34,6 +30,8 @@ sum is 7
 ```
 
 说明：不用太担心输出的空格以及换行。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

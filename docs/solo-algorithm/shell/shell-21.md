@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-21.html
 
 # SHELL-21 格式化输出
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 有一个文件 `nowcoder.txt`，里面每一行都是一个数字串。假设数字串为 `123456789`，那么要输出为 `123,456,789`。
@@ -33,6 +29,8 @@ permalink: /solo-algorithm/shell/shell-21.html
 1,234
 123,456
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

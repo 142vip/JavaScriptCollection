@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-11.html
 
 # SHELL-11 转置文件的内容
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 写一个 bash 脚本，转置文本文件 `nowcoder.txt` 的内容。
@@ -31,6 +27,8 @@ php 12
 job c++ java php
 salary 13 14 12
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

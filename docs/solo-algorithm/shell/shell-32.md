@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-32.html
 
 # SHELL-32 netstat练习4-输出和3306端口建立连接总的各个状态的数目
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-29](shell-29.md)。
@@ -25,6 +21,8 @@ TOTAL_IP 2
 ESTABLISHED 4
 TOTAL_LINK 4
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

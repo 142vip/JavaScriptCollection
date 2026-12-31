@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-31.html
 
 # SHELL-31 netstat练习3-输出每个IP的连接数
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 日志格式同 [SHELL-29](shell-29.md)。
@@ -23,6 +19,8 @@ permalink: /solo-algorithm/shell/shell-31.html
 ```
 
 说明：这里统计的是 tcp 连接外部地址中的 IP，次数相同时按 IP 字符串倒序排列。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

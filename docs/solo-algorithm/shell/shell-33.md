@@ -5,10 +5,6 @@ permalink: /solo-algorithm/shell/shell-33.html
 
 # SHELL-33 业务分析-提取值
 
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
-
 ## 题目描述
 
 假设日志 `nowcoder.txt` 内容如下（节选）：
@@ -27,6 +23,8 @@ serverName:8.5.15.0
 osName:Windows
 osVersion:10
 ```
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj?tab=SHELL%E7%AF%87&topicId=195)
 
 ## 刷题思路
 

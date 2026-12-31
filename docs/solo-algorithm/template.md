@@ -1,17 +1,10 @@
----
-title: 算法相关文档格式模版
-permalink: /solo-algorithm/sword-point/template.html
----
-
-# 算法相关文档格式模版
-
-## 题目链接
-
-- [牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
+# 算法题解模板
 
 ## 题目描述
 
 题目描述、数据范围、要求（时间/空间复杂度）以及示例输入输出。
+
+在线刷题：[牛客网](https://www.nowcoder.com/exam/oj/ta?tpId=295)
 
 ## 刷题思路
 
@@ -19,13 +12,19 @@ permalink: /solo-algorithm/sword-point/template.html
 
 ## 代码实现
 
-### JavaScript
+::: code-tabs#first-not-repeating-char
+@tab TS
+@[code ts](@algorithm/sword-point/ts/数组和矩阵/FirstNotRepeatingChar.ts)
 
-@[code js](@algorithm/sword-point/js/数组和矩阵/firstNotRepeatingChar.js)
+@tab JS
+@[code js](@algorithm/sword-point/js/数组和矩阵/FirstNotRepeatingChar.js)
 
-### TypeScript
+@tab C
+@[code c](@algorithm/sword-point/c/数组和矩阵/FirstNotRepeatingChar.c)
 
-@[code ts](@algorithm/sword-point/ts/数组和矩阵/firstNotRepeatingChar.ts)
+@tab Java
+@[code java](@algorithm/sword-point/java/数组和矩阵/FirstNotRepeatingChar.java)
+:::
 
 ## 一些建议
 
