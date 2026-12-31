@@ -13,6 +13,26 @@ export * from './orm/typeorm/typeorm.sidebar'
 export * from './typescript/typescript.sidebar'
 
 /**
+ * ECMAScript 版本专属侧边栏：全部版本整合在单页内，仅按版本锚点定位
+ */
+export const EsVersionSidebar = [
+  { text: '版本概览', link: '/server-end/es-version/' },
+  { text: 'ES5 · 2009', link: '/server-end/es-version/#ecmascript-2009-es5' },
+  { text: 'ES6 · 2015', link: '/server-end/es-version/#ecmascript-2015-es6' },
+  { text: 'ES7 · 2016', link: '/server-end/es-version/#ecmascript-2016-es7' },
+  { text: 'ES8 · 2017', link: '/server-end/es-version/#ecmascript-2017-es8' },
+  { text: 'ES9 · 2018', link: '/server-end/es-version/#ecmascript-2018-es9' },
+  { text: 'ES10 · 2019', link: '/server-end/es-version/#ecmascript-2019-es10' },
+  { text: 'ES11 · 2020', link: '/server-end/es-version/#ecmascript-2020-es11' },
+  { text: 'ES12 · 2021', link: '/server-end/es-version/#ecmascript-2021-es12' },
+  { text: 'ES13 · 2022', link: '/server-end/es-version/#ecmascript-2022-es13' },
+  { text: 'ES14 · 2023', link: '/server-end/es-version/#ecmascript-2023-es14' },
+  { text: 'ES15 · 2024', link: '/server-end/es-version/#ecmascript-2024-es15' },
+  { text: 'ES16 · 2025', link: '/server-end/es-version/#ecmascript-2025-es16' },
+  { text: 'ES17 · 2026', link: '/server-end/es-version/#ecmascript-2026-es17' },
+]
+
+/**
  * 后端服务-侧边栏
  */
 export const ServerEndSidebar = [
@@ -25,50 +45,15 @@ export const ServerEndSidebar = [
     link: '/server-end/node-learn/npm-package.html',
   },
   {
-    text: 'ECMAScript版本',
-    prefix: 'es-version',
-    children: [
-      {
-        text: 'ES5-2009',
-        link: '/server-end/es-version/es5-2009.html',
-      },
-
-      {
-        text: 'ES6-2015',
-        link: '/server-end/es-version/es6-2015.html',
-      },
-      {
-        text: 'ES7-2016',
-        link: '/server-end/es-version/es7-2016.html',
-      },
-      {
-        text: 'ES8-2017',
-        link: '/server-end/es-version/es8-2017.html',
-      },
-      {
-        text: 'ES9-2018',
-        link: '/server-end/es-version/es9-2018.html',
-      },
-      {
-        text: 'ES10-2019',
-        link: '/server-end/es-version/es10-2019.html',
-      },
-      {
-        text: 'ES11-2020',
-        link: '/server-end/es-version/es11-2020.html',
-      },
-      {
-        text: 'ES12-2021',
-        link: '/server-end/es-version/es12-2021.html',
-      },
-    ],
+    text: 'ECMAScript 版本',
+    link: '/server-end/es-version/',
   },
   {
     text: 'TypeScript',
-    link: 'typescript/quick-start.html',
+    link: '/server-end/typescript/',
   },
   {
-    text: 'ORM框架',
+    text: 'ORM 框架',
     // collapsible: true,
     prefix: 'orm',
     children: [
@@ -77,8 +62,8 @@ export const ServerEndSidebar = [
         link: 'sequelize/quick-start.html',
       },
       {
-        text: 'TypeOrm',
-        link: 'typeorm/quick-start.html',
+        text: 'TypeORM',
+        link: '/server-end/typeorm/',
       },
     ],
   },
@@ -97,60 +82,51 @@ export const ServerEndSidebar = [
       },
       {
         text: 'Egg.js',
-        link: 'egg-tutorial/introduce.html',
+        link: '/server-end/framework/egg-tutorial/',
       },
-      // {
-      //   text: 'Nest.js',
-      //   link: 'nest-learn.md'
-      // },
-      // {
-      //   text: 'Midway.js',
-      //   link: 'midway-learn.md'
-      // }
+      { text: 'NestJS', link: '/server-end/framework/nest-learn.html' },
+      { text: 'Midway', link: '/server-end/framework/midway/' },
     ],
   },
   {
     text: '数据库',
     // collapsible: true,
-    prefix: 'database',
     children: [
       {
         text: 'Redis',
-        link: 'redis/base-install.html',
+        link: '/server-end/database/redis/',
       },
       {
         text: 'MySQL',
-        link: 'mysql/base-install.html',
+        link: '/server-end/database/mysql/',
       },
       {
         text: 'MongoDB',
-        link: 'mongo/base-install.html',
+        link: '/server-end/database/mongo/',
       },
     ],
   },
   {
     text: '设计模式',
-    link: '/server-end/design-patterns',
+    link: '/server-end/design-patterns/',
   },
   {
-    text: 'Linux系统',
+    text: 'Linux 系统',
     link: '/server-end/linux/base-install.html',
   },
   {
     text: '服务部署',
-    collapsible: true,
-    prefix: 'server-deploy',
     children: [
       {
         text: '基础安装',
         link: '/server-end/server-deploy/install.html',
       },
       {
-        text: 'PM2部署',
+        text: 'PM2 部署',
         link: '/server-end/server-deploy/pm2.html',
       },
       {
-        text: 'Docker部署',
+        text: 'Docker 部署',
         link: '/server-end/server-deploy/docker.html',
       },
       {
@@ -162,11 +138,9 @@ export const ServerEndSidebar = [
 
   {
     text: '建站技能',
-    collapsible: true,
-    prefix: 'build-website',
     children: [
       {
-        text: 'SSL证书配置',
+        text: 'SSL 证书配置',
         link: '/server-end/ssl.html',
       },
       {
@@ -182,7 +156,7 @@ export const ServerEndSidebar = [
         link: '/server-end/nginx-proxy.html',
       },
       {
-        text: '配置gzip',
+        text: '配置 gzip',
         link: '/server-end/nginx-gzip.html',
       },
     ],

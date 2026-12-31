@@ -141,7 +141,7 @@ const _ = require('lodash')
 
 ## bluebird
 
-> bluebird是一个第三方Promise类库，相比其它第三方类库或标准对象来说，功能更齐全而不臃肿、浏览器兼容性更好!
+> bluebird是一个第三方Promise类库，相比其他第三方类库或标准对象，功能更齐全而不臃肿，浏览器兼容性也更好。
 >
 > 在async/await之前使用频率非常高的npm包，直接将回调函数转化为promise对象【配合wechat项目学习】
 

@@ -18,20 +18,43 @@ JavaScript 变得更简单。 Lodash 的模块化方法 非常适用于：
 
 使用`npm`或者`pnpm`等包管理工具下载依赖都行，注意区分环境
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
 ```bash
-## 全局安装
-npm i -g npm
+## 生产环境安装
+pnpm add lodash
+```
+
+@tab npm
+
+```bash
 ## 生产环境安装
 npm i --save lodash
-
 ```
+
+:::
 
 如果是使用`TypeScript`语言，则需要安装对应的类型<https://www.npmjs.com/package/@types/lodash>：
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
 ```bash
 ## 安装类型
-npm install --save @types/lodash
+pnpm add -D @types/lodash
 ```
+
+@tab npm
+
+```bash
+## 安装类型
+npm install -D @types/lodash
+```
+
+:::
 
 ## 简单使用
 
@@ -80,7 +103,7 @@ console.log(_.chunk(['a', 'b', 'c', 'd'], 3))
 - union: 创建一个按顺序排列的唯一值的数组
 - uniq: 数组去重，第一次出现的元素保留
 - without: 提出所有给定值，返回新数组
-- xor: 创建给点数组唯一值的数组
+- xor: 创建给定数组唯一值的数组
 - zip: 创建一个分组元素的数组，数组的第一个元素包含所有给定数组的第一个元素，数组的第二个元素包含所有给定数组的第二个元素，以此类推
 
 @[code js](@code/node/lodash/demo-array.js)

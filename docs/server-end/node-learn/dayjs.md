@@ -11,10 +11,21 @@ Day.js 是一个轻量的处理时间和日期的 JavaScript 库，和 Moment.js
 
 ## 安装
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
 ```bash
-pnpm install dayjs
+pnpm add dayjs
+```
+
+@tab npm
+
+```bash
 npm install dayjs
 ```
+
+:::
 
 ## 高频使用
 

@@ -1,31 +1,30 @@
 export const NodeLearnSidebar = [
   {
     text: '基础教程',
+    icon: 'lucide:book-open',
     children: [
       {
         text: '常用模块包',
-        collapsible: true,
         link: '/server-end/node-learn/npm-package.html',
       },
       {
-        text: 'stream',
-        collapsible: true,
+        text: 'Stream',
         link: '/server-end/node-learn/stream.html',
       },
       {
-        text: 'dayjs',
+        text: 'Day.js',
         link: '/server-end/node-learn/dayjs.html',
       },
       {
-        text: 'lodash',
+        text: 'Lodash',
         link: '/server-end/node-learn/lodash.html',
       },
       {
-        text: 'rxjs',
+        text: 'RxJS',
         link: '/server-end/node-learn/rxjs.html',
       },
       {
-        text: 'axios',
+        text: 'Axios',
         link: '/server-end/node-learn/axios.html',
       },
     ],

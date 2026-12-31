@@ -1,7 +1,7 @@
 export const TypescriptSidebar = [
   {
     text: '基础教程',
-    prefix: '基础教程',
+    icon: 'lucide:book-open',
     children: [
       {
         text: '快速入门',

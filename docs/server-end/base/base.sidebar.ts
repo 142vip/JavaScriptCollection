@@ -1,6 +1,6 @@
 export const BaseSidebar = [
   {
-    text: 'RestFul风格',
+    text: 'RESTful 风格',
     link: '/server-end/base/restful.html',
   },
   {
@@ -8,7 +8,7 @@ export const BaseSidebar = [
     link: '/server-end/base/interface-rules.html',
   },
   {
-    text: 'OAuth2.0协议',
+    text: 'OAuth 2.0 协议',
     link: '/server-end/base/oauth2.html',
   },
   {
