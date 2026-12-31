@@ -1,7 +1,7 @@
 export const SequelizeOrmSidebar = [
   {
     text: '基础教程',
-    prefix: 'tutorial',
+    icon: 'lucide:book-open',
     children: [
       {
         text: '快速入门',
@@ -28,7 +28,7 @@ export const SequelizeOrmSidebar = [
         link: '/server-end/orm/sequelize/db-query.html',
       },
       {
-        text: 'OP运算符',
+        text: 'Op 运算符',
         link: '/server-end/orm/sequelize/op.html',
       },
       {
@@ -47,10 +47,10 @@ export const SequelizeOrmSidebar = [
   },
   {
     text: '最佳实践',
-    prefix: 'practice',
+    icon: 'lucide:badge-check',
     children: [
       {
-        text: 'CRUD操作',
+        text: 'CRUD 操作',
         link: '/server-end/orm/sequelize/db-crud.html',
       },
       {

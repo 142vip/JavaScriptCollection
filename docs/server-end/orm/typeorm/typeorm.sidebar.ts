@@ -1,7 +1,8 @@
 export const TypeormSidebar = [
   {
     text: '基础教程',
-    prefix: 'tutorial',
+    icon: 'lucide:book-open',
+    link: '/server-end/typeorm/',
     children: [
       {
         text: '快速入门',
