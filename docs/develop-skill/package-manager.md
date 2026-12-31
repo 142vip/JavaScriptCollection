@@ -5,282 +5,170 @@ permalink: /develop-skill/package-manager.html
 
 # 依赖管理
 
-## PNPM
+Node.js 生态里常用 `npm`、`pnpm`、`Yarn` 三种包管理器，它们都读写项目根目录的 `package.json`，区别在于依赖的存储方式、安装速度和 workspace 支持。新项目一般优先选 `pnpm`。
 
-### 安装
+## npm
 
-#### 使用 npm安装 pnpm
+`npm` 随 Node.js 一起安装，不需要单独装。
 
-```bash
-## -g 全局安装pnpm
-npm install -g pnpm@next-7
-```
-
-#### 使用 Homebrew 安装 pnpm
-
-如果你已经安装了 Homebrew 软件包管理器，则可以使用如下命令赖安装 pnpm：
+### 常用命令
 
 ```bash
-brew install pnpm
+npm init                 # 生成 package.json（npm init -y 跳过询问）
+npm install              # 安装 package.json 里的全部依赖
+npm install <pkg>        # 安装到 dependencies
+npm install -D <pkg>     # 安装到 devDependencies
+npm install -g <pkg>     # 全局安装
+npm install <pkg>@1.2.3  # 安装指定版本
+npm uninstall <pkg>      # 卸载
+npm update <pkg>         # 更新
+npm ls                   # 查看已安装依赖
+npm run <script>         # 执行 scripts 中定义的脚本
+npm exec <pkg>           # 临时执行某个包的命令，等价于 npx <pkg>
 ```
 
-#### 使用 Scoop 安装 pnpm
+### 切换镜像源
 
-如果你已经安装了 Scoop，就可以通过一下命令安装 pnpm：
+国内访问官方源较慢，可以换用 npmmirror（原淘宝镜像）：
 
 ```bash
-scoop install nodejs-lts pnpm
+npm config set registry https://registry.npmmirror.com
+npm config get registry      # 查看当前源
+npm config delete registry   # 恢复官方源 https://registry.npmjs.org
 ```
 
-### 升级版本
+也可以只在当前项目生效：新建 `.npmrc` 写入 `registry=https://registry.npmmirror.com`。
 
-安装完 pnpm 之后，可以让 pnpm 自己来更新自己，升级到最新版本
+### 登录与发布
 
 ```bash
-
-pnpm add -g pnpm
+npm login                        # 登录，npm whoami 查看当前用户
+npm publish                      # 发布当前包
+npm publish --access public      # 作用域包（@scope/name）默认私有，需要显式公开
+npm unpublish <pkg>@<version>    # 撤销指定版本，需在发布后 72 小时内且无其他包依赖
 ```
 
-### 使用方法
-
-相比npm的模块包管理方式，pnpm在使用指令上会有一些改变
+`npm access` 用来管理已发布包的访问级别：
 
 ```bash
-## 安装所有模块依赖
-pnpm install  ## 类比： npm install
-
-## 安装指定模块 eg:pnpm add express
-pnpm add <pkg-name> ## 类比：npm install <pkg-name> 或者 npm i <pkg-name>
-
-## 运行script脚本指令 eg: pnpm dev
-pnpm <cmd>  ## 类比：npm run <cmd>
-
+npm access public [<package>]       # 设为公开
+npm access restricted [<package>]   # 设为私有
+npm access ls-packages [<user>]     # 查看用户或团队可访问的包
+npm access ls-collaborators [<package>]
 ```
 
-### 添加用户
+要点：
+
+- 无作用域的包发布后始终公开；作用域包默认私有，只有付费账号才能发布私有包。
+- 子命令不传包名时，作用于当前目录的包。
+- `--registry=<地址>` 可以临时指定发布到哪个仓库。
+
+## pnpm
+
+pnpm 用内容寻址的全局存储加硬链接组织 `node_modules`，同一版本依赖在磁盘上只存一份，安装更快、更省空间，并且对 `node_modules` 的“幽灵依赖”问题控制更严格。
+
+### 安装与升级
 
 ```bash
-npm  adduser
+npm install -g pnpm@latest     # 通过 npm 安装
+brew install pnpm              # macOS Homebrew
+scoop install nodejs-lts pnpm  # Windows Scoop
+corepack enable pnpm           # 已安装 Corepack 时启用 pnpm
+pnpm self-update               # 升级 pnpm 自身
 ```
 
-### 添加镜像
+### 与 npm 命令对照
+
+| 操作 | npm | pnpm |
+|------|-----|------|
+| 按锁文件安装 | `npm ci` | `pnpm install --frozen-lockfile` |
+| 查看直接依赖 | `npm ls --depth=0` | `pnpm list --depth=0` |
+| 安装指定版本 | `npm install <pkg>@1.2.3` | `pnpm add <pkg>@1.2.3` |
+| 安装全部依赖 | `npm install` | `pnpm install` |
+| 添加生产依赖 | `npm install <pkg>` | `pnpm add <pkg>` |
+| 添加开发依赖 | `npm install -D <pkg>` | `pnpm add -D <pkg>` |
+| 全局安装 | `npm install -g <pkg>` | `pnpm add -g <pkg>` |
+| 卸载 | `npm uninstall <pkg>` | `pnpm remove <pkg>` |
+| 更新 | `npm update <pkg>` | `pnpm update <pkg>` |
+| 运行脚本 | `npm run <script>` | `pnpm <script>` |
+| 执行包命令 | `npx <pkg>` | `pnpm exec <pkg>` 或 `pnpm dlx <pkg>` |
+
+### pnpm add 常用参数
 
 ```bash
-## 淘宝镜像cnpm
-npm  config  set  registry  https://registry.npm.taobao.org
+pnpm add <pkg>              # 写入 dependencies
+pnpm add -D <pkg>           # 写入 devDependencies
+pnpm add -O <pkg>           # 写入 optionalDependencies
+pnpm add -g <pkg>           # 全局安装
+pnpm add <pkg>@next         # 安装 next 标签的版本
+pnpm add <pkg>@3.0.0        # 安装指定版本
+pnpm add <pkg> --filter <workspace-pkg>  # 给指定子包安装
 ```
 
-### 恢复镜像
+参数别名：`-P`（`--save-prod`）、`-D`（`--save-dev`）、`-O`（`--save-optional`）、`-g`（`--global`）。
+
+### 安全限制：依赖脚本
+
+pnpm 10 起，依赖包的生命周期脚本（`preinstall`、`postinstall` 等）默认不会执行，需要在 `pnpm-workspace.yaml` 的 `onlyBuiltDependencies` 中列出的包才允许运行，也可以用 `pnpm approve-builds` 交互确认。这能挡住通过安装脚本执行的供应链攻击。
+
+### workspace
+
+`pnpm-workspace.yaml` 声明哪些目录是子包，例如将应用和公共模块分别放进两个目录：
+
+```yaml
+packages:
+  - 'code/**'
+```
+
+常用命令：
 
 ```bash
-npm  config  delete  registry
-
-## 手动删除
-npm  config  edit
+pnpm install                          # 安装所有子包依赖
+pnpm add <pkg> --filter <子包名>       # 只给某个子包装依赖
+pnpm --filter <子包名> run build       # 只跑某个子包的脚本
+pnpm -r run build                     # 递归执行所有子包的 build
 ```
 
-### 安装模块
+子包之间互相引用时写 `"pkg-a": "workspace:*"`，pnpm 会自动软链到本地目录。
 
-```bash
-## 基础命令：
-npm  -g  install  包名  #  全局安装
-npm  install  #  根据package.json文件安装
-npm  install  包名  #  本地安装，在npm运行目录下安装
-npm  install  包名@1.x  #  安装指定版本
+### .npmrc 常用配置
 
+```ini
+registry=https://registry.npmmirror.com
+engine-strict=true          # 严格校验 package.json 的 engines
+shamefully-hoist=true       # 把依赖提升到 node_modules 根目录，兼容不识别 pnpm 结构的工具
+node-linker=hoisted         # 可选，关闭符号链接改用平铺结构
 ```
 
-package.json文件
+## package.json 字段
 
 ```json
 {
-  "name": "orderlee",
-  "dependencies": {
-    "argv": "0.0.2"
-  }
+  "name": "my-app",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "peerDependencies": {},
+  "optionalDependencies": {}
 }
 ```
 
-### 卸载模块
-
-```bash
-npm  uninstall  包名
-```
-
-### 更新模块
-
-```bash
-npm  -g  update  包名  #  全局更新
-npm  update  包名  #  本地更新
-```
-
-### 查看已安装的模块
-
-```bash
-npm  ls
-```
-
-### 生成符号链接
-
-```bash
-1、在本地安装好的模块中，运行（添加本地模块到全局链接）：
-npm  link
-2、在要使用的本地目录中，运行（从全局中获取链接）：
-npm  link  模块名
-
-```
-
-### 执行脚本
-
-```bash
-npm  run  在package.json的scripts中定义的脚本命令
-```
-
-### 用户登录
-
-```bash
-npm  login
-```
-
-### 发布包
-
-```text
-
-## 初始化
-npm  init
-## 推送
-npm  publish
-## 推送私有
-npm publish –-access=public
-
-```
-
-### 撤销发布
-
-```bash
-npm  -f  unpublish  dollarphpajax@*
-```
-
-### access访问
-
-在日常使用中,`-access=public`是需要单独总结的，非常实用!
-
-#### 基本指令
-
-在发布的包上设置访问级别
-
-```bash
-
-npm access public [<package>]
-npm access restricted [<package>]
-
-npm access grant <read-only|read-write> <scope:team> [<package>]
-npm access revoke <scope:team> [<package>]
-
-npm access ls-packages [<user>|<scope>|<scope:team>]
-npm access ls-collaborators [<package> [<user>]]
-npm access edit [<package>]
-
-```
-
-#### 指令描述
-
-用于设置私有包的访问控制，对于所有的子命令，**如果没有包名传递给子命令，NPM的access命令将在当前的工作目录包中执行。**
-
-- `public/restricted`：设置一个包是公开访问的还是受限的
-- `grant/revoke`：添加或删除 ，用户和团队具有只读或读写访问包的权利
-- `ls-packages`:显示用户或组能够访问的所有包，以及访问级别，除了只读公共包（它不会打印整个注册列表上）
-- `ls-collaborators`:显示所有访问权限是私有的包，这将显示你至少有只读权限的包，如果这个参数传入，这个列表过滤只属于该用户、组的包
-- `edit`:使用$ EDITOR为一个包设置私有的访问权限。
-
-#### 详情
-
-**NPM的访问总是直接作用于当前注册表，命令行使用–registry=<注册地址>的配置。**
-
-无作用域包始终是公开的。
-
-**包的作用域默认为受限制的**，但你也可以使用`npm publish –-access=public`，或在最初发布之后，使用`npm access public`将他们的访问权限为公开的。
-
-必须有权限设置包的访问：
-
-- 无作用域或作用域包的所有者。
-- 团队中的一员,拥有一个作用域。
-- 已经被赋予包的读写权限，无论是作为一个团队的一员，或者直接作为所有者。
-
-**如果帐户没有支付，然后尝试发布作用域内的程序包将会失败**，并带有HTTP402状态码（逻辑允许），除非你使用`–access=public`。
-
-**团队和团队成员的管理使用 npm team 命令。**
-
-### 常用指令
-
-```bash
-## 登录
-npm login
-
-## 查看当前登录用户
-npm whoami
-
-## 全局安装 最新版本
-npm install npm@latest -g
-
-## 安装模块
-npm install xxx
-npm install xxx -D
-npm install xxx -S
-npm install xxx -g
-npm install xxx@3.0.0
-npm install xxx -save
-
-## 更新模块
-npm update xxx
-
-## 推送私有包，可以在package.json中设置private
-npm publish
-
-## 发布npm包
-npm publish --access public
-
-## 标签
-npm publish --tag xx
-```
-
-#### pnpm add pkg
-
-安装软件包以及其依赖的任何软件包。 默认情况下，任何新添加的软件包都将作为**生产依赖项**。
-
-```bash
-## 保存到 dependencies 配置项下
-pnpm add <pkg>
-
-## 保存到 devDependencies 配置项下
-pnpm add -D <pkg>
-
-## 保存到 optionalDependencies 配置项下
-pnpm add -O <pkg>
-
-##安装软件包到全局环境中
-pnpm add -g <pkg>
-
-##安装标记为 next 的版本
-pnpm add <pkg>@next
-
-## 安装指定版本 3.0.0
-pnpm add <pkg>@3.0.0
-
-```
-
-对应参数和别名：
-
-- `--save-prod, -P`: 安装指定的软件包并添加到 dependencies 配置项中。
-
-- `--save-dev, -D`:安装指定的软件包并添加到 devDependencies 配置项中。
-
-- `--save-optional, -O`:安装指定的软件包并添加到 optionalDependencies 配置项中。
-
-- `--global, -g`:将软件包安装都全局环境中。
-
-### package.json字段解析
+- `private: true`：禁止误发布到 npm。
+- `packageManager`：锁定包管理器和版本，配合 Corepack 使用。
+- `engines`：声明 Node.js 等运行环境版本要求，配合 `engine-strict=true` 才会阻断安装。
+- 版本号遵循 SemVer：`^1.2.3` 允许升级到 `1.x` 的最新版本，`~1.2.3` 只允许 `1.2.x`，不带符号则精确锁定。
 
 ## 参考资料
 
-- <https://blog.csdn.net/tangxiujiang/article/details/119977698>
+- pnpm 官方文档：<https://pnpm.io/zh/>
+- npm 官方文档：<https://docs.npmjs.com/>
+- npmmirror 镜像站：<https://npmmirror.com/>

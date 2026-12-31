@@ -4,34 +4,34 @@ export const DevelopSkillSidebar = [
     link: '/develop-skill/software-install.html',
   },
   {
-    text: 'npm&pnpm&yarn',
+    text: '依赖管理',
     link: '/develop-skill/package-manager.html',
   },
   {
-    text: 'monorepo',
+    text: 'Monorepo',
     link: '/develop-skill/monorepo.html',
   },
   {
     text: '编译工具',
+    icon: 'lucide:hammer',
     // collapsible: true,
-    prefix: 'build-tools',
     children: [
       {
-        text: 'webpack',
+        text: 'Webpack',
         link: '/develop-skill/build-tools/webpack.html',
       },
       {
-        text: 'vite',
+        text: 'Vite',
         link: '/develop-skill/build-tools/vite.html',
       },
     ],
   },
   {
     text: '代码管理',
-    prefix: 'code-manager',
+    icon: 'lucide:git-branch',
     children: [
       {
-        text: 'GIT',
+        text: 'Git',
         link: '/develop-skill/code-manager/git.html',
       },
       {
@@ -43,7 +43,7 @@ export const DevelopSkillSidebar = [
         link: '/develop-skill/code-manager/github-actions.html',
       },
       {
-        text: 'CI & CD',
+        text: 'CI/CD',
         link: '/develop-skill/code-manager/ci-cd.html',
       },
       {
@@ -54,11 +54,11 @@ export const DevelopSkillSidebar = [
   },
   {
     text: '代码风格',
+    icon: 'lucide:brush',
     // collapsible: true,
-    prefix: 'code-style',
     children: [
       {
-        text: 'Eslint',
+        text: 'ESLint',
         link: '/develop-skill/code-style/eslint.html',
       },
       {

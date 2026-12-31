@@ -5,89 +5,78 @@ permalink: /develop-skill/code-manager/ci-cd.html
 
 # 持续集成、持续交付
 
-## 最佳实践
+CI（持续集成）负责每次提交后的自动检查与构建，CD（持续交付/部署）负责把构建产物发布出去。示例仓库 `example/docs-site` 使用 GitHub Actions，实际使用时换成自己的仓库名。工作流文件在 `.github/workflows/` 下。
 
-### 持续集成
+## 实践要点
+
+- **锁定工具版本**：`package.json` 的 `packageManager`、工作流里的 `NODE_VERSION`、`PNPM_VERSION` 三处保持一致，避免本地和 CI 行为不一致。
+- **缓存依赖**：`actions/setup-node` 开启 `cache: pnpm`，配合 `pnpm install --frozen-lockfile` 保证锁文件不被悄悄改写。
+- **最小权限**：在 `permissions` 中只声明需要的权限，例如部署 Pages 只需要 `contents: read`、`pages: write`、`id-token: write`。
+- **完整提交历史**：主题的「最近更新时间」依赖 git 日志，`checkout` 需要 `fetch-depth: 0`。
+- **区分主库和 fork**：用 `if: github.repository == 'xxx/yyy'` 限制只在主库执行部署，fork 的 PR 只跑检查。
+
+## 持续集成
+
+对应 `.github/workflows/CI.yaml`，PR 或推送到 `next` 分支时触发：
 
 ```yaml
-# 代码CI快速集成流水线，lint、fix、build
-# 注意： 只在142vip/JavaScriptCollection时执行
-
 name: CI
-# 触发条件
 on:
-  # 提PR到next分支触发CI
   pull_request:
     branches:
       - next
   push:
     branches:
       - next
-
-  # 手动触发部署
   workflow_dispatch:
 
-  schedule:
-    - cron: '0 0 1 * *'
+env:
+  NODE_VERSION: 25.9.0
+  PNPM_VERSION: 9.15.0
 
 jobs:
   Base-Build:
     name: 基础编译构建
-    runs-on: ubuntu-latest
-    if: github.repository == '142vip/JavaScriptCollection' &&  github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    if: github.repository == 'example/docs-site' && github.event_name == 'pull_request'
     permissions:
       actions: read
       pull-requests: read
 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
-          # “最近更新时间” 等 git 日志相关信息，需要拉取全部提交记录
           fetch-depth: 0
 
-      # 安装PNPM
       - name: PNPM Install
-        uses: pnpm/action-setup@v2
+        uses: pnpm/action-setup@v5
         with:
-          version: 8
+          version: ${{ env.PNPM_VERSION }}
 
-      # 安装Node环境
       - name: Install Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v5
         with:
-          node-version: 18.18.0
-          # 缓存
+          node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
 
-      # 下载依赖并执行初始化脚本
       - name: Install Dependencies
         run: |
           ./scripts/ci
 
-      - name: Code LintFix
-        run: |
-          ./scripts/lint
-
       - name: Build Site
-        run: |
-          ./scripts/bundle build
+        run: pnpm build
 
       - name: Build Site With Proxy
-        run: |
-          ./scripts/bundle build_proxy
+        run: pnpm build:proxy
 ```
 
-### 持续交付
+## 持续交付
+
+对应 `.github/workflows/CD.yaml`，推送到 `next` 分支后自动部署到 GitHub Pages，并在提交信息以 `chore(release):` 开头时创建 GitHub Release：
 
 ```yaml
-# CD交付流水线
-#    - 部署到Github Pages
-#    - 部署到Vercel托管平台
-#    - 发布新的Github Release
-# 参考资料：https://v2.vuepress.vuejs.org/zh/guide/deployment.html#github-pages
-
 name: CD
 on:
   push:
@@ -95,61 +84,61 @@ on:
       - next
   workflow_dispatch:
 
-jobs:
-  # 版本发布
-  release:
-    name: 创建Github发布
-    runs-on: ubuntu-latest
-    # 主库next且执行release更新时执行
-    if: github.repository == '142vip/JavaScriptCollection' && startsWith(github.event.head_commit.message, 'chore(release):')
+env:
+  NODE_VERSION: 25.9.0
+  PNPM_VERSION: 9.15.0
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy-github:
+    name: 部署到 GitHub Pages
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    if: github.repository == 'example/docs-site'
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           persist-credentials: false
-          # “最近更新时间” 等 git 日志相关信息，需要拉取全部提交记录
           fetch-depth: 0
 
-      # ## 打成压缩包
-      - name: Create Zip Package
-        run: |
-          zip -r JavaScriptCollection.zip . \
-          -x "node_modules/*" \
-          -x ".git/*"
-
-      # 提取版本号
-      - name: Get New Version Number
-        id: releaseVersion
-        run: |
-          echo "version=$(node -p "require('./package.json').version")" >> $GITHUB_OUTPUT
-
-      # 创建发布版本
-      - name: Create New Release
-        id: createRelease
-        uses: actions/create-release@latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: PNPM Install
+        uses: pnpm/action-setup@v5
         with:
-          tag_name: v${{ steps.releaseVersion.outputs.version }}
-          release_name: v${{ steps.releaseVersion.outputs.version }}
-          body: |
-            Release ${{ steps.releaseVersion.outputs.version }}
+          version: ${{ env.PNPM_VERSION }}
 
-            ### Features
-
-            ### Bug Fixes
-
-      # 更新资源
-      - name: Upload Resource Assets
-        uses: actions/upload-release-asset@latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Install Node.js
+        uses: actions/setup-node@v5
         with:
-          upload_url: ${{ steps.createRelease.outputs.upload_url }}
-          asset_path: ./JavaScriptCollection.zip
-          asset_name: JavaScriptCollection.zip
-          asset_content_type: application/zip
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install Dependencies
+        run: ./scripts/ci
+
+      - name: Build with VuePress
+        run: pnpm build:proxy
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .vuepress/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
 ```
 
+GitHub Pages 部署使用官方三件套：`upload-pages-artifact` 上传 `dist` 产物，`deploy-pages` 发布，仓库 Pages 设置里来源选 **GitHub Actions**。早期的 `actions/create-release` 已归档，发版改用 CLI `gh release create` 或第三方 Action。
+
 ## 参考资料
+
+- GitHub Actions 文档：<https://docs.github.com/zh/actions>
+- GitHub Pages 自定义工作流：<https://docs.github.com/zh/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages>
+- VuePress 部署指南：<https://v2.vuepress.vuejs.org/zh/guide/deployment.html>

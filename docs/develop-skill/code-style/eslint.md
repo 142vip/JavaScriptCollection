@@ -1,33 +1,33 @@
 ---
-title: Eslint
+title: ESLint
 permalink: /develop-skill/code-style/eslint.html
 ---
 
-# Eslint
+# ESLint
 
 ## 基础使用
 
 ### 安装
 
 ```bash
-## 安装eslint
+## 安装 ESLint
 pnpm i eslint -D
 ```
 
 ### 初始化
 
-执行eslint命令，根据cli进行选择配置
+执行 `ESLint` 初始化命令，按 CLI 提示选择配置
 
 ```bash
 # 执行初始化
 ./node_modules/.bin/eslint --init
 ```
 
-会自动生成`.eslintrc.js`文件，其中`rules`对象可以自定义规则
+会自动生成 `.eslintrc.js` 文件，其中 `rules` 对象可以自定义规则
 
-### 配置eslint
+### 配置 ESLint
 
-相关`eslint`包`package.json`文件如下：
+相关 `ESLint` 依赖的 `package.json` 片段如下：
 
 ```json5
 {

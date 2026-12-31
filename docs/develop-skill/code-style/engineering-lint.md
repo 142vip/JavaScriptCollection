@@ -30,10 +30,10 @@ root(工程化规范)
 
 ## 代码校验
 
-利用Eslint来校验js、ts代码，如果是前端还可以配置vue对应规则
+利用 `ESLint` 校验 JS、TS 代码，前端项目还可以配置 Vue 对应规则
 
 ```bash
-## 校验js、ts、vue代码
+## 校验 JS、TS、Vue 代码
 eslint  --ext .js,.ts,.vue --ignore-path .gitignore .
 
 ## 添加--fix参数，可以做到自动修正
@@ -48,7 +48,7 @@ eslint --fix --ext .js,.ts,.vue --ignore-path .gitignore .
 
 ```bash
 ## 开发环境安装依赖
-pnpm install markdownlint-cli  -D
+pnpm add -D markdownlint-cli
 ```
 
 ### 配置规则
@@ -97,7 +97,7 @@ markdownlint '**/*.md'  -c .markdownlint.js -p .markdownlintignore --fix
 
 ```bash
 ## 生产环境安装
-pnpm install husky -D
+pnpm add -D husky
 ```
 
 ### 配置hook
@@ -121,7 +121,7 @@ npx husky add .husky/pre-commit "npm test"
 
 ```bash
 ## 开发环境安装
-pnpm install lint-staged -D
+pnpm add -D lint-staged
 ```
 
 ### 配置规则

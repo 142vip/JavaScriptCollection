@@ -7,12 +7,11 @@ permalink: /develop-skill/code-manager/jenkins.html
 
 ## 安装
 
-Jenkins支持多种安装方式，不限于Mac系统、Linux系统，由于Docker容器技术的普及，这里更加推荐使用容器安装。
-具体可以参考[官网安装说明](https://www.jenkins.io/doc/book/installing/)
+`Jenkins` 支持 macOS、Linux 等多种安装方式。由于 Docker 容器部署更普遍，这里推荐使用容器安装，详细步骤参考[官网安装说明](https://www.jenkins.io/doc/book/installing/)。
 
-### Mac系统
+### macOS
 
-在Mac系统中，Jenkins的安装可以借助`brew`工具，例如：
+在 macOS 中可以通过 `brew` 安装：
 
 ```bash
 ## 安装
@@ -28,9 +27,9 @@ brew services restart jenkins-lts
 brew upgrade jenkins-lts
 ```
 
-### Linux系统
+### Linux
 
-基于apt-get进行安装，`LTS`（长期支持）版本 每 12 周从常规版本流中选择一次作为该时间的稳定版本时期
+基于 `apt-get` 安装，`LTS`（长期支持）版本每 12 周从常规版本流中选择一次作为该时期的稳定版本。
 
 ```bash
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc \
@@ -45,7 +44,7 @@ sudo apt-get update
 sudo apt-get install jenkins
 ```
 
-基于yum进行安装，安装`LTS`（长期支持）版本 ，每 12 周从常规版本流中选择一次作为该时间的稳定版本时期
+基于 `yum` 安装，同样使用 `LTS`（长期支持）版本。
 
 ```bash
 sudo wget -O /etc/yum.repos.d/jenkins.repo \
@@ -54,7 +53,7 @@ sudo rpm --import https://pkg.jenkins.io/redhat-stable/jenkins.io-2023.key
 
 ## 软件更新
 sudo yum upgrade
-## 安装jenkins需要的jdk
+## 安装 Jenkins 需要的 JDK
 sudo yum install fontconfig java-17-openjdk
 ## 安装jenkins
 sudo yum install jenkins
@@ -62,7 +61,7 @@ sudo yum install jenkins
 sudo systemctl daemon-reload
 ```
 
-在Linux系统中安装完成后，可以对jenkins服务进行管理，设置开机提供、维护服务状态等，例如：
+在 Linux 中安装完成后，可以对 `Jenkins` 服务进行管理，例如设置开机启动、查看服务状态：
 
 ```bash
 ## 设置开机重启
@@ -107,8 +106,7 @@ docker-compose down
 docker-compose start jenkins
 ```
 
-除了使用官方提供的jenkins镜像，还可以自定义镜像，这个在jenkins官网有详细说明，
-这里基于jenkins镜像构建的核心功能提供对应的`Dockerfile`配置。 自定义jenkins镜像可以基于此来拓展，参考：
+除了使用官方提供的 Jenkins 镜像，也可以自定义镜像，具体可参考 Jenkins 官网说明。这里给出基于 Jenkins 镜像扩展的 `Dockerfile` 示例：
 
 @[code dockerfile](@code/docker/jenkins/Dockerfile)
 
