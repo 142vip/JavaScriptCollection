@@ -45,10 +45,23 @@ input.map((item) => {
 
 #### 安装Babel
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
+```bash
+## 本地安装
+pnpm add -D @babel/core
+```
+
+@tab npm
+
 ```bash
 ## 本地安装
 npm install --save-dev @babel/core
 ```
+
+:::
 
 #### 配置文件`.babelrc`
 
@@ -63,6 +76,20 @@ npm install --save-dev @babel/core
 
 presets字段设定转码规则
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
+```bash
+# 最新转码规则
+pnpm add -D @babel/preset-env
+
+# react 转码规则
+pnpm add -D @babel/preset-react
+```
+
+@tab npm
+
 ```bash
 # 最新转码规则
 npm install --save-dev @babel/preset-env
@@ -70,6 +97,8 @@ npm install --save-dev @babel/preset-env
 # react 转码规则
 npm install --save-dev @babel/preset-react
 ```
+
+:::
 
 下载完成后，可以将规则键入到`.babelrc`文件中
 
@@ -145,7 +174,7 @@ if (true) {
 **`ES6` 规定暂时性死区和`let`、`const`语句不出现变量提升，主要是为了减少运行时错误，防止在变量声明前就使用这个变量，从而导致意料之外的行为。
 这样的错误在`ES5` 是很常见的，现在有了这种规定，避免此类错误就很容易了。**
 
-总之，暂时性死区的本质就是，只要一进入当前作用域，所要使用的变量就已经存在了，但是不可获取，只有等到声明变量的那一行代码出现，才可以获取和使用该变量。
+暂时性死区的本质是：只要一进入当前作用域，所要使用的变量就已经存在了，但是不可获取，只有等到声明变量的那一行代码出现，才可以获取和使用该变量。
 
 不允许重复声明:
 
@@ -1201,7 +1230,7 @@ const greeting = `\`Yo\` World!`
 
 - trim() 方法不适用于 null, undefined, Number 类型。
 
-**模板字符串中嵌入变量，需要将变量名写在${}之中。**
+**模板字符串中嵌入变量，需要将变量名写在 `${}` 之中。**
 
 ```js
 // 方式比较
@@ -1626,11 +1655,11 @@ String.prototype.replaceAll(searchValue, replacement)
 
 **replaceAll()的第二个参数replacement是一个字符串，表示替换的文本，其中可以使用一些特殊字符串。**
 
-- $&：匹配的子字符串。
-- $`：匹配结果前面的文本。
-- $'：匹配结果后面的文本。
-- $n：匹配成功的第n组内容，n是从1开始的自然数。这个参数生效的前提是，第一个参数必须是正则表达式。
-- $$：指代美元符号$。
+- `$&`：匹配的子字符串。
+- `` $` ``：匹配结果前面的文本。
+- `$'`：匹配结果后面的文本。
+- `$n`：匹配成功的第 n 组内容，n 是从 1 开始的自然数。这个参数生效的前提是，第一个参数必须是正则表达式。
+- `$$`：指代美元符号 `$`。
 
 ```js
 // $& 表示匹配的字符串，即`b`本身
@@ -3936,8 +3965,7 @@ Object.getOwnPropertyDescriptor(class {
 // false
 ```
 
-总的来说，操作中引入继承的属性会让问题复杂化，大多数时候，只关心对象自身的属性。所以，**尽量不要用`for...in`
-循环，而用`Object.keys()`代替。**
+遍历时引入继承的属性会让问题复杂化，大多数时候只关心对象自身的属性，因此**尽量不用 `for...in` 循环，改用 `Object.keys()`**。
 
 #### 属性的遍历
 

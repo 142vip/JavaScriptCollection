@@ -17,11 +17,11 @@ permalink: /read-books/cs-books/better-nodejs.html
 
 ### 核心命令
 
-- npm run dev
+- `pnpm run dev` 或 `npm run dev`
 
 > 利用Node.js编写的模块辅助开发命令，常用于本地开发，不会产生最终文件
 
-- npm run build
+- `pnpm run build` 或 `npm run build`
 
 > 打包，生成最终可在浏览器中运行的代码
 
@@ -153,50 +153,21 @@ Atwood定律：
 
 - nrm（node registry manager）：解决npm镜像访问慢的问题，提供测速、切换下载源仓库（registry）功能；
 
-### npm
+### 用 npm 或 pnpm 安装依赖
 
-```bash
-## node版本
-node -v
+先看仓库的锁文件。项目有 `pnpm-lock.yaml` 就用 pnpm，有 `package-lock.json` 就用 npm。把库装到项目里，团队成员才能用同一份清单还原依赖。
 
-## npm版本
-npm -v
+| 操作 | pnpm | npm |
+| --- | --- | --- |
+| 查看版本 | `pnpm -v` | `npm -v` |
+| 安装项目依赖 | `pnpm install` | `npm install` |
+| 安装运行时依赖 | `pnpm add express` | `npm install express` |
+| 安装开发工具 | `pnpm add -D eslint` | `npm install -D eslint` |
+| 全局安装命令行工具 | `pnpm add -g nrm` | `npm install -g nrm` |
 
-## 安装指定版本npm
-sudo npm install -g npm@2.9
+### 查看下载源
 
-## 安装在node_module下，不保存在package.json中
-npm install
-
-## 安装在node_module目录下，同时保存到package.json的dependencies，在安装模块时必须安装
-npm install --save-prod 或 npm install -P
-
-## 安装在node_module下，保存在package的devDependencies中，供开发时使用
-npm install --save-dev 或 npm install -D
-
-## 安装的模块为全局模块，如果时命令行模块，会直接链接到环境变量中
-npm install --global 或 npm install -g
-```
-
-### nrm
-
-```bash
-## 安装
-sudo npm install -global nrm 或者 npm install -g nrm
-
-## 测速
-nrm test
-
-## 查看源
-nrm ls
-
-## 切换源(cnpm 淘宝源)
-nrm use cnpm
-
-## 查看nrm的帮助信息
-nrm -h
-
-```
+先用 `pnpm config get registry` 或 `npm config get registry` 确认当前源。公司项目可能依赖私有包，切换前先检查项目的 `.npmrc`。
 
 ### Hello Node.js
 
@@ -501,56 +472,15 @@ app.listen(3000)
 
 - 使用try/catch成本较高，除非需要，一般不建议使用，基本全局捕获统一处理就可以了
 
-### Yarn-npm的替代品
+### 同一个库，三套命令
 
-> Yarn是开源的Javascript包管理器，FaceBook在使用npm进行内部扩展使用时遇到大小、性能、安全等方面的问题，就打造了Yarn，尽可能的适用于多人开发
+例如给项目添加 Day.js。三列任选一列，不要在同一个项目里轮流执行。
 
-yarn的特点：
-
-- 本地缓存文件的性能更好
-- 可以并执行一些操作，加速了对新模块的安装处理
-- 使用lockfile，并且能够用确定的算法创建一个跨所有机器的一致文件
-- 处于安全考虑，在安装进程里不允许编写包的开发者执行其他代码
-
-可以看到的是，Yarn和Ruby的Gem机制类似，都会生成lockfile，在提升速度上算是非常不错的改进，当然npm也有对应的提高模块下载速度的机制cnpm
-
-```bash
-## 安装cnpm源
-npm install cnpm -g --registry=https://registry.npm.taobao.org
-```
-
-#### 安装Yarn
-
-```bash
-## 脚本安装
-curl -o- -L https://yarnpkg.com/install.sh | bash
-
-## npm安装
-npm install yarn --global
-
-## 初始化工程
-yarn init
-
-## 添加依赖模块
-yarn add [package]
-yarn add [package]@[version]
-yarn add [package]@[tag]
-
-## 依赖更新
-yarn upgrade [package]
-yarn upgrade [package]@[version]
-yarn upgrade [package]@[tag]
-
-## 移除依赖
-yarn remove [package]
-
-## 项目里安装
-yarn
-## 或者
-yarn install
-```
-
-看到上面的指令，使用过npm的应该会感觉很熟悉，至少我个人上手很快，但对于初学者推荐使用npm，因为npm是绕不开的核心
+| 操作 | pnpm | npm | Yarn |
+| --- | --- | --- | --- |
+| 添加 | `pnpm add dayjs` | `npm install dayjs` | `yarn add dayjs` |
+| 删除 | `pnpm remove dayjs` | `npm uninstall dayjs` | `yarn remove dayjs` |
+| 锁文件 | `pnpm-lock.yaml` | `package-lock.json` | `yarn.lock` |
 
 ## Node.js是如何执行的
 
@@ -1001,7 +931,7 @@ export class MyClass {
 
 > 即用default关键字，在引用时默认返回导出对象
 >
-> 值得注意的是：
+> 示例：
 
 <!-- eslint-skip -->
 ```js
@@ -1377,7 +1307,7 @@ Promise.protype.then()
 Promise.protype.catch()
 ```
 
-**特别值得注意的是：resolve相当于Promise.resolve的别名，reject相当于Promise.reject的别名**。
+**`resolve` 相当于 `Promise.resolve` 的别名，`reject` 相当于 `Promise.reject` 的别名**。
 
 ```js
 new Promise((resolve) => {

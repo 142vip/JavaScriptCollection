@@ -1,19 +1,20 @@
 export const ReadBooksSidebar = [
   {
-    text: '📕 技术类',
+    text: '技术类',
+    icon: 'lucide:book-marked',
     // collapsible: true,
-    prefix: 'cs-books',
     children: [
       {
         text: 'ES6标准入门',
         link: '/read-books/cs-books/standard-es6.html',
       },
       {
-        text: '深入浅出Node.js',
+        text: '深入浅出 Node.js',
         link: '/read-books/cs-books/base-nodejs.html',
       },
+      { text: '了不起的 Node.js', link: '/read-books/cs-books/smashing-nodejs.html' },
       {
-        text: '更了不起的Node.js ',
+        text: '更了不起的 Node.js',
         link: '/read-books/cs-books/better-nodejs.html',
       },
       {
@@ -27,9 +28,9 @@ export const ReadBooksSidebar = [
     ],
   },
   {
-    text: '📗 非技术类',
+    text: '非技术类',
+    icon: 'lucide:feather',
     // collapsible: true,
-    prefix: 'not-cs-book',
     children: [
       {
         text: '好的孤独',
