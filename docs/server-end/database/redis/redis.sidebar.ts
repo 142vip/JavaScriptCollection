@@ -1,7 +1,14 @@
+import type { SidebarArrayOptions } from '@142vip/vuepress'
+
 export const RedisSidebar = [
   {
-    text: '使用教程',
+    text: 'Redis',
+    link: '/server-end/database/redis/',
+    icon: 'lucide:book-open',
     children: [
+      { text: '缓存读写', link: '/server-end/database/redis/base-introduce.html' },
+      { text: '数据类型', link: '/server-end/database/redis/data-type.html' },
+      { text: '与 Memcached 对比', link: '/server-end/database/redis/memcache-vs-redis.html' },
       {
         text: '基础安装',
         link: '/server-end/database/redis/base-install.html',
@@ -24,4 +31,4 @@ export const RedisSidebar = [
       },
     ],
   },
-]
+] satisfies SidebarArrayOptions
