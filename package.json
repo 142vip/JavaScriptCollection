@@ -3,20 +3,21 @@
   "type": "module",
   "version": "0.0.2-alpha.28",
   "packageManager": "pnpm@9.15.0",
-  "description": "一本有趣的JavaScript合集",
+  "description": "JavaScript 与 TypeScript 开发笔记，涵盖前端工程、Node.js 服务、算法题解和 AI Agent 实践。",
   "authorInfo": {
     "name": "微信公众号：储凡",
     "email": "fairy_vip@2925.com",
     "url": "https://github.com/142vip",
     "homePage": "https://code.142vip.cn"
   },
+  "license": "GPL-3.0",
   "engines": {
     "node": ">=18.x",
     "pnpm": "9.15.0"
   },
   "scripts": {
-    "dev": "npx vuepress dev",
-    "build": "npx vuepress build --clean-temp --clean-cache",
+    "dev": "vuepress dev",
+    "build": "vuepress build --clean-temp --clean-cache",
     "build:proxy": "NEED_PROXY=true vuepress build --clean-temp --clean-cache",
     "release": "npx fa release",
     "check:commit": "npx fa commit"
@@ -25,7 +26,7 @@
     "@142vip/fairy-cli": "0.0.3-alpha.44",
     "@142vip/open-source": "0.0.1-alpha.4",
     "@142vip/utils": "0.0.1-alpha.66",
-    "@142vip/vuepress": "0.0.1-alpha.28",
+    "@142vip/vuepress": "0.0.1-alpha.37",
     "ts-node": "10.9.2"
   }
 }
