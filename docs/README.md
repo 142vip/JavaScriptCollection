@@ -1,119 +1,75 @@
 ---
 home: true
-title: 首页
+title: JavaScript 与 Node.js 开发笔记
+description: 从 JavaScript、TypeScript 和前端框架到 Node.js 服务、数据库与微服务，按专题阅读代码示例、算法题解和 AI Agent 实践。
 permalink: /
-heroAlt: 屈身守分 以待天时
+heroAlt: JavaScriptCollection 标志
 heroText: JavaScriptCollection
 tagline: 理论 + 实战笔记，持续更新
 actions:
-  - text: 快速开刷
-    link: /quick-start.md
+  - text: 快速开始
+    link: /quick-start.html
     type: primary
     icon: 'lucide:zap'
+  - text: 学习路线
+    link: /learning-path/
+    type: secondary
+    icon: 'lucide:map'
   - text: 公众号文章
     link: https://142vip.cn/extra/wechat
     type: secondary
-    icon: /assets/icons/wechat.png
-  - text: 工作机会
-    link: /job-chance/job-poster-bytedance.md
-    type: secondary
-    icon: 'lucide:briefcase'
+    icon: '/wechat-mp.svg'
 highlights:
   - features:
-      - title: SOLO算法
-        icon: 'lucide:workflow'
-        details: 题目整理、通过的代码与解题思路记录
+      - title: 算法
+        icon: 'lucide:binary'
+        details: 按题型查解法，对照不同语言的实现
         link: /solo-algorithm/
-      - title: Battle面试官
-        icon: 'lucide:mic'
-        details: 校招、社招面试题与面经整理，总结常见问题与答题经验
+      - title: 面试
+        icon: 'lucide:messages-square'
+        details: 从接口耗时、缓存和并发问题练习追问
         link: /battle-interview/
       - title: 开发技巧
         icon: 'lucide:terminal'
-        details: 汇总软件安装、编译配置、代码管理等日常开发技巧
+        details: 搭建开发环境，管理依赖和 Git 分支
         link: /develop-skill/
       - title: 前端
         icon: 'lucide:layout-template'
-        details: 前端基础知识、常用框架与部署方案整理
+        details: 从页面布局、组件开发到静态资源部署
         link: /front-end/
       - title: 后端
         icon: 'lucide:server'
-        details: 后端基础知识、框架使用与封装，以及项目开发和部署记录
+        details: 用 Node.js 写接口，接入数据库和缓存
         link: /server-end/
       - title: 微服务架构
         icon: 'lucide:network'
-        details: 网关、服务调用、ELK、消息中间件等微服务组件与架构笔记
+        details: 网关、服务调用、消息队列与日志排查
         link: /microservice/
       - title: 读书整理
         icon: 'lucide:book-open'
-        details: 技术书籍与人文社科类读书笔记
+        details: 技术书籍与人文社科读书笔记
         link: /read-books/
-      - title: 公众号文章
-        icon: /assets/icons/wechat.png
-        details: 不定期同步公众号文章
-        link: https://142vip.cn/extra/wechat
-
-  - header: 我的开源
-    features:
-      - title: '@142vip/core-x'
-        icon: /assets/icons/core-x.ico
-        details: 核心库开源，x代表一切可能性
-        link: https://github.com/142vip/core-x
-      - title: 408CSFamily
-        icon: /assets/icons/408csfamily.png
-        details: 计算机408专业课
-        link: https://github.com/142vip/408CSFamily
-      - title: JavaScriptCollection
-        icon: /assets/icons/javascriptcollection.ico
-        details: Node.js全栈技能包
-        link: https://github.com/142vip/JavaScriptCollection
----
-
-[//]: # '<BiliBili bvid="BV1rd4y1V7tB"  />'
-[//]: # '<XiGua id="7195198927220834868" />'
+      - title: AI Agent 开发
+        icon: 'lucide:workflow'
+        details: 从工具调用、资料检索到 MCP 接入和上线评测
+        link: /ai-agent/
 
 ---
 
-### 本地浏览
+## 从一个问题开始
 
-受平台和网络影响，在线浏览可能出现加载慢或打不开的情况，建议克隆到本地阅读。
+- [接口慢了，给 SQL 加索引就能解决吗？](/battle-interview/end-interview.html) 对照一条请求的四段耗时，找出最值得先查的环节。
+- [用户只是问能不能退课，助手应该调用哪个工具？](/ai-agent/) 把查询和写入分开，避免一次问答改了订单。
+- [文章写好了，为什么站点里找不到？](/front-end/vuepress/vuepress-tutorial.html) 从本站配置查起，分清文件路径、访问地址和部署前缀。
 
-> **以下命令默认你已安装 [Git](https://git-scm.com/download)、[npm](https://www.npmjs.com/)、[pnpm](https://www.pnpm.cn/)、[Node.js](http://nodejs.cn)，并了解基本用法。**
+<!-- @include: ../README.md#vip-thanks -->
 
-```bash:no-line-numbers
-# 打开终端，克隆仓库
-git clone https://github.com/142vip/JavaScriptCollection.git
+## 联系作者
 
-# 进入项目目录
-cd JavaScriptCollection/
+欢迎交流开发问题。附上运行环境、最小示例和报错信息，记得先隐去敏感数据。
 
-# 如果已经克隆过仓库，先拉取最新代码
-git pull
+[工作机会：字节跳动前端岗位](/job-chance/job-poster-bytedance.html)
 
-# 查看 Node.js、pnpm 版本
-node -v
-pnpm -v
+<VipContact />
 
-# 执行脚本安装依赖
-./scripts/ci
-
-# 或者直接安装依赖
-pnpm install
-
-# 启动本地开发服务，然后访问 http://localhost:7100
-pnpm dev
-```
-
-启动后访问：[http://localhost:7100](http://localhost:7100)
-
-### 在线浏览
-
-- 稳定版：<https://code.142vip.cn>
-
-> 主站访问较慢或打不开时，可以使用以下托管地址
-
-- GitHub：<https://142vip.github.io/JavaScriptCollection>
-- Netlify：<https://js-collection.netlify.app>
-- Vercel：<https://js-collection.vercel.app>
-
-<!-- @include: ../README.md#we-media -->
+<!-- @include: ../README.md#vip-platforms -->
