@@ -61,6 +61,13 @@ export default defineVipEslintConfig({
   ],
   rules: {},
 }, {
+  // 教学示例用 log 展示运行结果；站点配置和组件仍按默认规则检查。
+  name: 'jsc/examples',
+  files: ['code/**/*.{js,ts}'],
+  rules: {
+    'no-console': ['error', { allow: ['log', 'warn', 'error'] }],
+  },
+}, {
   name: 'vip/markdown/code-blocks',
   files: ['**/*.md/**'],
   rules: markdownCodeBlockRules,
