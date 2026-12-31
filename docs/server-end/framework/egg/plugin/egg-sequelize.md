@@ -7,6 +7,26 @@ permalink: /server-end/framework/egg-plugin/egg-sequelize.html
 
 ## 安装
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
+```bash
+## egg-sequelize插件安装
+pnpm add egg-sequelize
+
+## mysql或者mariadb数据库，安装mysql2
+pnpm add mysql2
+
+## postgreSQL数据库，安装pghe pg-hstore
+pnpm add pg pg-hstore
+
+## msSQL数据库，安装
+pnpm add tedious
+```
+
+@tab npm
+
 ```bash
 ## egg-sequelize插件安装
 npm install egg-sequelize --save
@@ -20,6 +40,8 @@ npm install pg pg-hstore --save
 ## msSQL数据库，安装
 npm install tedious --save
 ```
+
+:::
 
 需要提示的是：
 
@@ -45,7 +67,7 @@ exports.sequelize = {
 
 ### 数据库配置
 
-众所周知，mysql数据库的连接需要进行用户名/密码/端口/主机等相关配置，在`egg-sequelize`插件中也不例外
+连接 MySQL 需要配置用户名、密码、端口、主机等信息，`egg-sequelize` 插件同样如此：
 
 ```js
 // config/config.{env}.js

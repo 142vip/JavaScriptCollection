@@ -17,10 +17,23 @@ permalink: /server-end/framework/egg-plugin/egg-mysql.html
 
 ## 安装插件
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
+```bash
+## 下载
+pnpm add egg-mysql
+```
+
+@tab npm
+
 ```bash
 ## 下载
 npm install egg-mysql --save
 ```
+
+:::
 
 ## 配置
 
@@ -139,7 +152,7 @@ mysqlSlaveClient02.query(sql, values)
 - `beginTransaction()`
 - `beginTransactionScope(scope)`
 
-事务众所周知，要么同时成功，要么同时失败；这里提供`beginTransaction()`和`beginTransactionScope(scope)`来实现事务操作
+事务要么同时成功，要么同时失败；这里提供 `beginTransaction()` 和 `beginTransactionScope(scope)` 来实现事务操作。
 
 #### Transaction()函数
 
@@ -257,11 +270,7 @@ async function bar(ctx, data) {
 - `escapeId(value, forbidQualified)`
 - `format(sql, values, stringifyObjects, timeZone)`
 
-在`egg-mysql`插件的`Readme.md`说明文档中有很多内容没有提及到，但是前面有说过，`egg-mysql`是依赖于`ali-rds`(有点旧)
-,因此关于上面的一些，都是可以从`ali-rds`的[`Readme.md`](https://github.com/ali-sdk/ali-rds#io-queries)
-文档中找到的,[参考资料](https://github.com/ali-sdk/ali-rds#io-queries)
-
-现在，我结合`ali-rds`和`egg-mysql`文档整理egg-mysql插件的一些常用操作
+`egg-mysql` 使用 `ali-rds` 访问数据库。下面按增删改查介绍常用方法，参数说明见 [ali-rds 查询接口](https://github.com/ali-sdk/ali-rds#io-queries)。
 
 ### 添加（insert）
 

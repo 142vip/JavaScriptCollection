@@ -1,7 +1,8 @@
 export const EggSidebar = [
   {
     text: '使用教程',
-    prefix: 'tutorial',
+    link: '/server-end/framework/egg-tutorial/',
+    icon: 'lucide:book-open',
     children: [
       {
         text: '简介',
@@ -41,14 +42,22 @@ export const EggSidebar = [
         link: '/server-end/framework/egg-tutorial/schedule.html',
       },
       {
-        text: '框架拓展',
+        text: '框架扩展',
         link: '/server-end/framework/egg-tutorial/extends.html',
       },
+      { text: '生命周期', link: '/server-end/framework/egg-tutorial/lifecycle.html' },
+      { text: '请求参数', link: '/server-end/framework/egg-tutorial/params.html' },
+      { text: 'HTTP 请求', link: '/server-end/framework/egg-tutorial/httpclient.html' },
+      { text: 'Cookie', link: '/server-end/framework/egg-tutorial/cookie.html' },
+      { text: 'Session', link: '/server-end/framework/egg-tutorial/session.html' },
+      { text: '日志', link: '/server-end/framework/egg-tutorial/logger.html' },
+      { text: '异常处理', link: '/server-end/framework/egg-tutorial/error-handler.html' },
+      { text: '安全防护', link: '/server-end/framework/egg-tutorial/security.html' },
     ],
   },
   {
     text: '插件使用',
-    prefix: 'plugin',
+    icon: 'lucide:puzzle',
     children: [
       {
         text: 'egg-mysql',
@@ -66,6 +75,8 @@ export const EggSidebar = [
         text: 'egg-sequelize',
         link: '/server-end/framework/egg-plugin/egg-sequelize.html',
       },
+      { text: 'egg-socket.io', link: '/server-end/framework/egg-plugin/egg-socket-io.html' },
+      { text: 'egg-view-ejs', link: '/server-end/framework/egg-plugin/egg-view-ejs.html' },
       // {
       //   text: 'egg-sequelize-plus',
       //   link: 'egg-sequelize-plus.md'
@@ -82,6 +93,13 @@ export const EggSidebar = [
   },
   {
     text: '最佳实践',
+    icon: 'lucide:wrench',
+    children: [
+      { text: '文件上传', link: '/server-end/framework/egg-practice/upload-file.html' },
+      { text: '图片裁剪', link: '/server-end/framework/egg-practice/image-crop.html' },
+      { text: 'JWT 验签', link: '/server-end/framework/egg-practice/jwt.html' },
+      { text: '文件摘要校验', link: '/server-end/framework/egg-practice/md5.html' },
+    ],
     link: '/server-end/framework/egg-tutorial/best-practices.html',
   },
 ]
