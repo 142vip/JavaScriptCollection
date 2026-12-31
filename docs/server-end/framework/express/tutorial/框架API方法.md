@@ -7,10 +7,23 @@ permalink: /server-end/framework/express-tutorial/express-apis.html
 
 `express`模块提供了很多API方法，要了解、使用这些API去解决一些实际问题，首先需要安装：
 
+::: code-tabs#package-manager
+
+@tab pnpm
+
+```bash
+## 安装express
+pnpm add express
+```
+
+@tab npm
+
 ```bash
 ## 安装express
 npm install express --save
 ```
+
+:::
 
 Express框架主要提供了`express对象`、`application对象`、`request对象`、`response对象`、`router对象`的API方法，往往在使用Express框架时，
 项目入口文件的第一行就是对框架的引用，例如：
@@ -48,7 +61,7 @@ const app = express()
 > 其实在js发展早期，很多概念都是利用函数、对象、原型链去实现的，导出的函数可以理解为构造函数，挂载的中间件实质上也是一些方法、对象，
 > 可以理解为使用static关键字标记的静态方法。
 
-总之，如果将这里导出的express理解为一个`类`，将createApplication方法理解为构造函数，将中间件理解为静态方法，应该就要好理解很多。
+> 可以把这里导出的 `express` 理解为一个类，把 `createApplication` 方法理解为构造函数，把中间件理解为静态方法。
 
 > js也是到ES6推出后才有了类的概念，并且也是利用函数+对象来实现的。
 
@@ -128,11 +141,63 @@ express.Router()创建路由器对象时也支持一些额外的参数，查看�
 
 ## application对象
 
+`express()` 返回的 `app` 管理应用设置和处理请求的顺序。`app.get` 的两个常见用法可以放在一起看：
+
+```js
+app.set('catalog name', '技术书架')
+
+app.get('/about', (req, res) => {
+  res.json({ name: req.app.get('catalog name') })
+})
+```
+
+外层有处理函数，注册的是 GET 路由；内层只有一个参数，读取应用设置。所有访问 `/about` 的请求都会读到同一个书架名，不要用 `app.set` 保存当前请求的筛选条件。
+
 ## request对象
+
+假设把一个路由器挂在 `/api` 下，在它的 `GET /books/:id` 处理函数中观察 `GET /api/books/42?lang=zh`：
+
+| 属性 | 值 | 适合回答的问题 |
+| --- | --- | --- |
+| `req.originalUrl` | `/api/books/42?lang=zh` | 客户端最初请求了哪个地址？ |
+| `req.baseUrl` | `/api` | 路由器挂在何处？ |
+| `req.path` | `/books/42` | 去掉挂载前缀和查询串后还剩什么？ |
+| `req.params.id` | `'42'` | 路径参数捕获了什么？ |
+| `req.query.lang` | `'zh'` | 这次请求指定了哪种语言？ |
+
+表中的 `lang` 只出现一次。换成重复键或嵌套写法，结果取决于查询解析器。调用 `trim()` 前先用 `typeof req.query.lang === 'string'` 判断。
 
 ## response对象
 
+`res.status()` 和 `res.set()` 只设置响应信息，`res.json()` 会发送 JSON 并结束响应。比如查不到书时，应当同时结束当前函数：
+
+```js
+function sendBook(res, book) {
+  if (!book)
+    return res.status(404).json({ message: '未找到图书' })
+
+  return res.set('Cache-Control', 'no-store').json(book)
+}
+```
+
+结束响应不会自动停止 JavaScript 执行。去掉第一个 `return`，未命中时还会尝试修改已发送的响应头。
+
 ## router对象
+
+路由器负责一组相对路径。下面把查询图书的逻辑挂到 `/api`，复用上面的 `sendBook`：
+
+```js
+const catalog = express.Router()
+const books = new Map([['42', { id: '42', title: '网络基础' }]])
+
+catalog.get('/books/:id', (req, res) => {
+  sendBook(res, books.get(req.params.id))
+})
+
+app.use('/api', catalog)
+```
+
+请求 `/api/books/42` 得到图书，`/api/books/43` 得到上面定义的错误消息。如果请求 `/books/42`，则根本不会进入这个路由器。排查时可以对照 [Router 的挂载方式](https://expressjs.com/en/4x/api/router/) 和 [Request 的路径属性](https://expressjs.com/en/4x/api/request/)。
 
 ## 参考
 

@@ -40,9 +40,24 @@ app.use(async (ctx, next) => {
 
 ### request.length
 
-以数字的形式返回请求的 `Content-Length`字段，，如果为空串时，则返回`undefined`
+以数字的形式返回请求的 `Content-Length` 字段，如果为空串时，则返回`undefined`
 
 ### request.url
+
+普通的 HTTP 请求中，`ctx.request.url` 是当前路径和查询串，`ctx.url` 是它在上下文上的简写。假设旧版客户端仍请求 `/old/books?page=2`，服务端可以在路由匹配前改写地址：
+
+```js
+app.use(async (ctx, next) => {
+  if (ctx.path === '/old/books')
+    ctx.request.url = `/books${ctx.search}`
+
+  await next()
+})
+```
+
+此时下游读到的 `ctx.url` 是 `/books?page=2`，`ctx.path` 是 `/books`，浏览器地址不变。这是内部改写，不会让客户端再发一次请求。直接给 `url` 赋值会替换整个查询串；只想改路径时，写 `ctx.path = '/books'` 就能保留原查询串。
+
+要核对客户端发来的 `/old/books?page=2`，应读 [`request.originalUrl`](https://github.com/koajs/koa/blob/master/docs/api/request.md#requestoriginalurl)，注意属性名是 `originalUrl`，不是 `originUrl`。
 
 ### request.originUrl
 

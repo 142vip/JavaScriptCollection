@@ -1,7 +1,7 @@
 export const KoaSidebar = [
   {
     text: '使用教程',
-    prefix: 'tutorial',
+    icon: 'lucide:book-open',
     children: [
       {
         text: '基本介绍',

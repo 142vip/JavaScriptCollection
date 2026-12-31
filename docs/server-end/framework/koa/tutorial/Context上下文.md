@@ -35,7 +35,7 @@ Node的request对象，包含客户端请求的详细信息
 
 ### ctx.res和ctx.response
 
-`Node`的`response`对象，包含服务端响应的详细信息，需要注意的是：绕过`koa`的`response`统一处理是不被支持的。
+`ctx.res` 是 Node 原生的 `response` 对象，包含服务端响应的详细信息；绕过 Koa 的 `response` 统一处理直接操作它是不被支持的。
 
 避免使用:
 
